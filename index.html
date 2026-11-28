@@ -2446,6 +2446,29 @@ function twlPlay(btn){
         <div id="wx-vis"></div>
         <div id="spot-body"><p class="cond-fallback">Loading local weather&hellip;</p></div>
       </div>
+      <div class="cond-card" id="more-cond-card">
+        <h3>More Conditions</h3>
+        <style>
+          .mc-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(185,210,228,.18);font-size:.93rem;color:#dcebf5}
+          .mc-row b{white-space:nowrap;color:#fff}
+          .mc-now{font-size:.95rem;color:#dcebf5;margin:8px 0 4px}
+          #more-cond-card .bt-tabs{margin-bottom:10px}
+        </style>
+        <div class="bt-tabs" role="tablist" aria-label="More conditions sections">
+          <button type="button" class="bt-tab sel" onclick="mcTab('currents',this)">Pass Currents</button>
+          <button type="button" class="bt-tab" onclick="mcTab('stormfog',this)">Storms &amp; Fog</button>
+          <button type="button" class="bt-tab" onclick="mcTab('feels',this)">Feels Like</button>
+          <button type="button" class="bt-tab" onclick="mcTab('tropical',this)">Tropical</button>
+        </div>
+        <div id="mc-currents">
+          <div class="wv-chips" id="mc-pass-chips"></div>
+          <div id="mc-currents-body"><p class="cond-fallback">Checking the passes&hellip;</p></div>
+          <p class="ft-note">Predicted currents &mdash; NOAA. Wind and weather can push the real current off the prediction.</p>
+        </div>
+        <div id="mc-stormfog" hidden><p class="cond-fallback">Checking the next 24 hours&hellip;</p></div>
+        <div id="mc-feels" hidden><p class="cond-fallback">Checking how it feels out&hellip;</p></div>
+        <div id="mc-tropical" hidden><p class="cond-fallback">Checking the Atlantic outlook&hellip;</p></div>
+      </div>
       <div class="cond-card" id="wave-card">
         <h3>Jet Ski Wave Report</h3>
         <div class="wv-tabs" role="tablist" aria-label="Jet ski report sections">
@@ -7223,7 +7246,7 @@ function changeTravelLocation(key){
   document.getElementById("tides-sub").textContent = "Live from NOAA \u0026 the National Weather Service \u00B7 " + loc.label;
   bayKey = (key==="tampa") ? "tampa" : null;
   document.querySelectorAll('.area-chip').forEach((x,i)=>x.classList.toggle('active', key==="tampa" && i===0));
-  loadTides(); loadFutureTides(); loadTideCurve(); loadMarine(); loadWaves(); loadSpot(); loadDoppler(); loadWeek(); loadHourly(); loadPressure(); loadUv(); loadSunMoon(); loadVisibility();
+  loadTides(); loadFutureTides(); loadTideCurve(); loadMarine(); loadWaves(); loadSpot(); loadDoppler(); loadWeek(); loadHourly(); loadPressure(); loadUv(); loadSunMoon(); loadVisibility(); loadMoreCond();
   if(window.loadTopbar) window.loadTopbar();
 }
 const SPOT_COORDS = { keywest:[24.5551,-81.78], destin:[30.3935,-86.4958], panamacity:[30.1766,-85.8055], stuart:[27.1975,-80.2528], fortmyers:[26.6406,-81.8723], daytona:[29.2108,-81.0228], crystalriver:[29.1386,-83.0351], naples:[26.142,-81.7948], jacksonville:[30.3929,-81.4243] };
@@ -7260,7 +7283,7 @@ function setBayArea(key, btn){
   const b = BAY_AREAS[key];
   document.getElementById("tides-title").textContent = b.name + " Tides & Marine Forecast";
   document.getElementById("tides-sub").textContent = "Live from NOAA & the National Weather Service \u00B7 " + b.slabel;
-  loadTides(); loadFutureTides(); loadTideCurve(); loadMarine(); loadSpot(); loadDoppler(); loadWeek(); loadHourly(); loadPressure(); loadUv(); loadSunMoon(); loadVisibility();
+  loadTides(); loadFutureTides(); loadTideCurve(); loadMarine(); loadSpot(); loadDoppler(); loadWeek(); loadHourly(); loadPressure(); loadUv(); loadSunMoon(); loadVisibility(); loadMoreCond();
   if(window.loadTopbar) window.loadTopbar();
 }
 const BAY_ALIASES = {"tampa":"tampa","tampa bay":"tampa","downtown tampa":"tampa","south tampa":"tampa","hyde park":"tampa","davis island":"tampa","davis islands":"tampa","ybor city":"tampa","ybor":"tampa","westshore":"tampa","seminole heights":"tampa","temple terrace":"tampa","carrollwood":"tampa","new tampa":"tampa","lutz":"tampa","land o lakes":"tampa","town n country":"tampa","old tampa bay":"oldtb","safety harbor":"oldtb","oldsmar":"oldtb","westchase":"oldtb","odessa":"oldtb","st petersburg":"stpete","st pete":"stpete","saint petersburg":"stpete","downtown st pete":"stpete","pinellas park":"stpete","kenneth city":"stpete","lealman":"stpete","old northeast":"stpete","coquina key":"stpete","boca ciega":"bocaciega","boca ciega bay":"bocaciega","gulfport":"bocaciega","madeira beach":"bocaciega","treasure island":"bocaciega","st pete beach":"bocaciega","seminole":"bocaciega","largo":"bocaciega","redington beach":"bocaciega","redington shores":"bocaciega","north redington beach":"bocaciega","south pasadena":"bocaciega","pass-a-grille":"bocaciega","pass a grille":"bocaciega","clearwater":"clearwater","clearwater beach":"clearwater","dunedin":"clearwater","palm harbor":"clearwater","tarpon springs":"clearwater","indian rocks beach":"clearwater","belleair":"clearwater","belleair beach":"clearwater","sand key":"clearwater","ruskin":"ruskin","sun city center":"ruskin","sun city":"ruskin","wimauma":"ruskin","apollo beach":"apollo","gibsonton":"apollo","riverview":"riverview","brandon":"riverview","valrico":"riverview","bloomingdale":"riverview","fishhawk":"riverview","lithia":"riverview","plant city":"riverview","palmetto":"palmetto","ellenton":"palmetto","parrish":"palmetto","terra ceia":"palmetto","bradenton":"bradenton","west bradenton":"bradenton","lakewood ranch":"bradenton","egmont key":"egmont","egmont":"egmont","fort de soto":"egmont","fort desoto":"egmont","tierra verde":"egmont","shell key":"egmont","anna maria":"ami","anna maria island":"ami","holmes beach":"ami","bradenton beach":"ami","cortez":"cortez","longboat key":"longboat","longboat":"longboat","sarasota":"sarasota","downtown sarasota":"sarasota","siesta key":"sarasota","osprey":"sarasota","nokomis":"sarasota","venice":"sarasota","englewood":"sarasota","casey key":"sarasota","lido key":"sarasota","bird key":"sarasota"};
@@ -8109,6 +8132,254 @@ async function loadVisibility(){
     else if(miles < 3) txt += " \u2014 hazy";
     el.textContent = txt;
   }catch(e){ /* leave empty \u2014 hidden by CSS */ }
+}
+/* ---- More Conditions card (preview build Nov 28, 2026): pass currents,
+   storm & fog windows, feels-like, NHC tropical outlook. Every value comes
+   from the same public feeds the rest of this view already uses: NOAA
+   CO-OPS current predictions, NWS hourly + grid data, and the NHC Tropical
+   Weather Outlook through api.weather.gov. Each loader fails quiet and
+   leaves its panel on its fallback line. */
+function mcTab(name, btn){
+  ["currents","stormfog","feels","tropical"].forEach(function(k){
+    var p = document.getElementById("mc-" + k); if(p) p.hidden = k !== name;
+  });
+  if(btn){ var tabs = btn.parentElement.querySelectorAll(".bt-tab"); tabs.forEach(function(t){ t.classList.toggle("sel", t === btn); }); }
+}
+var MC_PASSES = [
+  {id:"ACT8391", name:"Longboat Pass"},
+  {id:"JOP1101", name:"John's Pass"},
+  {id:"ACT8446", name:"Bunces Pass"},
+  {id:"ACT8606", name:"Pass-a-Grille"},
+  {id:"ACT8401", name:"Egmont Channel"},
+  {id:"ACT8656", name:"Clearwater Pass"}
+];
+var mcCurCache = {};
+function mcCompass(deg){
+  if(deg == null || isNaN(deg)) return "";
+  var dirs = ["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  return dirs[Math.round(deg / 22.5) % 16];
+}
+function mcTime(d){ return d.toLocaleTimeString("en-US", {hour:"numeric", minute:"2-digit"}); }
+function mcDayTime(d){
+  var today = new Date();
+  var lbl = mcTime(d);
+  if(d.toDateString() !== today.toDateString()){
+    var tom = new Date(today); tom.setDate(tom.getDate() + 1);
+    lbl += (d.toDateString() === tom.toDateString()) ? " tomorrow" : " " + d.toLocaleDateString("en-US", {weekday:"short"});
+  }
+  return lbl;
+}
+async function mcPass(id){
+  var chips = document.querySelectorAll("#mc-pass-chips .wv-chip");
+  chips.forEach(function(c){ c.classList.toggle("on", c.getAttribute("data-mc") === id); });
+  var body = document.getElementById("mc-currents-body"); if(!body) return;
+  var meta = MC_PASSES.filter(function(p){ return p.id === id; })[0] || {name:"That pass"};
+  if(mcCurCache[id]){ mcRenderCurrents(body, meta, mcCurCache[id]); return; }
+  body.innerHTML = '<p class="cond-fallback">Checking ' + esc(meta.name) + '&hellip;</p>';
+  try{
+    var pad = function(n){ return String(n).padStart(2, "0"); };
+    var ymd2 = function(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); };
+    var beg = new Date(); var end = new Date(); end.setDate(end.getDate() + 1);
+    var r = await fetch("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=" + ymd2(beg) + "&end_date=" + ymd2(end) + "&station=" + id + "&product=currents_predictions&units=english&time_zone=lst_ldt&interval=30&format=json", {headers:{"User-Agent":"tampabayboating.com"}});
+    var j = await r.json();
+    var cp = (j && j.current_predictions && j.current_predictions.cp) || [];
+    var pts = cp.map(function(p){
+      return { t: new Date(String(p.Time).replace(" ", "T")), v: +p.Velocity_Major, type: String(p.Type || ""), fd: p.meanFloodDir, ed: p.meanEbbDir };
+    }).filter(function(p){ return !isNaN(p.t) && !isNaN(p.v); });
+    if(pts.length < 3) throw 0;
+    mcCurCache[id] = pts;
+    mcRenderCurrents(body, meta, pts);
+  }catch(e){
+    body.innerHTML = '<p class="cond-fallback">Current predictions unavailable for ' + esc(meta.name) + ' right now.</p>';
+  }
+}
+function mcRenderCurrents(body, meta, pts){
+  var now = Date.now();
+  var vNow = null, fd = null, ed = null, i, k;
+  for(i = 0; i < pts.length; i++){ if(pts[i].fd != null) fd = pts[i].fd; if(pts[i].ed != null) ed = pts[i].ed; }
+  for(k = 0; k < pts.length - 1; k++){
+    var a = pts[k], b = pts[k + 1];
+    if(now >= a.t.getTime() && now <= b.t.getTime()){
+      var span = b.t.getTime() - a.t.getTime();
+      vNow = span > 0 ? a.v + (b.v - a.v) * ((now - a.t.getTime()) / span) : a.v;
+      break;
+    }
+  }
+  if(vNow == null) vNow = pts[pts.length - 1].v;
+  var state;
+  if(Math.abs(vNow) < 0.15) state = "Slack water now";
+  else if(vNow > 0) state = "Coming in (flood) now \u2014 " + Math.abs(vNow).toFixed(1) + " kt toward " + mcCompass(fd);
+  else state = "Going out (ebb) now \u2014 " + Math.abs(vNow).toFixed(1) + " kt toward " + mcCompass(ed);
+  var evs = [];
+  for(var i2 = 0; i2 < pts.length; i2++){
+    var p = pts[i2];
+    if(p.t.getTime() <= now) continue;
+    if(p.type === "slack" || p.v === 0) evs.push({t: p.t, kind: "Slack", v: 0});
+    if(i2 > 0 && i2 < pts.length - 1){
+      var pv = pts[i2 - 1], nv = pts[i2 + 1];
+      if(p.v > 0.05 && p.v >= pv.v && p.v >= nv.v) evs.push({t: p.t, kind: "Max flood", v: p.v});
+      if(p.v < -0.05 && p.v <= pv.v && p.v <= nv.v) evs.push({t: p.t, kind: "Max ebb", v: p.v});
+    }
+    if(i2 > 0){
+      var q = pts[i2 - 1];
+      if((q.v > 0 && p.v < 0) || (q.v < 0 && p.v > 0)){
+        var frac = Math.abs(q.v) / (Math.abs(q.v) + Math.abs(p.v));
+        evs.push({t: new Date(q.t.getTime() + frac * (p.t.getTime() - q.t.getTime())), kind: "Slack", v: 0});
+      }
+    }
+  }
+  evs.sort(function(x, y){ return x.t - y.t; });
+  var clean = [];
+  evs.forEach(function(e){
+    var last = clean[clean.length - 1];
+    if(last && last.kind === e.kind){
+      /* Same turning point seen twice (dense series) — keep one. Two peaks
+         in the same direction with no slack between them are one stand in
+         the current (NOAA subordinate stations publish these) — keep the
+         stronger peak. */
+      if(e.kind === "Slack"){ if(Math.abs(e.t - last.t) < 45 * 60000) return; }
+      else { if(Math.abs(e.v) > Math.abs(last.v)) clean[clean.length - 1] = e; return; }
+    }
+    clean.push(e);
+  });
+  var rows = clean.slice(0, 4).map(function(e){
+    var what = e.kind === "Slack" ? "Slack water" : e.kind + " \u2014 " + Math.abs(e.v).toFixed(1) + " kt " + (e.kind === "Max flood" ? "coming in" : "going out");
+    return '<div class="mc-row"><span>' + what + '</span><b>' + mcDayTime(e.t) + '</b></div>';
+  }).join("");
+  body.innerHTML = '<div class="mc-now">' + esc(meta.name) + ': <b>' + esc(state) + '</b></div>' + (rows || '<p class="cond-fallback">No turning points left in the prediction window.</p>');
+}
+async function mcStormFog(){
+  var el = document.getElementById("mc-stormfog"); if(!el) return;
+  try{
+    var periods = (await getHourlyPeriods(wxLoc())).filter(function(p){ return !p.endTime || (new Date(p.endTime)).getTime() > Date.now(); }).slice(0, 24);
+    if(!periods.length) throw 0;
+    function windows(flags){
+      var wins = [], cur = null;
+      periods.forEach(function(p, i){
+        if(flags[i]){ if(!cur) cur = {from: p, to: p}; else cur.to = p; }
+        else if(cur){ wins.push(cur); cur = null; }
+      });
+      if(cur) wins.push(cur);
+      return wins;
+    }
+    function winTxt(w){
+      var f = new Date(w.from.startTime), t = new Date(w.to.endTime || w.to.startTime);
+      var day = f.toDateString() === new Date().toDateString() ? "" : " " + f.toLocaleDateString("en-US", {weekday:"short"});
+      return mcTime(f) + "\u2013" + mcTime(t) + day;
+    }
+    var stormFlags = periods.map(function(p){ return /thunder/i.test(String(p.shortForecast || "")); });
+    var fogFlags = periods.map(function(p){
+      var dewF = null;
+      if(p.dewpoint && p.dewpoint.value != null && !isNaN(+p.dewpoint.value)) dewF = /degF/i.test(String(p.dewpoint.unitCode || "")) ? +p.dewpoint.value : +p.dewpoint.value * 9 / 5 + 32;
+      if(dewF == null || p.temperature == null) return false;
+      var tempF = /C/i.test(String(p.temperatureUnit || "F")) ? +p.temperature * 9 / 5 + 32 : +p.temperature;
+      return (tempF - dewF) <= 3;
+    });
+    var lines = [];
+    var sw = windows(stormFlags).slice(0, 2);
+    if(sw.length) sw.forEach(function(w){ lines.push('<div class="mc-row"><span>Thunderstorms possible</span><b>' + winTxt(w) + '</b></div>'); });
+    else lines.push('<div class="mc-row"><span>Thunderstorms</span><b>None in the next 24 hours</b></div>');
+    var fw = windows(fogFlags).slice(0, 2);
+    if(fw.length) fw.forEach(function(w){ lines.push('<div class="mc-row"><span>Fog risk \u2014 air and dew point nearly meet</span><b>' + winTxt(w) + '</b></div>'); });
+    else lines.push('<div class="mc-row"><span>Fog risk</span><b>Low \u2014 air stays above the dew point</b></div>');
+    el.innerHTML = lines.join("") + '<p class="ft-note">From the National Weather Service hourly forecast for ' + esc(wxLoc().name) + '. Fog risk is a guide, not a promise \u2014 the visibility line on this page shows what it actually is right now.</p>';
+  }catch(e){ el.innerHTML = '<p class="cond-fallback">Storm and fog check unavailable right now.</p>'; }
+}
+var mcGridCache = {};
+async function mcGrid(loc){
+  var key = loc.lat + "," + loc.lng;
+  var hit = mcGridCache[key];
+  if(hit && (Date.now() - hit.t) < 180000) return hit.json;
+  var pr = await fetch("https://api.weather.gov/points/" + loc.lat + "," + loc.lng, {headers: {"User-Agent": "tampabayboating.com"}});
+  var pj = await pr.json();
+  var gurl = pj && pj.properties && pj.properties.forecastGridData;
+  if(!gurl) throw 0;
+  var gr = await fetch(gurl, {headers: {"User-Agent": "tampabayboating.com"}});
+  if(!gr.ok) throw 0;
+  var json = await gr.json();
+  mcGridCache[key] = {t: Date.now(), json: json};
+  return json;
+}
+function mcGridVal(props, key, whenMs){
+  var vals = (props && props[key] && props[key].values) || [];
+  for(var i = 0; i < vals.length; i++){
+    var vt = String(vals[i].validTime || "");
+    var slash = vt.indexOf("/");
+    if(slash < 0) continue;
+    var start = new Date(vt.slice(0, slash)).getTime();
+    if(isNaN(start)) continue;
+    if(whenMs >= start && whenMs < start + visDurMs(vt.slice(slash + 1))) return +vals[i].value;
+  }
+  return null;
+}
+async function mcFeels(){
+  var el = document.getElementById("mc-feels"); if(!el) return;
+  try{
+    var loc = wxLoc();
+    var gj = await mcGrid(loc);
+    var props = gj && gj.properties;
+    if(!props || !props.apparentTemperature) throw 0;
+    var nowMs = Date.now();
+    var appC = mcGridVal(props, "apparentTemperature", nowMs);
+    var airC = mcGridVal(props, "temperature", nowMs);
+    if(appC == null) throw 0;
+    var appF = Math.round(appC * 9 / 5 + 32);
+    var airF = airC != null ? Math.round(airC * 9 / 5 + 32) : null;
+    var vals = props.apparentTemperature.values || [];
+    var dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
+    var dayEnd = dayStart.getTime() + 86400000;
+    var peak = null, peakT = null;
+    vals.forEach(function(v){
+      var vt = String(v.validTime || ""); var slash = vt.indexOf("/"); if(slash < 0) return;
+      var st = new Date(vt.slice(0, slash)).getTime(); if(isNaN(st)) return;
+      if(st >= dayStart.getTime() && st < dayEnd && !isNaN(+v.value)){ var f = +v.value * 9 / 5 + 32; if(peak == null || f > peak){ peak = f; peakT = new Date(st); } }
+    });
+    var html = '<div class="mc-now">Feels like <b>' + appF + '\u00B0</b>' + (airF != null ? ' (air ' + airF + '\u00B0)' : '') + ' at ' + esc(loc.name) + ' right now.</div>';
+    if(peak != null) html += '<div class="mc-row"><span>Today\u2019s peak feels-like</span><b>' + Math.round(peak) + '\u00B0 around ' + mcTime(peakT) + '</b></div>';
+    if(peak != null && peak >= 95) html += '<p class="ft-note">That is real heat \u2014 shade, water and a turnaround plan matter today.</p>';
+    else if(airF != null && appF <= airF - 5) html += '<p class="ft-note">Wind is making it feel colder than the thermometer says \u2014 dress for the feels-like number on the water.</p>';
+    el.innerHTML = html;
+  }catch(e){ el.innerHTML = '<p class="cond-fallback">Feels-like unavailable right now.</p>'; }
+}
+async function mcTropical(){
+  var el = document.getElementById("mc-tropical"); if(!el) return;
+  try{
+    var lr = await fetch("https://api.weather.gov/products/types/TWO", {headers: {"User-Agent": "tampabayboating.com"}});
+    var lj = await lr.json();
+    var graph = (lj && lj["@graph"]) || [];
+    var hit = null;
+    for(var i = 0; i < graph.length; i++){ if(graph[i].wmoCollectiveId === "ABNT20"){ hit = graph[i]; break; } }
+    if(!hit) throw 0;
+    var issued = new Date(hit.issuanceTime);
+    if(!isNaN(issued) && (Date.now() - issued.getTime()) > 36 * 3600000){
+      el.innerHTML = '<p class="ft-note" style="margin-top:0">No current Atlantic outlook \u2014 the National Hurricane Center\u2019s last one was issued ' + issued.toLocaleDateString("en-US", {month:"short", day:"numeric"}) + '. Atlantic hurricane season runs June 1 to November 30; any tropical watch or warning would appear in the alert bar at the top of this page the moment it is posted.</p>';
+      return;
+    }
+    var pr = await fetch(hit["@id"], {headers: {"User-Agent": "tampabayboating.com"}});
+    var pj = await pr.json();
+    var text = String((pj && pj.productText) || "");
+    var at = text.indexOf("For the North Atlantic");
+    if(at < 0) throw 0;
+    var endIx = text.indexOf("$$", at);
+    var block = text.slice(at, endIx > 0 ? endIx : undefined);
+    block = block.replace(/^For the North Atlantic[^:]*:\s*/, "").replace(/\s+/g, " ").trim();
+    if(!block) throw 0;
+    el.innerHTML = '<div class="mc-now">Atlantic &amp; Gulf outlook \u2014 National Hurricane Center, ' + esc(issued.toLocaleString("en-US", {weekday:"short", hour:"numeric", minute:"2-digit"})) + '</div><p style="margin:6px 0 0;font-size:.93rem;color:#dcebf5">' + esc(block) + '</p>';
+  }catch(e){ el.innerHTML = '<p class="cond-fallback">Tropical outlook unavailable right now.</p>'; }
+}
+function loadMoreCond(){
+  var chips = document.getElementById("mc-pass-chips");
+  if(chips && !chips.children.length){
+    MC_PASSES.forEach(function(p, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "wv-chip" + (i === 0 ? " on" : "");
+      b.setAttribute("data-mc", p.id); b.textContent = p.name;
+      b.addEventListener("click", function(){ mcPass(p.id); });
+      chips.appendChild(b);
+    });
+  }
+  mcPass(MC_PASSES[0].id);
+  mcStormFog(); mcFeels(); mcTropical();
 }
 function smartTab(name, btn){
   ["topics","passes"].forEach(function(k){var p=document.getElementById("smart-panel-"+k);if(p)p.style.display=k===name?"":"none";});
@@ -9363,13 +9634,13 @@ function renderBriefing(){
     }
   }catch(e){}
 }
-["renderGrid","renderDir","updateCartUI","renderCalendar","loadTides","loadFutureTides","loadTideCurve","loadMarine","loadWaves","loadSpot","loadDoppler","loadWeek","loadHourly","loadPressure","loadUv","loadSunMoon","loadVisibility","renderFuel","renderSvc","renderOwner","renderDealers","renderGear","renderBriefing","loadBriefingConditions"].forEach(fn=>{ try{ window[fn](); }catch(e){ console.warn("init "+fn+" failed:", e.message); } });
+["renderGrid","renderDir","updateCartUI","renderCalendar","loadTides","loadFutureTides","loadTideCurve","loadMarine","loadWaves","loadSpot","loadDoppler","loadWeek","loadHourly","loadPressure","loadUv","loadSunMoon","loadVisibility","loadMoreCond","renderFuel","renderSvc","renderOwner","renderDealers","renderGear","renderBriefing","loadBriefingConditions"].forEach(fn=>{ try{ window[fn](); }catch(e){ console.warn("init "+fn+" failed:", e.message); } });
 /* Weather auto-refresh: re-pull every 5 minutes while the page is open (and on return to the tab if stale), so the "Last checked" stamps and the data behind them stay current. */
 let __wxLastRefresh = Date.now();
 function refreshWeather(){
   try{
     marineCache = {}; wxPeriodCache = {}; __wxLastRefresh = Date.now();
-    ["loadTides","loadFutureTides","loadTideCurve","loadMarine","loadWaves","loadSpot","loadDoppler","loadWeek","loadHourly","loadPressure","loadUv","loadSunMoon","loadVisibility","loadBriefingConditions","loadTopbar","loadAlertBar"].forEach(function(fn){ try{ window[fn](); }catch(e){} });
+    ["loadTides","loadFutureTides","loadTideCurve","loadMarine","loadWaves","loadSpot","loadDoppler","loadWeek","loadHourly","loadPressure","loadUv","loadSunMoon","loadVisibility","loadMoreCond","loadBriefingConditions","loadTopbar","loadAlertBar"].forEach(function(fn){ try{ window[fn](); }catch(e){} });
   }catch(e){}
 }
 setInterval(function(){ if(!document.hidden) refreshWeather(); }, 300000);

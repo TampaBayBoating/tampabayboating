@@ -7113,7 +7113,9 @@ async function loadHourly(){
     try{
       const mps = await getMarinePeriods(loc.zone);
       const bkts = groupMarine(mps);
-      const bScores = bkts.map(function(b){ const bp = [b.day, b.night].filter(Boolean); return bp.length ? tbbVerdict(bp).score : null; });
+      let hRain = null;
+      try{ hRain = await verdictRainByDate(loc); }catch(e){}
+      const bScores = bkts.map(function(b, bi){ const bp = [b.day, b.night].filter(Boolean); if(!bp.length) return null; const rk = hRain ? hRain[verdictDateKey(new Date(Date.now() + bi * 86400000))] : null; return tbbVerdict(bp, rk).score; });
       /* Zone forecast periods carry no timestamps: bucket 0 is the local day of
          the first hourly step, bucket 1 the next day, and so on. */
       const day0 = new Date(steps[0].startTime); day0.setHours(0, 0, 0, 0);
@@ -8016,7 +8018,7 @@ async function loadTideCurve(){
     try{ box.hidden = true; }catch(_){}
   }
 }
-function tbbVerdict(ps){
+function tbbVerdict(ps, rain){
   const txt = ps.map(x=>String(x.detailedForecast||x.shortForecast||"")).join(" ");
   const low = txt.toLowerCase();
   let gust = 0; const gm = low.match(/gusts?[^0-9]{0,18}(\d+)\s*(?:knots|kt)/);
@@ -8026,6 +8028,14 @@ function tbbVerdict(ps){
   while((wm = wre.exec(clean))){ const v = parseInt(wm[2]||wm[1],10); if(v>wind) wind = v; }
   let seas = 0; const sm = low.match(/seas[^0-9]{0,14}(\d+)\s*(?:to\s*(\d+))?\s*(?:feet|foot)/);
   if(sm) seas = parseInt(sm[2]||sm[1],10);
+  if(!seas){
+    /* Bay text often gives chop words instead of "seas N feet" \u2014 score them
+       too, or every bay day reads as flat calm (Nov 30, 2026 fix). */
+    if(/very rough/.test(low)) seas = 4;
+    else if(/\brough\b/.test(low)) seas = 3;
+    else if(/moderate chop|\bchoppy\b/.test(low)) seas = 2;
+    else if(/light chop/.test(low)) seas = 1;
+  }
   let storm = 0;
   if(/thunderstorm/.test(low)){ storm = /numerous/.test(low)?3:(/scattered|widespread/.test(low)?2:1); }
   const tropical = /hurricane|tropical storm/.test(low);
@@ -8037,18 +8047,35 @@ function tbbVerdict(ps){
   if(storm===3) why.push("numerous thunderstorms");
   else if(storm===2) why.push("scattered thunderstorms");
   else if(storm===1) why.push("isolated thunderstorms possible");
+  /* Rain (Nov 30, 2026): the marine text carries no rain chance, so callers
+     pass the land forecast's rain for the same day (rain = {pop, now}) \u2014
+     the same numbers the Today tab shows, so the tabs tell one story.
+     "now" = rain in the current/next hours on the hourly forecast. */
+  const pop = (rain && typeof rain.pop === "number") ? rain.pop : 0;
+  let rainCut = 0, rainCap = 100;
+  if(pop >= 80){ rainCut = 34; rainCap = 59; }
+  else if(pop >= 60){ rainCut = 24; rainCap = 69; }
+  else if(pop >= 40){ rainCut = 14; rainCap = 84; }
+  else if(pop >= 25){ rainCut = 8; }
+  const rainNow = !!(rain && rain.now);
+  if(rainNow) rainCap = Math.min(rainCap, 69);
+  if(pop >= 25) why.push("rain chance " + pop + "%");
+  else if(rainNow) why.push("rain around now");
   let score = 100;
   score -= Math.max(0, wind - 5) * 1.8;
   score -= Math.max(0, gust - 18) * 1.2;
   score -= seas * 8;
   if(storm===1) score -= 8; else if(storm===2) score -= 18; else if(storm===3) score -= 30;
   if(/waterspout/.test(low)) score -= 15;
+  score -= rainCut;
   score = Math.round(score);
   if(tropical) score = 3;
   score = Math.max(3, Math.min(100, score));
   if(level===2) score = Math.min(score, 29);
   else if(level===1) score = Math.min(score, 69);
-  return { level: level, score: score, why: why.join(" · ") };
+  if(score > rainCap) score = rainCap;
+  const rainLed = rainCut >= 14 || rainNow;
+  return { level: level, score: score, why: why.join(" · "), rainPop: pop, rainNow: rainNow, rainLed: rainLed };
 }
 function setHeroScore(s){
   const el = document.getElementById("hero-score-pct");
@@ -8063,7 +8090,7 @@ function setTbScore(s){
   dotEl.style.left = Math.max(3, Math.min(97, 100 - s)) + "%";
   dotEl.classList.add("on");
 }
-function renderVerdict(ps, label, isToday){
+function renderVerdict(ps, label, isToday, rain){
   const card = document.getElementById("verdict-card");
   const title = document.getElementById("verdict-title");
   if(!card || !title) return;
@@ -8076,7 +8103,7 @@ function renderVerdict(ps, label, isToday){
     skillRows(document.getElementById("skill-today"), null);
     return;
   }
-  const v = tbbVerdict(ps);
+  const v = tbbVerdict(ps, rain);
   const s = v.score;
   card.classList.remove("v-go","v-good","v-caution","v-rough","v-stay");
   let band, cls;
@@ -8085,6 +8112,9 @@ function renderVerdict(ps, label, isToday){
   else if(s>=50){ band = "Choppy — pick your window"; cls = "v-caution"; }
   else if(s>=30){ band = "Rough — experienced skippers only"; cls = "v-rough"; }
   else { band = "Stay home today"; cls = "v-stay"; }
+  if(v.rainLed && s >= 50 && s < 85){
+    band = v.rainNow ? "Raining \u2014 pick your window" : (s >= 70 ? "Good day \u2014 rain around" : "Rain around \u2014 pick your window");
+  }
   card.classList.add(cls);
   title.textContent = band;
   const scoreEl = document.getElementById("verdict-score");
@@ -8132,13 +8162,15 @@ async function loadBriefingConditions(){
   const gulfScore = document.getElementById("bfGulfScore"), gulfWhy = document.getElementById("bfGulfWhy");
   if(!bayScore || !bayWhy || !gulfScore || !gulfWhy) return;
   const adv = await bfZoneAdvisories();
+  let bfRain = null;
+  try{ bfRain = (await verdictRainByDate(wxLoc()))[verdictDateKey(new Date())] || null; }catch(e){}
   async function bfZone(zoneId, scoreEl, whyEl, advText){
     try{
       const periods = await getMarinePeriods(zoneId);
       const b = groupMarine(periods)[0];
       const ps = b ? [b.day, b.night].filter(Boolean) : [];
       if(!ps.length) throw 0;
-      const v = tbbVerdict(ps);
+      const v = tbbVerdict(ps, bfRain);
       scoreEl.textContent = v.score + "%";
       const zd = document.getElementById(zoneId === "GMZ830" ? "bfBayDot" : "bfGulfDot");
       const bb2 = tbbBandFor(v.score);
@@ -8211,12 +8243,50 @@ function groupMarine(periods){
   });
   return buckets;
 }
+/* Rain for the verdict (Nov 30, 2026): land-forecast rain chance per calendar
+   date for a location, plus whether rain is in the next few hours. Cached per
+   location; best-effort \u2014 no rain data means no rain adjustment. */
+let verdictRainCache = {};
+let verdictRainMap = null;
+function verdictDateKey(d){ return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate(); }
+async function verdictRainByDate(loc){
+  const key = loc.lat + "," + loc.lng;
+  const hit = verdictRainCache[key];
+  if(hit && (Date.now() - hit.t) < 180000) return hit.map;
+  const map = {};
+  try{
+    const periods = await getPeriods(loc);
+    periods.forEach(function(p){
+      const d = new Date(p.startTime); if(isNaN(d)) return;
+      const k = verdictDateKey(d);
+      const pv = (p.probabilityOfPrecipitation && p.probabilityOfPrecipitation.value) || 0;
+      if(!map[k]) map[k] = {pop: 0, now: false};
+      if(pv > map[k].pop) map[k].pop = pv;
+    });
+    const hrs = await getHourlyPeriods(loc);
+    const nowMs = Date.now(), winEnd = nowMs + 3 * 3600000;
+    let nowRain = false;
+    hrs.forEach(function(h){
+      const t = Date.parse(h.startTime); if(isNaN(t)) return;
+      if(t + 3600000 < nowMs || t > winEnd) return;
+      const sf = String(h.shortForecast || "").toLowerCase();
+      const pv = (h.probabilityOfPrecipitation && h.probabilityOfPrecipitation.value) || 0;
+      if((/rain|shower|drizzle/.test(sf) && pv >= 30) || pv >= 60) nowRain = true;
+    });
+    const tk = verdictDateKey(new Date());
+    if(!map[tk]) map[tk] = {pop: 0, now: false};
+    map[tk].now = nowRain;
+  }catch(e){}
+  verdictRainCache[key] = {t: Date.now(), map: map};
+  return map;
+}
 async function loadMarine(){
   const box = document.getElementById("marine-forecast");
   try{
     const mloc = wxLoc();
     const periods = await getMarinePeriods(mloc.zone);
     marineNow = {buckets: groupMarine(periods), loc: mloc};
+    try{ verdictRainMap = await verdictRainByDate(mloc); }catch(e){ verdictRainMap = null; }
     renderMarine();
   }catch(e){
     box.innerHTML = `<p class="cond-fallback">Forecast unavailable right now \u2014 <a href="https://www.weather.gov/tbw/" target="_blank" rel="noopener" style="color:#fff">see the NWS Tampa Bay forecast</a>.</p>`;
@@ -8239,7 +8309,8 @@ function renderMarine(){
     return;
   }
   const ps = [b.day, b.night].filter(Boolean);
-  renderVerdict(ps, marineNow.loc.label, idx === 0);
+  const rain = verdictRainMap ? verdictRainMap[verdictDateKey(new Date(Date.now() + idx * 86400000))] : null;
+  renderVerdict(ps, marineNow.loc.label, idx === 0, rain);
   ps.forEach(p=>{
     const period = document.createElement("div");
     period.className = "marine-p";

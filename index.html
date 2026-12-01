@@ -4335,6 +4335,12 @@ document.getElementById('tbbc-save').addEventListener('click', function () {
       
       <p>Boats for sale by owner around Tampa Bay — plus trusted local dealers.</p>
     </div>
+    <style>
+    #view-boatsales .boat-card{padding:0;overflow:hidden;display:block;text-decoration:none;color:inherit}
+    #view-boatsales .boat-card img{width:100%;height:190px;object-fit:cover;display:block}
+    #view-boatsales .boat-card .bc-in{padding:14px 16px 16px}
+    </style>
+    <div class="dir-grid" id="dealer-boats-grid" style="margin:16px 0 4px"></div>
     <div class="pill-row">
       <button class="pill sel" id="pill-owner" onclick="boatTab('owner')"><svg class=ic aria-hidden=true><use href=#i-fish></use></svg> For Sale by Owner</button>
       <button class="pill" id="pill-dealer" onclick="boatTab('dealer')"><svg class=ic aria-hidden=true><use href=#i-store></use></svg> Local Dealers</button>
@@ -8567,6 +8573,22 @@ function renderOwner(){
     <div class="dir-price">${b[2]}</div><div class="contact"><svg class=ic aria-hidden=true><use href=#i-phone></use></svg> ${b[4]}</div></div>`).join("")
     : '<div class="no-results">No boats listed yet — <b>be the first.</b> List yours free and it shows up here.</div>';
 }
+const DEALER_BOATS = [ // [title, details, price, photo, dealer listing URL] — Boater's World Bradenton, dealer-approved Dec 1, 2026
+ ["2027 Monterey Elite 34 OB","New · 34 ft bowrider","$499,977","assets/bw-monterey34.jpg","https://www.boatersworldbradenton.com/NEW-Inventory-2027-Monterey-Boat-Elite-34-OB-Bradenton-FL-19292638"],
+ ["2026 Jupiter 32","New · 32 ft center console","$459,977","assets/bw-jupiter32.jpg","https://www.boatersworldbradenton.com/NEW-Inventory-2026-Jupiter-Boat-32-Bradenton-FL-17619625"],
+ ["2026 Blackfin 332 CC","New · 33 ft center console","$449,977","assets/bw-blackfin332.jpg","https://www.boatersworldbradenton.com/NEW-Inventory-2026-Blackfin-Boat-332-CC-Bradenton-FL-18297728"],
+ ["2026 Twin Vee 340 GFX CC","New · 34 ft power catamaran","$414,999","assets/bw-twinvee340gfx.jpg","https://www.boatersworldbradenton.com/NEW-Inventory-2026-Twin-Vee-Boat-340-GFX-CC-Bradenton-FL-18113200"],
+ ["2026 Twin Vee 280 GFX DC","New · 28 ft power catamaran","$319,977","assets/bw-twinvee280.webp","https://www.boatersworldbradenton.com/NEW-Inventory-2026-Twin-Vee-Boat-280-GFX-DC-Bradenton-FL-18643448"],
+ ["2023 Scout 305 LXF","Used · 30 ft center console · 280 hrs","$309,977","assets/bw-scout305.jpg","https://www.boatersworldbradenton.com/USED-Inventory-2023-Scout-Boat-305-LXF-Bradenton-FL-19096868"],
+ ["2026 Blackfin 272 CC","New · 27 ft center console","$299,977","assets/bw-blackfin272.jpg","https://www.boatersworldbradenton.com/NEW-Inventory-2026-Blackfin-Boat-272-CC-Bradenton-FL-18636924"],
+ ["2027 Monterey Elite 30 OB","New · 30 ft bowrider","$294,977","assets/bw-monterey30a.jpg","https://www.boatersworldbradenton.com/NEW-Inventory-2027-Monterey-Boat-Elite-30-OB-Bradenton-FL-18983004"],
+ ["2027 Monterey Elite 30 OB","New · 32 ft 5 in bowrider","$269,977","assets/bw-monterey30b.jpg","https://www.boatersworldbradenton.com/NEW-Inventory-2027-Monterey-Boat-Elite-30-OB-Bradenton-FL-19014890"]
+];
+function renderDealerBoats(){
+  document.getElementById("dealer-boats-grid").innerHTML = DEALER_BOATS.map(b=>`
+    <a class="dir-card boat-card" href="${b[4]}" target="_blank" rel="noopener"><img loading="lazy" src="${b[3]}" alt="${b[0]}"><div class="bc-in"><div class="city">Bradenton</div><h4>${b[0]}</h4><div class="type">${b[1]}</div>
+    <div class="dir-price">${b[2]}</div><div class="contact"><svg class=ic aria-hidden=true><use href=#i-phone></use></svg> Robert — Boater's World · (214) 773-4039</div></div></a>`).join("");
+}
 function renderDealers(){
   const q = document.getElementById("dealer-input").value.trim().toLowerCase();
   const list = DEALERS.filter(d => !q || d.slice(0,3).join(" ").toLowerCase().includes(q));
@@ -8881,7 +8903,7 @@ function renderBriefing(){
     }
   }catch(e){}
 }
-["renderGrid","renderDir","updateCartUI","renderCalendar","loadTides","loadFutureTides","loadTideCurve","loadMarine","loadWaves","loadSpot","loadDoppler","loadWeek","loadHourly","loadPressure","loadUv","loadSunMoon","loadVisibility","loadMoreCond","renderFuel","renderSvc","renderOwner","renderDealers","renderGear","renderBriefing","loadBriefingConditions"].forEach(fn=>{ try{ window[fn](); }catch(e){ console.warn("init "+fn+" failed:", e.message); } });
+["renderGrid","renderDir","updateCartUI","renderCalendar","loadTides","loadFutureTides","loadTideCurve","loadMarine","loadWaves","loadSpot","loadDoppler","loadWeek","loadHourly","loadPressure","loadUv","loadSunMoon","loadVisibility","loadMoreCond","renderFuel","renderSvc","renderOwner","renderDealers","renderDealerBoats","renderGear","renderBriefing","loadBriefingConditions"].forEach(fn=>{ try{ window[fn](); }catch(e){ console.warn("init "+fn+" failed:", e.message); } });
 /* Weather auto-refresh: re-pull every 5 minutes while the page is open (and on return to the tab if stale), so the "Last checked" stamps and the data behind them stay current. */
 let __wxLastRefresh = Date.now();
 function refreshWeather(){

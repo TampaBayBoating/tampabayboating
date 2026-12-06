@@ -3765,7 +3765,7 @@ document.getElementById('tbbc-save').addEventListener('click', function () {
     </div>
     <div class="pill-row" style="text-align:center; margin-bottom:14px">
       <button class="pill sel" id="pill-parts" onclick="partTab('Parts')"><svg class=ic aria-hidden=true><use href=#i-parts></use></svg> Parts Stores</button>
-      <button class="pill" id="pill-fab" onclick="partTab('Fab')"><svg class=ic aria-hidden=true><use href=#i-fab></use></svg> Fabrication</button>
+      <button class="pill" id="pill-pfab" onclick="partTab('Fab')"><svg class=ic aria-hidden=true><use href=#i-fab></use></svg> Fabrication</button>
     </div>
     <div class="dir-search"><input id="part-input" type="search" placeholder="Search parts & supply..." oninput="renderParts()"></div>
     <div class="dir-grid" id="part-grid"></div>
@@ -4959,7 +4959,7 @@ const PARTS = [
  ["Quality T Tops","Tarpon Springs","Fab","Custom T-tops","Tarpon Springs",""],
 ];
 let partMode = "Parts";
-function partTab(m){ partMode=m; ["Parts","Fab"].forEach(c=>{ const el=document.getElementById("pill-"+(c==="Parts"?"parts":"fab")); if(el) el.classList.toggle("sel",c===m); }); renderParts(); }
+function partTab(m){ partMode=m; ["Parts","Fab"].forEach(c=>{ const el=document.getElementById("pill-"+(c==="Parts"?"parts":"pfab")); if(el) el.classList.toggle("sel",c===m); }); renderParts(); }
 function renderParts(){
   const q = document.getElementById("part-input").value.trim().toLowerCase();
   const list = PARTS.filter(b => b[2]===partMode && (!q || (b[0]+" "+b[1]+" "+b[3]).toLowerCase().includes(q)));

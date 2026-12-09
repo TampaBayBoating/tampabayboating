@@ -36,6 +36,10 @@ a{color:#0072b2}
 .vp-news{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
 .vp-news h3{margin:0 0 4px;color:var(--navy)} .vp-news p{margin:0 0 8px;color:#33536e;font-size:.93rem;line-height:1.5}
 .vp-fine{color:var(--muted);font-size:.8rem;line-height:1.5;margin-top:16px}
+
+#tbb-share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+#tbb-share-row .tbb-share-label{font-weight:700;color:#fff;font-size:.95rem}
+.tbb-share-btn{background:#fff;border:1px solid #0a2540;color:#0a2540;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2}
 </style></head>
 <body>
 <header class="vp-head">
@@ -44,6 +48,14 @@ a{color:#0072b2}
 <span class="vp-kick">Tampa Bay Boating News</span>
 <h1>Beer Can Island vs. the County — It Comes Down to December 17</h1>
 <p>Nine years of fighting, $45,000 in fines, and one island with no zoning. On December 17, Beer Can Island's owners face Hillsborough County's Code Enforcement Board — and they're asking Tampa Bay boaters to pack the room.</p>
+<div id="tbb-share-row">
+<span class="tbb-share-label">Share this story:</span>
+<button type="button" class="tbb-share-btn" id="tbb-share-native">Share</button>
+<a class="tbb-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftampabayboating.com%2Fbeer-can-island.html" target="_blank" rel="noopener">Facebook</a>
+<a class="tbb-share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftampabayboating.com%2Fbeer-can-island.html&text=Beer%20Can%20Island%20vs.%20the%20County%20%E2%80%94%20It%20Comes%20Down%20to%20December%2017" target="_blank" rel="noopener">X</a>
+<a class="tbb-share-btn" href="sms:?&body=Beer%20Can%20Island%20vs.%20the%20County%20%E2%80%94%20It%20Comes%20Down%20to%20December%2017%20https%3A%2F%2Ftampabayboating.com%2Fbeer-can-island.html">Text</a>
+<button type="button" class="tbb-share-btn" id="tbb-share-copy">Copy link</button>
+</div>
 <img src="assets/map-aerial-beercan.jpg" alt="Satellite view of Pine Key — Beer Can Island — and its sandbar in Hillsborough Bay">
 <div class="vp-cap">Pine Key — Beer Can Island — in Hillsborough Bay. Map imagery: Esri, Maxar, Earthstar Geographics</div>
 </div>
@@ -136,5 +148,15 @@ document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')
 b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');
 window.scrollTo({top:document.querySelector('.vp-main').offsetTop-8,behavior:'smooth'});
 })});
+</script>
+<script>
+(function(){
+var url='https://tampabayboating.com/beer-can-island.html', title='Beer Can Island vs. the County — It Comes Down to December 17';
+function copyLink(btn,txt){var o=btn.textContent;function done(){btn.textContent=txt;setTimeout(function(){btn.textContent=o;},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){done();});}else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}}
+var n=document.getElementById('tbb-share-native');
+n.addEventListener('click',function(){if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}else{copyLink(n,'Link copied');}});
+var c=document.getElementById('tbb-share-copy');
+c.addEventListener('click',function(){copyLink(c,'Copied');});
+})();
 </script>
 </body></html>

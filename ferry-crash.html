@@ -36,6 +36,10 @@ a{color:#0072b2}
 .vp-news{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
 .vp-news h3{margin:0 0 4px;color:var(--navy)} .vp-news p{margin:0 0 8px;color:#33536e;font-size:.93rem;line-height:1.5}
 .vp-fine{color:var(--muted);font-size:.8rem;line-height:1.5;margin-top:16px}
+
+#tbb-share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+#tbb-share-row .tbb-share-label{font-weight:700;color:#fff;font-size:.95rem}
+.tbb-share-btn{background:#fff;border:1px solid #0a2540;color:#0a2540;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2}
 </style></head>
 <body>
 <header class="vp-head">
@@ -44,6 +48,14 @@ a{color:#0072b2}
 <span class="vp-kick">Tampa Bay Boating News</span>
 <h1>The Deadly Clearwater Ferry Crash — The Full Story</h1>
 <p>One night under the Memorial Causeway left one man dead, ten people hurt, and the man behind Jannus Live facing prison, lawsuits, and the end of everything he built in St. Pete.</p>
+<div id="tbb-share-row">
+<span class="tbb-share-label">Share this story:</span>
+<button type="button" class="tbb-share-btn" id="tbb-share-native">Share</button>
+<a class="tbb-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftampabayboating.com%2Fferry-crash.html" target="_blank" rel="noopener">Facebook</a>
+<a class="tbb-share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftampabayboating.com%2Fferry-crash.html&text=The%20Deadly%20Clearwater%20Ferry%20Crash%20%E2%80%94%20The%20Full%20Story" target="_blank" rel="noopener">X</a>
+<a class="tbb-share-btn" href="sms:?&body=The%20Deadly%20Clearwater%20Ferry%20Crash%20%E2%80%94%20The%20Full%20Story%20https%3A%2F%2Ftampabayboating.com%2Fferry-crash.html">Text</a>
+<button type="button" class="tbb-share-btn" id="tbb-share-copy">Copy link</button>
+</div>
 <img src="assets/ferry-crash-uscg.jpg" alt="The damaged Clearwater Ferry under the Memorial Causeway on the night of April 27, 2025, with a response boat alongside">
 <div class="vp-cap">The Clearwater Ferry under the Memorial Causeway, the night of April 27, 2025. Photo: U.S. Coast Guard</div>
 </div>
@@ -140,5 +152,15 @@ document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')
 b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');
 window.scrollTo({top:document.querySelector('.vp-main').offsetTop-8,behavior:'smooth'});
 })});
+</script>
+<script>
+(function(){
+var url='https://tampabayboating.com/ferry-crash.html', title='The Deadly Clearwater Ferry Crash — The Full Story';
+function copyLink(btn,txt){var o=btn.textContent;function done(){btn.textContent=txt;setTimeout(function(){btn.textContent=o;},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){done();});}else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}}
+var n=document.getElementById('tbb-share-native');
+n.addEventListener('click',function(){if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}else{copyLink(n,'Link copied');}});
+var c=document.getElementById('tbb-share-copy');
+c.addEventListener('click',function(){copyLink(c,'Copied');});
+})();
 </script>
 </body></html>

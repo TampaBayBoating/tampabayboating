@@ -49,7 +49,12 @@ a{color:#0072b2}
 .phx-bar{background:#e3e9ee;border-radius:999px;height:16px;overflow:hidden;margin:8px 0 4px}
 .phx-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#ff8c00);border-radius:999px}
 .phx-route{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:2px}
-</style></head>
+#phx-map{height:380px;width:100%;border-radius:10px;margin:6px 0 4px;background:#dcebf5}
+#phx-map img{width:auto;max-width:none;border-radius:0;margin:0}
+.phx-map-cap{color:var(--muted);font-size:.8rem;line-height:1.45;margin:0 0 10px}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
 <body>
 <header class="vp-head">
 <a class="vp-brand" href="https://tampabayboating.com/"><img src="https://tampabayboating.com/assets/tbb-logo-medallion.webp" alt="Tampa Bay Boating logo"><span><b>Tampa Bay Boating</b><small>Bringing the boating community together.</small></span></a>
@@ -97,6 +102,8 @@ a{color:#0072b2}
 <section class="panel" id="p3">
 <div class="zcard">
 <h3>Where is he right now?</h3>
+<div id="phx-map" role="img" aria-label="Map of Oliver Widger's reported positions from Port Townsend to the South Pacific, with Cape Horn ahead"></div>
+<p class="phx-map-cap">His reported positions, from his public tracker. Gold line: Port Townsend to today. The orange dot in the far south is Cape Horn, his next milestone.</p>
 <div class="phx-grid">
 <div class="phx-stat"><small>Day of voyage</small><b id="phx-day">Day 70</b></div>
 <div class="phx-stat"><small>Position</small><b id="phx-pos">46.7&deg;S, 88.1&deg;W</b></div>
@@ -158,6 +165,33 @@ var n=document.getElementById('tbb-share-native');
 n.addEventListener('click',function(){if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}else{copyLink(n,'Link copied');}});
 var c=document.getElementById('tbb-share-copy');
 c.addEventListener('click',function(){copyLink(c,'Copied');});
+})();
+</script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function(){
+var inited=false;
+function initPhx(){
+if(inited||typeof L==='undefined'){return;}
+var el=document.getElementById('phx-map');
+if(!el){return;}
+inited=true;
+var map=L.map('phx-map',{scrollWheelZoom:false,tap:true});
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+var track=[[48.12,-122.76],[48.37,-124.62],[-13.566,-114.283],[-36.873,-102.510],[-42.00,-94.00],[-46.333,-88.650],[-46.633,-88.083]];
+L.polyline(track,{color:'#ffb703',weight:3,opacity:.95}).addTo(map);
+function dot(ll,fill,r){return L.circleMarker(ll,{radius:r,color:'#0a2540',weight:2,fillColor:fill,fillOpacity:1});}
+dot([48.12,-122.76],'#ffffff',6).addTo(map).bindPopup('Left Port Townsend Oct 2, 2026');
+dot([-46.633,-88.083],'#ffb703',8).addTo(map).bindPopup('Dec 11, 2026 — Day 70. 46.7°S, 88.1°W. About 8,690 miles sailed.');
+dot([-55.98,-67.27],'#ff8c00',7).addTo(map).bindPopup('Cape Horn — about 960 miles ahead');
+var b=L.latLngBounds(track.concat([[-55.98,-67.27]]));
+map.fitBounds(b,{padding:[24,24]});
+setTimeout(function(){map.invalidateSize();},60);
+}
+var btn=document.querySelector('.vp-tab[data-p="p3"]');
+if(btn){btn.addEventListener('click',function(){setTimeout(initPhx,30);});}
+var p3=document.getElementById('p3');
+if(p3&&p3.classList.contains('on')){initPhx();}
 })();
 </script>
 </body></html>

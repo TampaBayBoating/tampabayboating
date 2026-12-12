@@ -62,6 +62,8 @@ a{color:#0072b2}
 <span class="vp-kick">Tampa Bay Boating News</span>
 <h1>Sailing With Phoenix — One Man, One Boat, Around the World Alone</h1>
 <p>Oliver Widger walked away from an 11-year corporate job, taught himself to sail from YouTube videos, and crossed the Pacific alone with his cat. Now he is out there again — sailing solo and nonstop around the entire planet, and posting a video every single day.</p>
+<img src="https://tampabayboating.com/assets/phoenix-departure.jpg" alt="Phoenix do Mar under sail at sunset on departure day">
+<p style="color:#9db8c8;font-size:.82rem;margin:8px 0 0">Phoenix do Mar under sail at sunset, the day she left. Photo: Oliver Widger (@sailing_with_phoenix)</p>
 <div id="tbb-share-row">
 <span class="tbb-share-label">Share this story:</span>
 <button type="button" class="tbb-share-btn" id="tbb-share-native">Share</button>
@@ -92,6 +94,8 @@ a{color:#0072b2}
 
 <section class="panel" id="p2">
 <div class="zcard">
+<img src="https://tampabayboating.com/assets/phoenix-oliver.jpg" alt="Oliver Widger aboard Phoenix do Mar in the Southern Ocean" style="width:100%;border-radius:12px;display:block;margin-bottom:12px">
+<p style="color:#5a7182;font-size:.82rem;margin:0 0 12px">Oliver Widger aboard Phoenix do Mar, Day 69 of the voyage. Still: @sailing_with_phoenix</p>
 <h3>The diagnosis that started it</h3>
 <p>Oliver Widger spent 11 years in a corporate job, managing at a tire company. Then came a diagnosis of Klippel-Feil syndrome — a condition where vertebrae in the neck are fused, carrying a risk of paralysis. Faced with that, he quit, cashed out his 401(k), and bought a $50,000 Com-Pac 33 sailboat. He named it Phoenix, after his rescue cat.</p>
 <p>He had never really sailed. He taught himself from YouTube videos. In 2025 he sailed solo from Oregon to Hawaii with the cat aboard — departing April 30 and reaching Oahu on May 24, 25 days later, despite a steering failure mid-passage. The Coast Guard escorted him into the harbor.</p>
@@ -105,16 +109,16 @@ a{color:#0072b2}
 <div id="phx-map" role="img" aria-label="Map of Oliver Widger's reported positions from Port Townsend to the South Pacific, with Cape Horn ahead"></div>
 <p class="phx-map-cap">His reported positions, from his public tracker. Gold line: Port Townsend to today. The orange dot in the far south is Cape Horn, his next milestone.</p>
 <div class="phx-grid">
-<div class="phx-stat"><small>Day of voyage</small><b id="phx-day">Day 70</b></div>
-<div class="phx-stat"><small>Position</small><b id="phx-pos">46.7&deg;S, 88.1&deg;W</b></div>
-<div class="phx-stat"><small>Miles sailed</small><b id="phx-miles">&asymp;8,690 miles</b></div>
-<div class="phx-stat"><small>Next milestone</small><b id="phx-next">Cape Horn, &asymp;960 nm ahead</b></div>
+<div class="phx-stat"><small>Day of voyage</small><b id="phx-day">Day 72</b></div>
+<div class="phx-stat"><small>Position</small><b id="phx-pos">46.9&deg;S, 88.0&deg;W</b></div>
+<div class="phx-stat"><small>Miles sailed</small><b id="phx-miles">&asymp;11,270 miles</b></div>
+<div class="phx-stat"><small>Next milestone</small><b id="phx-next">Cape Horn, &asymp;943 nm ahead</b></div>
 </div>
 <p style="margin-bottom:4px"><b style="color:var(--navy)">Progress around the world</b></p>
-<div class="phx-bar"><i id="phx-bar-fill" style="width:29%"></i></div>
-<div class="phx-route"><span>Port Townsend</span><span id="phx-pct">29% of the way around</span><span>Back to Port Townsend</span></div>
-<p>He is in the South Pacific, about 1,540 nautical miles southeast of Easter Island. At his current pace, Cape Horn is about 9 days ahead. His estimated finish is early June 2027.</p>
-<p class="vp-fine" style="margin-top:6px">Position as of Dec 11, 2026, from Oliver Widger's own public tracker. This panel is updated as his voyage continues.</p>
+<div class="phx-bar"><i id="phx-bar-fill" style="width:38%"></i></div>
+<div class="phx-route"><span>Port Townsend</span><span id="phx-pct">38% of the way around</span><span>Back to Port Townsend</span></div>
+<p>He is in the Southern Ocean, about 1,550 nautical miles southeast of Easter Island. At his recent pace, Cape Horn is about a week ahead. His estimated finish is early June 2027.</p>
+<p class="vp-fine" style="margin-top:6px">Position as of Dec 12, 2026, from Oliver Widger's own public tracker. This panel is updated as his voyage continues.</p>
 <div class="vp-links"><a href="https://www.predictwind.com/tracking/SY_Phoenix" target="_blank" rel="noopener">See his official live tracker</a></div>
 </div>
 </section>
@@ -147,7 +151,7 @@ a{color:#0072b2}
 <a href="https://tampabayboating.com/">Events Calendar</a>
 </div>
 
-<p class="vp-fine">Facts in this story were checked against reporting by the Associated Press, Fast Company and People, and Oliver Widger's own public PredictWind tracker, December 11, 2026. Corrections: david@tampabayboating.com</p>
+<p class="vp-fine">Facts in this story were checked against reporting by the Associated Press, Fast Company and People, and Oliver Widger's own public PredictWind tracker, December 12, 2026. Photos: Oliver Widger (@sailing_with_phoenix). Corrections: david@tampabayboating.com</p>
 </main>
 <script>
 document.querySelectorAll('.vp-tab').forEach(function(b){b.addEventListener('click',function(){
@@ -178,12 +182,12 @@ if(!el){return;}
 inited=true;
 var map=L.map('phx-map',{scrollWheelZoom:false,tap:true});
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-var track=[[48.12,-122.76],[48.37,-124.62],[-13.566,-114.283],[-36.873,-102.510],[-42.00,-94.00],[-46.333,-88.650],[-46.633,-88.083]];
+var track=[[48.12,-122.76],[48.37,-124.62],[-13.566,-114.283],[-36.873,-102.510],[-42.00,-94.00],[-46.333,-88.650],[-46.633,-88.083],[-46.890,-87.998]];
 L.polyline(track,{color:'#ffb703',weight:3,opacity:.95}).addTo(map);
 function dot(ll,fill,r){return L.circleMarker(ll,{radius:r,color:'#0a2540',weight:2,fillColor:fill,fillOpacity:1});}
 dot([48.12,-122.76],'#ffffff',6).addTo(map).bindPopup('Left Port Townsend Oct 2, 2026');
-dot([-46.633,-88.083],'#ffb703',8).addTo(map).bindPopup('Dec 11, 2026 — Day 70. 46.7°S, 88.1°W. About 8,690 miles sailed.');
-dot([-55.98,-67.27],'#ff8c00',7).addTo(map).bindPopup('Cape Horn — about 960 miles ahead');
+dot([-46.890,-87.998],'#ffb703',8).addTo(map).bindPopup('Dec 12, 2026 — Day 72. 46.9°S, 88.0°W. About 11,270 miles sailed.');
+dot([-55.98,-67.27],'#ff8c00',7).addTo(map).bindPopup('Cape Horn — about 943 nautical miles ahead');
 var b=L.latLngBounds(track.concat([[-55.98,-67.27]]));
 map.fitBounds(b,{padding:[24,24]});
 setTimeout(function(){map.invalidateSize();},60);

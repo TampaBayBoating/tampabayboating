@@ -103,6 +103,16 @@ function pgSub(name, btn){
 }
 var q = new URLSearchParams(location.search).get('tab');
 if(q){ var b = document.querySelectorAll('.tab')[{dec4:0,dec5:1,dec11:2,dec12:3,dec18:4,dec19:5}[q]]; if(b) b.click(); }
+if(!q){
+  var pdays = [4,5,11,12,18,19];
+  var pnow = new Date();
+  var ppick = pdays.length - 1;
+  if(pnow.getFullYear() === 2026 && pnow.getMonth() === 11){
+    for(var pi = 0; pi < pdays.length; pi++){ if(pnow.getDate() <= pdays[pi]){ ppick = pi; break; } }
+  } else if(pnow < new Date(2026, 11, 4)){ ppick = 0; }
+  var ptb = document.querySelectorAll('.tab')[ppick];
+  if(ptb) ptb.click();
+}
 var s = new URLSearchParams(location.search).get('sub');
 if(s === 'south'){ var sb = document.querySelectorAll('.subtab')[1]; if(sb) sb.click(); }
 </script>

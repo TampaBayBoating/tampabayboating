@@ -64,6 +64,8 @@ a{color:#0072b2}
 <p>Oliver Widger walked away from an 11-year corporate job, taught himself to sail from YouTube videos, and crossed the Pacific alone with his cat. Now he is out there again — sailing solo and nonstop around the entire planet, and posting a video every single day.</p>
 <img src="https://tampabayboating.com/assets/phoenix-departure.jpg" alt="Phoenix do Mar under sail at sunset on departure day">
 <p style="color:#9db8c8;font-size:.82rem;margin:8px 0 0">Phoenix do Mar under sail at sunset, the day she left. Photo: Oliver Widger (@sailing_with_phoenix)</p>
+<video controls playsinline preload="metadata" poster="https://tampabayboating.com/assets/phoenix-card-banner.jpg" style="width:100%;border-radius:14px;display:block;margin-top:14px" src="https://tampabayboating.com/assets/phoenix-update-dec13.mp4"></video>
+<p style="color:#9db8c8;font-size:.82rem;margin:8px 0 0">The latest update, December 13, 2026. Narrated by Tampa Bay Boating. Footage: Oliver Widger (@sailing_with_phoenix)</p>
 <div id="tbb-share-row">
 <span class="tbb-share-label">Share this story:</span>
 <button type="button" class="tbb-share-btn" id="tbb-share-native">Share</button>
@@ -112,12 +114,12 @@ a{color:#0072b2}
 <div class="phx-stat"><small>Day of voyage</small><b id="phx-day">Day 72</b></div>
 <div class="phx-stat"><small>Position</small><b id="phx-pos">46.9&deg;S, 88.0&deg;W</b></div>
 <div class="phx-stat"><small>Miles sailed</small><b id="phx-miles">&asymp;11,270 miles</b></div>
-<div class="phx-stat"><small>Next milestone</small><b id="phx-next">Cape Horn, &asymp;943 nm ahead</b></div>
+<div class="phx-stat"><small>Next milestone</small><b id="phx-next">Cape Horn, &asymp;840 nm ahead</b></div>
 </div>
 <p style="margin-bottom:4px"><b style="color:var(--navy)">Progress around the world</b></p>
 <div class="phx-bar"><i id="phx-bar-fill" style="width:38%"></i></div>
 <div class="phx-route"><span>Port Townsend</span><span id="phx-pct">38% of the way around</span><span>Back to Port Townsend</span></div>
-<p>He is in the Southern Ocean, about 1,550 nautical miles southeast of Easter Island. At his recent pace, Cape Horn is about a week ahead. His estimated finish is early June 2027.</p>
+<p>He is in the Southern Ocean. This morning's tracker fix, December 13, put him at 48°27′S, 86°32′W, doing 6.3 knots heading southeast, about 1,670 nautical miles southeast of Easter Island. At his recent pace, Cape Horn is about a week ahead. His estimated finish is early June 2027.</p>
 <p class="vp-fine" style="margin-top:6px">Position as of Dec 12, 2026, from Oliver Widger's own public tracker. This panel is updated as his voyage continues.</p>
 <div class="vp-links"><a href="https://www.predictwind.com/tracking/SY_Phoenix" target="_blank" rel="noopener">See his official live tracker</a></div>
 </div>
@@ -187,7 +189,8 @@ L.polyline(track,{color:'#ffb703',weight:3,opacity:.95}).addTo(map);
 function dot(ll,fill,r){return L.circleMarker(ll,{radius:r,color:'#0a2540',weight:2,fillColor:fill,fillOpacity:1});}
 dot([48.12,-122.76],'#ffffff',6).addTo(map).bindPopup('Left Port Townsend Oct 2, 2026');
 dot([-46.890,-87.998],'#ffb703',8).addTo(map).bindPopup('Dec 12, 2026 — Day 72. 46.9°S, 88.0°W. About 11,270 miles sailed.');
-dot([-55.98,-67.27],'#ff8c00',7).addTo(map).bindPopup('Cape Horn — about 943 nautical miles ahead');
+dot([-48.45,-86.533],'#4cc9f0',8).addTo(map).bindPopup('Dec 13, 2026 — 48°27′S, 86°32′W. About 840 nautical miles to Cape Horn.');
+dot([-55.98,-67.27],'#ff8c00',7).addTo(map).bindPopup('Cape Horn — about 840 nautical miles ahead');
 var b=L.latLngBounds(track.concat([[-55.98,-67.27]]));
 map.fitBounds(b,{padding:[24,24]});
 setTimeout(function(){map.invalidateSize();},60);

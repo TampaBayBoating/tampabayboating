@@ -132,4 +132,31 @@ var c=document.getElementById('tbb-share-copy');
 c.addEventListener('click',function(){copyLink(c,'Copied');});
 })();
 </script>
+
+<style>
+.lb-ov{position:fixed;inset:0;background:#000;display:none;align-items:center;justify-content:center;z-index:99999}
+.lb-ov.open{display:flex}
+.lb-ov img{max-width:100%;max-height:100%;object-fit:contain}
+.lb-x{position:absolute;top:14px;right:18px;color:#fff;font-size:34px;line-height:1;background:rgba(0,0,0,.45);border:0;border-radius:50%;width:48px;height:48px;cursor:pointer}
+img.lb-tap{cursor:zoom-in}
+</style>
+<script>
+(function(){
+var ov=document.createElement('div');ov.className='lb-ov';
+var im=document.createElement('img');im.alt='';
+var x=document.createElement('button');x.className='lb-x';x.textContent='\u00D7';x.setAttribute('aria-label','Close');
+ov.appendChild(im);ov.appendChild(x);document.body.appendChild(ov);
+function close(){ov.classList.remove('open');if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();}
+ov.addEventListener('click',close);
+document.querySelectorAll('img').forEach(function(p){
+if(p.src.indexOf('tbb-logo-medallion')>-1)return;
+p.classList.add('lb-tap');
+p.addEventListener('click',function(){
+im.src=p.currentSrc||p.src;
+ov.classList.add('open');
+if(ov.requestFullscreen)ov.requestFullscreen().catch(function(){});
+});
+});
+})();
+</script>
 </body></html>

@@ -3056,6 +3056,7 @@ function twlPlay(btn){
         <button class="map-filter" data-cat="ramp" style="--c:#4f46e5" onclick="mapFilter('ramp',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-anchor></use></svg> Boat Ramps</button>
         <button class="map-filter" data-cat="restroom" style="--c:#6d28d9" onclick="mapFilter('restroom',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-wc></use></svg> Restrooms</button>
         <button class="map-filter" data-cat="cam" style="--c:#e02424" onclick="mapFilter('cam',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-video></use></svg> Live Cams</button>
+        <button class="map-filter" data-cat="voyage" style="--c:#c9a227" onclick="mapFilter('voyage',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-ship></use></svg> SY Phoenix Voyage</button>
         <button class="map-filter" data-cat="tricky" style="--c:#991b1b" onclick="mapFilter('tricky',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-siren></use></svg> Tricky Water</button>
       </div>
       <div class="map-group">
@@ -4672,7 +4673,7 @@ const RAMP_CLASS = {"Gandy Boat Ramp": "PAID", "Causeway Boat Ramp": "PAID", "Pi
 window.tbbFeeMode=null;
 /* MAP_PINS_PENDING retired 2026-10-10: 201 pins re-verified and restored. 4 rejected (stay off map): Anclote River Sandbar (play, wrong location), The Club at Treasure Island (fuel, no fuel dock), The Landing at Tarpon Springs Marina (fuel, dupe), Carefree Boat Club Tierra Verde (club, 2 sources only). Marjorie Park Yacht Basin restored 2026-10-25: fuel dock reopened, triple-verified in marjorie-park-fuel-reverify-oct25.md. See map-research/reverify-*.md */
 const MAP_PINS_PENDING = [];
-const MAP_COLORS = {charter:"#0a2540", fuel:"#e25822",  bait:"#2e9e5b", tackle:"#0d9488", dine:"#8b5cf6", play:"#0e7490", club:"#d946ef", storage:"#f59e0b", stay:"#2563eb", rentv:"#eab308", rentl:"#475569", dealer:"#e11d48", trailer:"#92400e", parts:"#65a30d", service:"#64748b", detail:"#0891b2", ramp:"#4f46e5", restroom:"#6d28d9", cam:"#e02424", fish:"#0e7a5f", rent:"#0284c7", ice:"#22d3ee", springs:"#db2777", sights:"#9333ea", tricky:"#991b1b"};
+const MAP_COLORS = {voyage:"#c9a227", charter:"#0a2540", fuel:"#e25822",  bait:"#2e9e5b", tackle:"#0d9488", dine:"#8b5cf6", play:"#0e7490", club:"#d946ef", storage:"#f59e0b", stay:"#2563eb", rentv:"#eab308", rentl:"#475569", dealer:"#e11d48", trailer:"#92400e", parts:"#65a30d", service:"#64748b", detail:"#0891b2", ramp:"#4f46e5", restroom:"#6d28d9", cam:"#e02424", fish:"#0e7a5f", rent:"#0284c7", ice:"#22d3ee", springs:"#db2777", sights:"#9333ea", tricky:"#991b1b"};
 window.mapFilter=function(cat,btn){
   document.querySelectorAll('.map-filter').forEach(x => x.classList.remove('active'));
   if(btn) btn.classList.add('active');
@@ -4681,8 +4682,8 @@ window.mapFilter=function(cat,btn){
   if(feeRow) feeRow.style.display = (cat==='ramp') ? '' : 'none';
   window.tbbWantedCat=cat;
   if(window.tbbMapInit) window.tbbMapInit();
-  var go=function(){ if(window.tbbDraw) window.tbbDraw(cat); };
-  if(window.TBBLoadAllPins){ if(cat==='all'||cat==='cam') window.TBBLoadAllPins().then(go); else window.TBBLoadCat(cat).then(go); }
+  var go=function(){ if(window.tbbDraw) window.tbbDraw(cat); if(cat==='voyage' && window.tbbMap && typeof TBB_VOYAGE!=='undefined'){ try{ window.tbbMap.flyTo([TBB_VOYAGE.lat,TBB_VOYAGE.lng],4,{duration:1.4}); }catch(e){} } };
+  if(window.TBBLoadAllPins){ if(cat==='all'||cat==='cam'||cat==='voyage') window.TBBLoadAllPins().then(go); else window.TBBLoadCat(cat).then(go); }
   else go();
 };
 window.rampFeeFilter=function(mode){
@@ -4800,6 +4801,14 @@ window.tbbMapInit=(function(){
           cm.on('click', function(){ if(window.tbbOpenCamPin) window.tbbOpenCamPin(ci); });
           layer.addLayer(cm);
         });
+      }
+    }catch(e){}
+    try{
+      if((cat==='all' || cat==='voyage') && typeof TBB_VOYAGE!=='undefined'){
+        const vicon = L.divIcon({className:'tbb-pin', html:'<div style="width:26px;height:26px;border-radius:50%;background:#c9a227;border:2px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M13 4v11h6.5L13 4zM11 7.6V15H5.9L11 7.6zM4 17.5h16l-2.2 3H6.4L4 17.5z" fill="#fff"/></svg></div>', iconSize:[30,30], iconAnchor:[15,15]});
+        const vm = L.marker([TBB_VOYAGE.lat, TBB_VOYAGE.lng], {icon:vicon, title:'Oliver Widger \u2014 SY Phoenix'});
+        vm.on('click', function(){ if(window.tbbOpenVoyagePin) window.tbbOpenVoyagePin(); });
+        layer.addLayer(vm);
       }
     }catch(e){}
   }
@@ -4940,6 +4949,42 @@ function renderCams(){
 }
 renderCams();
 tbbArmCamAutoplay();
+</script>
+<script>
+/* ===== SY Phoenix voyage pin (special marker on the Boater's Map) =====
+   One-off tracker pin for Oliver Widger's solo nonstop sail around the world,
+   drawn alongside the Live Cams as a standalone marker (not a pin-data category).
+   POSITION IS A DATED FIX: lat/lng/day/miles below are the Dec 15, 2026 fix from
+   his tracker. Update these four values with each new verified fix. */
+const TBB_VOYAGE = {name:"Oliver Widger \u2014 SY Phoenix", lat:-51.2333, lng:-80.5000, pos:"51\u00B014\u2032S 80\u00B030\u2032W", day:74, miles:"9,175", asof:"Dec 15, 2026", tracker:"https://www.predictwind.com/tracking/SY_Phoenix", story:"https://tampabayboating.com/phoenix-voyage.html"};
+window.tbbVoyagePopupHtml=function(){
+  var v=TBB_VOYAGE;
+  var pill='display:inline-block;margin-top:7px;background:#0a2540;color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;padding:7px 13px;border-radius:999px';
+  var h='<b>'+tbbEsc(v.name)+'</b>';
+  h+='<br><span style="font-weight:700">Sailing solo nonstop around the world</span>';
+  h+='<br>Day '+v.day+' &middot; '+v.miles+' miles sailed';
+  h+='<br>Position '+tbbEsc(v.pos)+' &middot; as of '+v.asof;
+  h+='<br><a href="'+v.tracker+'" target="_blank" rel="noopener" style="'+pill+'">Live tracker \u2192</a>';
+  h+='<br><a href="'+v.story+'" target="_blank" rel="noopener" style="'+pill+'">The voyage story \u2192</a>';
+  h+='<br><a href="https://www.google.com/maps/dir/?api=1&destination='+v.lat+','+v.lng+'" target="_blank" rel="noopener" style="display:inline-block;margin-top:7px;background:#fff;color:#0a2540;border:1.5px solid #0a2540;text-decoration:none;font-weight:700;font-size:.85rem;padding:6px 12px;border-radius:999px">Directions \u2192</a>';
+  return h;
+};
+window.tbbOpenVoyagePin=function(){
+  if(!window.tbbMap||typeof L==='undefined')return;
+  var map=window.tbbMap;
+  var target=[TBB_VOYAGE.lat,TBB_VOYAGE.lng];
+  var z=Math.max(map.getZoom(),4);
+  var opened=false;
+  function openNow(){
+    if(opened)return;opened=true;
+    L.popup({maxWidth:280}).setLatLng(target).setContent(window.tbbVoyagePopupHtml()).openOn(map);
+  }
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ map.setView(target,z); openNow(); return; }
+  map.once('moveend',function(){ setTimeout(openNow,80); });
+  map.flyTo(target,z,{duration:1.5});
+  setTimeout(openNow,2600);
+};
 </script>
 <script>
 const PARTS = [

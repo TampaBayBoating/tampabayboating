@@ -41,22 +41,21 @@ a{color:#0072b2}
 #tbb-share-row .tbb-share-label{font-weight:700;color:#fff;font-size:.95rem}
 .tbb-share-btn{background:#fff;border:1px solid #0a2540;color:#0a2540;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2}
 
-/* Phoenix tracker panel */
+/* Phoenix LIVE tracker panel */
 .phx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .phx-stat{background:#f4f7f9;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
 .phx-stat small{display:block;color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:3px}
 .phx-stat b{color:var(--navy);font-size:1.02rem;line-height:1.3}
-.phx-bar{background:#e3e9ee;border-radius:999px;height:16px;overflow:hidden;margin:8px 0 4px}
-.phx-bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb703,#ff8c00);border-radius:999px}
-.phx-route{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:2px}
-#phx-map{height:380px;width:100%;border-radius:10px;margin:6px 0 4px;background:#dcebf5}
-#phx-map img{width:auto;max-width:none;border-radius:0;margin:0}
+.phx-live{display:inline-flex;align-items:center;gap:7px;background:#0a2540;color:#fff;font-weight:700;font-size:.75rem;letter-spacing:1.2px;padding:5px 12px;border-radius:999px;text-transform:uppercase;vertical-align:middle;margin-left:8px}
+.phx-live i{width:9px;height:9px;border-radius:50%;background:#ff4747;display:inline-block;animation:phxpulse 1.6s infinite}
+@keyframes phxpulse{0%{opacity:1}50%{opacity:.25}100%{opacity:1}}
+.phx-frame-wrap{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0 6px;background:#dcebf5}
+.phx-frame-wrap iframe{display:block;width:100%;height:clamp(460px,72vh,640px);border:0}
 .phx-map-cap{color:var(--muted);font-size:.8rem;line-height:1.45;margin:0 0 10px}
 #tbb-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out}
 #tbb-lightbox.open{display:flex}
 #tbb-lightbox img{max-width:100vw;max-height:100vh;object-fit:contain}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <header class="vp-head">
@@ -95,6 +94,16 @@ a{color:#0072b2}
 <p>Fewer than 200 people in all of history have completed a solo nonstop circumnavigation. He crossed the equator on November 7, 2026, and is now deep in the South Pacific, aiming for Cape Horn. This time, his cat Phoenix stayed ashore.</p>
 <p>He is not sailing in silence. With a Starlink connection aboard, he posts a video every day and livestreams along the way. The voyage is also raising funds for Klippel-Feil syndrome — the condition that changed his life in the first place.</p>
 </div>
+<div class="zcard">
+<h3>Follow Oliver</h3>
+<p>Oliver posts a video every day of the voyage. Follow Sailing With Phoenix on his own channels:</p>
+<div class="vp-links">
+<a href="https://www.youtube.com/@Sailing_With_Phoenix" target="_blank" rel="noopener">YouTube</a>
+<a href="https://www.instagram.com/sailing_with_phoenix/" target="_blank" rel="noopener">Instagram</a>
+<a href="https://www.tiktok.com/@sailing_with_phoenix" target="_blank" rel="noopener">TikTok</a>
+<a href="https://www.facebook.com/sailing.with.phoenix" target="_blank" rel="noopener">Facebook</a>
+</div>
+</div>
 </section>
 
 <section class="panel" id="p2">
@@ -110,21 +119,20 @@ a{color:#0072b2}
 
 <section class="panel" id="p3">
 <div class="zcard">
-<h3>Where is he right now?</h3>
-<div id="phx-map" role="img" aria-label="Map of Oliver Widger's reported positions from Port Townsend to the South Pacific, with Cape Horn ahead"></div>
-<p class="phx-map-cap">His reported positions, from his public tracker. Gold line: Port Townsend to today. The orange dot in the far south is Cape Horn, his next milestone.</p>
+<h3>Where is he right now?<span class="phx-live"><i></i>Live</span></h3>
 <div class="phx-grid">
-<div class="phx-stat"><small>Day of voyage</small><b id="phx-day">Day 72</b></div>
-<div class="phx-stat"><small>Position</small><b id="phx-pos">46.9&deg;S, 88.0&deg;W</b></div>
-<div class="phx-stat"><small>Miles sailed</small><b id="phx-miles">&asymp;11,270 miles</b></div>
-<div class="phx-stat"><small>Next milestone</small><b id="phx-next">Cape Horn, &asymp;840 nm ahead</b></div>
+<div class="phx-stat"><small>Position</small><b id="phx-pos">51&deg;23&prime;S, 80&deg;12&prime;W</b></div>
+<div class="phx-stat"><small>Last tracker fix</small><b id="phx-fix">Dec 15, 2026, 9:34 PM ET</b></div>
+<div class="phx-stat"><small>Day of voyage</small><b id="phx-day">Day 73</b></div>
+<div class="phx-stat"><small>Speed / Course</small><b id="phx-sog">8.7 knots, heading 71&deg; (ENE)</b></div>
+<div class="phx-stat"><small>Next milestone</small><b id="phx-next">Cape Horn, &asymp;535 nm ahead</b></div>
+<div class="phx-stat"><small>Miles sailed</small><b id="phx-miles">&asymp;7,260 nm</b></div>
 </div>
-<p style="margin-bottom:4px"><b style="color:var(--navy)">Progress around the world</b></p>
-<div class="phx-bar"><i id="phx-bar-fill" style="width:38%"></i></div>
-<div class="phx-route"><span>Port Townsend</span><span id="phx-pct">38% of the way around</span><span>Back to Port Townsend</span></div>
-<p>He is in the Southern Ocean. This morning's tracker fix, December 13, put him at 48°27′S, 86°32′W, doing 6.3 knots heading southeast, about 1,670 nautical miles southeast of Easter Island. At his recent pace, Cape Horn is about a week ahead. His estimated finish is early June 2027.</p>
-<p class="vp-fine" style="margin-top:6px">Position as of Dec 12, 2026, from Oliver Widger's own public tracker. This panel is updated as his voyage continues.</p>
-<div class="vp-links"><a href="https://www.predictwind.com/tracking/SY_Phoenix" target="_blank" rel="noopener">See his official live tracker</a></div>
+<div class="phx-frame-wrap"><iframe title="Oliver Widger's live PredictWind tracker map" src="https://cdn.predictwind.com/track-display-frame/#name=SY_Phoenix" loading="lazy" allowfullscreen></iframe></div>
+<p class="phx-map-cap">This map is live. It is the same tracker map on Oliver Widger's own PredictWind page, and it updates on its own as <i>Phoenix do Mar</i> reports in, about once an hour. Zoom in to see his track around Cape Horn. Miles sailed is figured from his tracker's daily fixes. Day count is Oliver's own: his official start was October 3, 2026, out of Neah Bay.</p>
+<p>He is in the Southern Ocean, closing on Cape Horn, the last of the great capes on this leg. His estimated finish back in Port Townsend is early June 2027.</p>
+<div class="vp-links"><a href="https://www.predictwind.com/tracking/SY_Phoenix" target="_blank" rel="noopener">Open his live tracker on PredictWind</a></div>
+<p class="vp-fine" style="margin-top:6px">Live positions from Oliver Widger's public PredictWind tracker (SY_Phoenix). Panel checked Dec 15, 2026: fix at 9:34 PM ET, 51&deg;23&prime;S, 80&deg;12&prime;W, 8.7 knots.</p>
 </div>
 </section>
 
@@ -176,34 +184,6 @@ var c=document.getElementById('tbb-share-copy');
 c.addEventListener('click',function(){copyLink(c,'Copied');});
 })();
 </script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-(function(){
-var inited=false;
-function initPhx(){
-if(inited||typeof L==='undefined'){return;}
-var el=document.getElementById('phx-map');
-if(!el){return;}
-inited=true;
-var map=L.map('phx-map',{scrollWheelZoom:false,tap:true});
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:12,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
-var track=[[48.12,-122.76],[48.37,-124.62],[-13.566,-114.283],[-36.873,-102.510],[-42.00,-94.00],[-46.333,-88.650],[-46.633,-88.083],[-46.890,-87.998]];
-L.polyline(track,{color:'#ffb703',weight:3,opacity:.95}).addTo(map);
-function dot(ll,fill,r){return L.circleMarker(ll,{radius:r,color:'#0a2540',weight:2,fillColor:fill,fillOpacity:1});}
-dot([48.12,-122.76],'#ffffff',6).addTo(map).bindPopup('Left Port Townsend Oct 2, 2026');
-dot([-46.890,-87.998],'#ffb703',8).addTo(map).bindPopup('Dec 12, 2026 — Day 72. 46.9°S, 88.0°W. About 11,270 miles sailed.');
-dot([-48.45,-86.533],'#4cc9f0',8).addTo(map).bindPopup('Dec 13, 2026 — 48°27′S, 86°32′W. About 840 nautical miles to Cape Horn.');
-dot([-55.98,-67.27],'#ff8c00',7).addTo(map).bindPopup('Cape Horn — about 840 nautical miles ahead');
-var b=L.latLngBounds(track.concat([[-55.98,-67.27]]));
-map.fitBounds(b,{padding:[24,24]});
-setTimeout(function(){map.invalidateSize();},60);
-}
-var btn=document.querySelector('.vp-tab[data-p="p3"]');
-if(btn){btn.addEventListener('click',function(){setTimeout(initPhx,30);});}
-var p3=document.getElementById('p3');
-if(p3&&p3.classList.contains('on')){initPhx();}
-})();
-</script>
 <div id="tbb-lightbox"><img id="tbb-lightbox-img" alt=""></div>
 <script>
 (function(){var lb=document.getElementById('tbb-lightbox'),li=document.getElementById('tbb-lightbox-img');
@@ -211,5 +191,44 @@ function wire(im){if(im.naturalWidth>=1000){im.style.cursor='zoom-in';im.addEven
 document.querySelectorAll('.vp-hero img,.vp-main img').forEach(function(im){if(im.complete&&im.naturalWidth){wire(im);}else{im.addEventListener('load',function(){wire(im);});}});
 lb.addEventListener('click',function(){lb.classList.remove('open');li.src='';});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');li.src='';}});})();
+</script>
+<script>
+(function(){
+var FEED='https://cdn.predictwind.com/tracking/data/SY_Phoenix.json';
+var START=Date.UTC(2026,9,3,20,0,0); /* official start: Oct 3, 2026, Neah Bay (Oliver's day count) */
+var HORN={lat:-55.98,lon:-67.27};
+function $(id){return document.getElementById(id);}
+function pad(n){return (n<10?'0':'')+n;}
+function fmtPos(lat,lon){
+ function f(v,hem){var a=Math.abs(v),d=Math.floor(a),m=Math.round((a-d)*60);if(m===60){d+=1;m=0;}return d+'\u00B0'+pad(m)+'\u2032'+hem;}
+ return f(lat,lat<0?'S':'N')+', '+f(lon,lon<0?'W':'E');
+}
+function fmtFix(t){
+ var d=new Date(t*1000);
+ try{return d.toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})+' ET';}
+ catch(e){return d.toUTCString();}
+}
+function compass(b){var pts=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];return pts[Math.round(b/22.5)%16];}
+function hav(a,b){var R=3440.065,la1=a.lat*Math.PI/180,lo1=a.lon*Math.PI/180,la2=b.lat*Math.PI/180,lo2=b.lon*Math.PI/180;var h=Math.sin((la2-la1)/2)*Math.sin((la2-la1)/2)+Math.cos(la1)*Math.cos(la2)*Math.sin((lo2-lo1)/2)*Math.sin((lo2-lo1)/2);return 2*R*Math.asin(Math.sqrt(h));}
+function update(){
+ fetch(FEED).then(function(r){if(!r.ok){throw new Error(r.status);}return r.json();}).then(function(d){
+  var route=(d.route||[]).filter(function(p){return p.t*1000>=START;});
+  if(!route.length){return;}
+  var last=route[route.length-1];
+  var posEl=$('phx-pos'); if(posEl){posEl.textContent=fmtPos(last.p.lat,last.p.lon);}
+  var fixEl=$('phx-fix'); if(fixEl){fixEl.textContent=fmtFix(last.t);}
+  var dayEl=$('phx-day'); if(dayEl){dayEl.textContent='Day '+Math.max(1,Math.floor((last.t*1000-START)/86400000));}
+  var sogEl=$('phx-sog'); if(sogEl&&typeof last.bsp==='number'&&typeof last.bearing==='number'){sogEl.textContent=last.bsp.toFixed(1)+' knots, heading '+Math.round(last.bearing)+'\u00B0 ('+compass(last.bearing)+')';}
+  var hornEl=$('phx-next'); if(hornEl){hornEl.textContent='Cape Horn, \u2248'+Math.round(hav(last.p,HORN))+' nm ahead';}
+  var daily=[route[0]],lt=route[0].t;
+  for(var i=1;i<route.length;i++){if(route[i].t-lt>=86400){daily.push(route[i]);lt=route[i].t;}}
+  if(daily[daily.length-1]!==last){daily.push(last);}
+  var nm=0; for(var j=1;j<daily.length;j++){nm+=hav(daily[j-1].p,daily[j].p);}
+  var miEl=$('phx-miles'); if(miEl){miEl.textContent='\u2248'+(Math.round(nm/10)*10).toLocaleString('en-US')+' nm';}
+ }).catch(function(){/* baked-in values from the last checked fix stay on the page */});
+}
+update();
+setInterval(update,300000);
+})();
 </script>
 </body></html>

@@ -1884,9 +1884,41 @@ results.addEventListener('click',function(e){
 
 <div id="wx-alert-bar" role="alert"><a href="#/tides" id="wx-alert-link"><span class="wx-icon"><svg class=ic aria-hidden=true><use href=#i-warn></use></svg></span><span class="wx-txt"><b id="wx-alert-title"></b><span class="wx-sub" id="wx-alert-sub"></span></span><span class="wx-more" id="wx-more-btn">Details ↓</span></a><div id="wx-alert-detail"></div></div>
 <div class="view active" id="view-home">
+<style>
+/* ===== HERO TOP BAR: About / Track Oliver / Today's Boating Score — one uniform row ===== */
+.hero-topbar{position:absolute;top:12px;left:14px;right:14px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.hero-topbar .hero-about-btn,.hero-topbar .hero-score,.hero-topbar .olv-chip{position:static;transform:none;flex:0 1 auto;min-width:0;height:40px;min-height:40px;box-sizing:border-box;display:inline-flex;align-items:center;background:rgba(10,37,64,.55);border:1px solid rgba(143,208,240,.5);border-radius:999px;backdrop-filter:blur(2px)}
+.olv-chip{gap:7px;padding:5px 14px;color:#fff;font-weight:700;font-size:.82rem;text-decoration:none;white-space:nowrap}
+.olv-chip:hover{background:#8fd0f0;color:#0a2540}
+.olv-chip-dot{width:9px;height:9px;border-radius:50%;background:#ff3b30;flex:0 0 auto;animation:olvChipPulse 1.6s ease-in-out infinite}
+@keyframes olvChipPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,59,48,.55)}50%{opacity:.55;box-shadow:0 0 0 6px rgba(255,59,48,0)}}
+@media(max-width:767px){.olv-chip-mi{display:none}}
+@media(max-width:640px){.olv-chip{font-size:.74rem;padding:5px 8px;gap:5px}.olv-chip-dot{width:8px;height:8px}.olv-chip-day{display:none}.hero-topbar .hero-score{gap:6px;padding:5px 8px}.hero-topbar .hero-score-label{font-size:.56rem;letter-spacing:.2px}.hero-topbar .hero-score-pct{font-size:1.08rem}}
+@media(max-width:400px){.hero-topbar .hero-score-label{font-size:.52rem}.hero-topbar .hero-score-pct{font-size:1rem}}
+@media(max-width:370px){.hero-topbar{flex-wrap:wrap}.hero-topbar .olv-chip{order:3;margin:2px auto 0}.hero2-inner{padding-top:66px}}
+</style>
 <section class="hero2" style="position:relative">
-  <a class="hero-about-btn" href="#/about" aria-label="About Tampa Bay Boating">About</a>
-  <div class="hero-score" id="hero-score"><span class="hero-score-label">Today&#8217;s Boating Score</span><span class="hero-score-pct" id="hero-score-pct">&hellip;</span></div>
+  <div class="hero-topbar">
+    <a class="hero-about-btn" href="#/about" aria-label="About Tampa Bay Boating">About</a>
+    <a class="olv-chip" href="https://tampabayboating.com/phoenix-voyage.html" aria-label="Track Oliver Widger's voyage"><span class="olv-chip-dot" aria-hidden="true"></span><span id="olv-chip-txt"><span class="olv-chip-name">Track Oliver</span><span class="olv-chip-day" id="olv-chip-day"> · Day 75</span><span class="olv-chip-mi" id="olv-chip-mi"> · 9,236 mi</span></span></a>
+    <div class="hero-score" id="hero-score"><span class="hero-score-label">Today&#8217;s Boating Score</span><span class="hero-score-pct" id="hero-score-pct">&hellip;</span></div>
+  </div>
+  <script>
+  (function(){
+    function olvFillChip(){
+      try{
+        if(typeof TBB_VOYAGE==='undefined') return;
+        var v=TBB_VOYAGE;
+        var d=document.getElementById('olv-chip-day'), m=document.getElementById('olv-chip-mi');
+        if(d) d.textContent=' · Day '+v.day;
+        if(m) m.textContent=' · '+v.miles+' mi';
+      }catch(e){}
+    }
+    if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded',olvFillChip); }
+    else{ olvFillChip(); }
+    window.addEventListener('load',olvFillChip);
+  })();
+  </script>
   <div class="hero2-inner">
     <div class="hero2-kicker">Tampa Bay's Boating HQ</div>
     <h1>Everything you need for a day on the bay.</h1>

@@ -173,6 +173,7 @@ document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('on')
 b.classList.add('on');document.getElementById(b.dataset.p).classList.add('on');
 window.scrollTo({top:document.querySelector('.vp-main').offsetTop-8,behavior:'smooth'});
 })});
+if(location.hash==='#tracker'){var tt=document.querySelector('.vp-tab[data-p="p3"]');if(tt){tt.click();}}
 </script>
 <script>
 (function(){

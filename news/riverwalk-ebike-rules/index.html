@@ -162,4 +162,25 @@ document.querySelectorAll('.vp-hero img,.vp-main img').forEach(function(im){if(i
 lb.addEventListener('click',function(){lb.classList.remove('open');li.src='';});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');li.src='';}});})();
 </script>
+
+<style>
+.tbb-lb{position:fixed;inset:0;background:rgba(4,16,28,.95);display:none;align-items:center;justify-content:center;z-index:99999}
+.tbb-lb.on{display:flex}
+.tbb-lb img{max-width:96vw;max-height:92vh;border-radius:6px}
+.tbb-lb button{position:absolute;top:10px;right:16px;background:none;border:0;color:#fff;font-size:2.2rem;line-height:1;cursor:pointer;padding:6px 10px}
+img.tbb-zoom{cursor:zoom-in}
+</style>
+<div class="tbb-lb" id="tbbLb" role="dialog" aria-label="Full size picture"><button id="tbbLbX" aria-label="Close">&times;</button><img id="tbbLbImg" src="" alt=""></div>
+<script>
+(function(){
+var lb=document.getElementById('tbbLb'),li=document.getElementById('tbbLbImg');
+function close(){lb.classList.remove('on');li.removeAttribute('src');}
+lb.addEventListener('click',close);
+document.querySelectorAll('img').forEach(function(im){
+if(im.closest('a')||im.closest('.vp-brand')||/medallion/.test(im.src))return;
+im.classList.add('tbb-zoom');
+im.addEventListener('click',function(){li.src=im.currentSrc||im.src;li.alt=im.alt||'';lb.classList.add('on');});
+});
+})();
+</script>
 </body></html>

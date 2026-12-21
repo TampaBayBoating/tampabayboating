@@ -53,6 +53,9 @@ table.fees td b{color:var(--navy)}
 .vp-links a{background:#fff;color:var(--navy);text-decoration:none;font-weight:700;padding:9px 14px;border-radius:9px;font-size:.9rem}
 .vp-news .vp-links a{background:var(--sun);color:var(--navy)}
 .vp-fine{color:var(--muted);font-size:.8rem;line-height:1.5;margin-top:14px}
+#tbb-share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0}
+#tbb-share-row .tbb-share-label{font-weight:700;color:var(--navy);font-size:.95rem}
+.tbb-share-btn{background:#fff;border:1px solid #0a2540;color:#0a2540;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2}
 </style>
 </head>
 <body>
@@ -89,6 +92,16 @@ table.fees td b{color:var(--navy)}
 <div class="zcard">
 <h3>How the vote went</h3>
 <p>The City Commission adopted Resolution 26-27 on December 17, 2026, by a 5-0 vote. The fee structure was developed with the city's Marina Advisory Committee. Tony Mulkey, the city's Parks and Recreation Director, is the official who presented the changes.</p>
+</div>
+<div class="zcard">
+<div id="tbb-share-row">
+<span class="tbb-share-label">Share this story:</span>
+<button type="button" class="tbb-share-btn" id="tbb-share-native">Share</button>
+<a class="tbb-share-btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftampabayboating.com%2Fnews%2Fdunedin-ramp-fees" target="_blank" rel="noopener">Facebook</a>
+<a class="tbb-share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftampabayboating.com%2Fnews%2Fdunedin-ramp-fees&text=Dunedin%27s%20Boat%20Ramp%20Fee%20Goes%20From%20%2410%20to%20%2460" target="_blank" rel="noopener">X</a>
+<a class="tbb-share-btn" href="mailto:?subject=Dunedin%27s%20Boat%20Ramp%20Fee%20Goes%20From%20%2410%20to%20%2460&body=Dunedin%27s%20Boat%20Ramp%20Fee%20Goes%20From%20%2410%20to%20%2460%20%E2%80%94%20Tampa%20Bay%20Boating%0Ahttps%3A%2F%2Ftampabayboating.com%2Fnews%2Fdunedin-ramp-fees">Email</a>
+<button type="button" class="tbb-share-btn" id="tbb-share-copy">Copy link</button>
+</div>
 </div>
 </section>
 
@@ -143,6 +156,16 @@ t.classList.add('on');
 document.getElementById(t.getAttribute('data-p')).classList.add('on');
 });
 });
+</script>
+<script>
+(function(){
+var url='https://tampabayboating.com/news/dunedin-ramp-fees', title="Dunedin's Boat Ramp Fee Goes From $10 to $60";
+function copyLink(btn,txt){var o=btn.textContent;function done(){btn.textContent=txt;setTimeout(function(){btn.textContent=o;},2000);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){done();});}else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(t);done();}}
+var n=document.getElementById('tbb-share-native');
+n.addEventListener('click',function(){if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});}else{copyLink(n,'Link copied');}});
+var c=document.getElementById('tbb-share-copy');
+c.addEventListener('click',function(){copyLink(c,'Copied');});
+})();
 </script>
 <style>
 .tbb-lb{position:fixed;inset:0;background:rgba(4,16,28,.95);display:none;align-items:center;justify-content:center;z-index:99999}

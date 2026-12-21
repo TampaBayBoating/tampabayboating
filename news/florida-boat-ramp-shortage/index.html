@@ -52,6 +52,24 @@ a{color:#0072b2}
 .feetable{width:100%;border-collapse:collapse;font-size:.93rem;margin:2px 0 8px}
 .feetable td{padding:6px 4px;border-bottom:1px solid var(--line);color:#33536e}
 .feetable td:last-child{text-align:right;font-weight:700;color:var(--navy);white-space:nowrap}
+.vp-depth{display:flex;gap:8px;margin:16px 0 6px;max-width:660px}
+.vp-dbtn{flex:1;border:1.5px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:11px 10px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}
+.vp-dbtn.on{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.vp-dcap{color:#9fb8c9;font-size:.82rem;margin:0 0 4px}
+[hidden]{display:none!important}
+.dback{margin:0 0 10px}
+.dback-btn{border:1.5px solid #7d99ae;background:#eef4f8;color:var(--navy);border-radius:999px;padding:7px 13px;font-weight:700;font-size:.85rem;cursor:pointer;font-family:inherit}
+.sbig{display:block;width:100%;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:15px 16px;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit;margin-top:2px}
+.zhero{background:linear-gradient(160deg,#0a2540,#0d3b5c);border-radius:14px;overflow:hidden;margin-bottom:10px;color:#fff}
+.zhero img{width:100%;display:block}
+.zhero .zcap{color:#9fb8c9;padding:6px 16px 0}
+.zhero-body{padding:8px 16px 16px}
+.zhero-num{font-size:5.4rem;font-weight:800;color:var(--sun);line-height:.95;letter-spacing:-2px;margin:2px 0 8px}
+.zhero-l1{font-size:1.38rem;font-weight:800;line-height:1.22;margin:0 0 7px}
+.zhero-l2{font-size:1.02rem;font-weight:700;color:var(--sun);line-height:1.32;margin:0 0 7px;letter-spacing:.4px}
+.zhero-l3{font-size:1.05rem;font-weight:700;letter-spacing:1.4px;margin:0 0 9px}
+.zhero-sub{color:#cfe2ee;font-size:.93rem;line-height:1.5;margin:0 0 9px}
+.zhero-rest{color:#cfe2ee;font-size:.95rem;line-height:1.55;margin:0}
 </style></head>
 <body>
 <header class="vp-head">
@@ -60,6 +78,11 @@ a{color:#0072b2}
 <span class="vp-kick">Tampa Bay Boating Investigation</span>
 <h1>Does Your Boat Ramp Seem Crowded? You're Not Alone.</h1>
 <p>December 20, 2026 — If your Saturday starts in a line of trucks and trailers idling down the road from the ramp, you are not imagining it, and it is not just Tampa Bay. Florida added 3,243,407 people and 114,340 registered boats in ten years. And going region by region through the whole state, we found exactly one verified new public boat ramp that opened in that decade. Everything else was rebuilds. The crowds grew. The money coming in grew with them. The ramps did not. Here is the proof, the reasons, what a ramp really costs, how all 50 states handle ramps — the highest daily launch fee in America is right here in Florida — and what boaters can actually do about it.</p>
+<div class="vp-depth" role="group" aria-label="Choose how deep to read">
+<button type="button" class="vp-dbtn on" data-depth="short" aria-pressed="true">The Short Story</button>
+<button type="button" class="vp-dbtn" data-depth="full" aria-pressed="false">The Full Investigation</button>
+</div>
+<p class="vp-dcap">Two ways to read it: the whole story in about a minute, or every number, region and source.</p>
 <div id="tbb-share-row">
 <span class="tbb-share-label">Share this story:</span>
 <button type="button" class="tbb-share-btn" id="tbb-share-native">Share</button>
@@ -67,10 +90,56 @@ a{color:#0072b2}
 <a class="tbb-share-btn" href="https://twitter.com/intent/tweet?url=https%3A%2F%2Ftampabayboating.com%2Fnews%2Fflorida-boat-ramp-shortage&amp;text=Does%20Your%20Boat%20Ramp%20Seem%20Crowded%3F%20You%27re%20Not%20Alone." target="_blank" rel="noopener">X</a>
 </div>
 <img src="florida-boat-ramp-shortage-card.jpg" alt="Tampa Bay Boating data card: 3.2 million more people, 114,340 more boats, 0 new ramps. Plus 3,243,407 new Florida residents 2015 to 2025; registered boats 915,713 to 1,030,053; the state grant floor for local ramp projects is $1.25 million a year; one new 6-lane ramp is estimated at $9.3 million; 80 percent of boat owners hit congestion at their main ramp; Dunedin's daily ramp fee goes from $10 to $60.">
-<div class="vp-cap">The decade on one card. Population: U.S. Census Bureau. Boat registrations: FWC. Ramp finding: Tampa Bay Boating's project-by-project review of FWC and county records across all six Florida regions, detailed in the tabs below.</div>
+<div class="vp-cap">The decade on one card. Population: U.S. Census Bureau. Boat registrations: FWC. Ramp finding: Tampa Bay Boating's project-by-project review of FWC and county records across all six Florida regions, detailed in the full investigation below.</div>
 </div>
 </header>
 <main class="vp-main">
+<div id="layer-short">
+<div class="zcard">
+<h3>The squeeze, in one line</h3>
+<p><b>Residents per public ramp:</b> about 11,894 in 2015, about 13,801 in 2025. <b>Registered boats:</b> 915,713 in 2015, 1,030,053 in 2024. Florida added 3,243,407 people in the decade — and the ramps did not grow with any of it.</p>
+</div>
+<div class="zcard"><img src="ramp-pic-steinhatchee-trailers.jpg" alt="Trucks with boat trailers lined up along the road at the Steinhatchee public boat ramp in Taylor County, Florida"><p class="zcap">Trucks and trailers line the road at the public ramp in Steinhatchee, Taylor County. Photo: Mjrmtg, CC BY 4.0, via Wikimedia Commons.</p></div>
+<div class="zcard">
+<h3>One new ramp in ten years</h3>
+<p>We went project by project through all six Florida regions. In the whole decade, exactly one verified new public boat ramp opened: Headwaters Lake in Indian River County, on August 10, 2020. Everything else was rebuilds, docks and parking at ramps that already existed.</p>
+</div>
+<div class="zhero">
+<img src="ramp-pic-silver-palm-park-dec21.jpg" alt="The waterfront at Silver Palm Park in Boca Raton, Florida — the park dock and pilings in the foreground, the park building, and the Palmetto Park Road drawbridge raised behind it">
+<p class="zcap">Silver Palm Park, Boca Raton. Photo: William “Patrick” Ma…, CC BY-SA 3.0, Wikimedia Commons.</p>
+<div class="zhero-body">
+<div class="zhero-num">$90</div>
+<p class="zhero-l1">TO LAUNCH YOUR BOAT FOR ONE DAY</p>
+<p class="zhero-l2">THE HIGHEST DAILY BOAT LAUNCH FEE IN AMERICA</p>
+<p class="zhero-l3">BOCA RATON, FLORIDA</p>
+<p class="zhero-sub">Non-resident daily pass, Silver Palm Park. Residents pay $37.</p>
+<p class="zhero-rest">Checked against public ramps in all 50 states, that $90 stands alone — and every daily launch fee over $40 in the country is at a Florida ramp. At the same time, 1,685 Florida ramps are still recorded free. Where you live decides what you pay.</p>
+</div>
+</div>
+<div class="zcard">
+<h3>The ramp is the foundation</h3>
+<p>The boat ramp is the foundation for boaters and for the economy that surrounds boating. No ramp, no fishing trip. No bait shop stop. No fuel, no family day on the water. NMMA puts recreational boating in Florida at $31.3 billion a year and more than 109,000 jobs, first among all states — and all of it rests on whether a boater can back a trailer down a ramp and park the truck.</p>
+</div>
+<div class="zcard">
+<h3>Why no new ramps get built</h3>
+<p><b>The land:</b> waterfront is the most expensive dirt in Florida. Manatee County paid about $13 million in 2024 for a ramp site in Cortez — and declared it surplus in December 2026, before a single lane was designed.</p>
+<p><b>The permits:</b> the fast-track state permit is not available at all in manatee waters in Hillsborough, Pinellas and Manatee counties. Indian River County spent more than $1 million permitting an expansion of its Oslo Road ramp and never got to build it.</p>
+<p><b>The money:</b> the state's main grant program for local ramps, the Florida Boating Improvement Program, is locked at $2.5 million a year in state law. One new 6-lane ramp — Manatee County's South Skyway plan — is priced at $9.345 million.</p>
+</div>
+<div class="zcard">
+<h3>The fix: one pass for the whole state</h3>
+<p>A boater who trailers around Florida should be able to buy ONE annual pass, good at every public ramp in the state — with the money split written into law, including a share paid down to the counties and cities that honor it, so no local ramp loses the fee money it runs on. No state has a pass that covers county and city ramps yet. Michigan runs the closest model: a $15 annual pass, and state law sends 10 percent of the money to local governments. Florida can be the first to do it right.</p>
+</div>
+<div class="zcard">
+<h3>What you can do</h3>
+<p>Show up where the money is decided. Ramp fees and ramp projects are voted at county commission and city council meetings, and the numbers are set at the spring and summer budget workshops. Dunedin's fee went from $10 to $60 in a unanimous vote with nobody speaking in public comment. Full rooms get heard. Empty ones don't.</p>
+<p>And say it where it counts. Tell your state representative and senator, and your county commissioners, that you want the one pass — one annual pass for every public ramp in Florida, with the money split written into law. Only the Legislature can create it, and legislators count the boaters who ask for it by name.</p>
+</div>
+<button type="button" class="sbig" data-depth="full">Want every number? Read the Full Investigation &rarr;</button>
+</div>
+
+<div id="layer-full" hidden>
+<div class="dback"><button type="button" class="dback-btn" data-depth="short">&larr; Back to the Short Story</button></div>
 <div class="vp-tabs">
 <button class="vp-tab on" data-p="p1">The Crowding</button>
 <button class="vp-tab" data-p="p2">The Growth</button>
@@ -549,7 +618,7 @@ a{color:#0072b2}
 </div>
 <div class="zcard">
 <h3>Florida, by contrast</h3>
-<p>Florida already has the seed of this and keeps it small. State law (§206.606) sends $2.5 million a year of fuel-tax money to recreational boating, with a minimum of $1.25 million of it for local ramp projects through the Florida Boating Improvement Program. It is a flat dollar figure — not tied to the million-plus boats now registered here — and, as the Costs tab shows, less than a single big new ramp costs to build. There is no statewide pass, no share for local governments written into a split, and no grant condition that could make a county ramp honor one. That is the gap the Tampa Bay Boating petition asks the Legislature to close: one pass, a money split written into law the way Michigan wrote it, and grants that carry the pass into county and city ramps the way Texas carries its conditions into theirs.</p>
+<p>Florida already has the seed of this and keeps it small. State law (§206.606) sends $2.5 million a year of fuel-tax money to recreational boating, with a minimum of $1.25 million of it for local ramp projects through the Florida Boating Improvement Program. It is a flat dollar figure — not tied to the million-plus boats now registered here — and, as the Costs tab shows, less than a single big new ramp costs to build. There is no statewide pass, no share for local governments written into a split, and no grant condition that could make a county ramp honor one. That is the gap a petition Tampa Bay Boating is preparing asks the Legislature to close: one pass, a money split written into law the way Michigan wrote it, and grants that carry the pass into county and city ramps the way Texas carries its conditions into theirs.</p>
 </div>
 </div>
 
@@ -664,6 +733,7 @@ a{color:#0072b2}
 <p>Other states: Michigan DNR, Recreation Passport and Funding pages; Michigan Compiled Laws 324.2045 (passport revenue split) and 257.805; North Carolina General Statute 75A-3 and N.C. Wildlife Resources Commission, Boating Access Areas; Oregon Revised Statutes 830.615 to 830.627; Washington State Parks, Discover Pass and Natural Investment Permit pages, and RCW 79A.80.090; Texas Parks and Wildlife Department, Boating Access Grants and Park Passes pages; City of Boca Raton boat launch permit page; City of Marathon public boat ramps page; Monroe County Harry Harris Park fee page; Village of Islamorada Plantation Yacht Harbor page; and the state agency, statute and operator pages named for each state in the 50-state research file, read in December 2026. Massachusetts: MassWildlife Office of Fishing and Boating Access and DCR park pages on mass.gov. New Hampshire: Administrative Rule Fis 1603.01 and RSA 233-A:13. Oklahoma: Oklahoma State Park FAQs (TravelOK). Iowa and West Virginia are shown as not verified: no state source stating a launch policy was found for either.</p>
 </div>
 </section>
+</div><!-- /layer-full -->
 
 <div class="vp-links">
 <a href="https://tampabayboating.com/">Back to Tampa Bay Boating home</a>
@@ -689,6 +759,21 @@ wrap.querySelectorAll('.vp-subtab').forEach(function(x){x.classList.remove('on')
 wrap.querySelectorAll('.subpanel').forEach(function(x){x.classList.remove('on')});
 b.classList.add('on');document.getElementById(b.getAttribute('data-sp')).classList.add('on');
 })});
+function tbbDepth(d){
+var short=(d!=='full');
+document.getElementById('layer-short').hidden=!short;
+document.getElementById('layer-full').hidden=short;
+document.querySelectorAll('.vp-dbtn').forEach(function(x){
+var on=(x.getAttribute('data-depth')===(short?'short':'full'));
+x.classList.toggle('on',on);x.setAttribute('aria-pressed',on?'true':'false');
+});
+}
+document.querySelectorAll('[data-depth]').forEach(function(b){b.addEventListener('click',function(){
+var d=b.getAttribute('data-depth');tbbDepth(d);
+var t=document.getElementById(d==='full'?'layer-full':'layer-short');
+if(t){t.scrollIntoView({block:'start'});}
+})});
+if(/(^|[#?&])full(=1)?([&#]|$)/.test(location.hash+location.search)){tbbDepth('full');}
 var sb=document.getElementById('tbb-share-native');
 if(sb){sb.addEventListener('click',function(){if(navigator.share){navigator.share({title:document.title,url:'https://tampabayboating.com/news/florida-boat-ramp-shortage'});}else{window.open('https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Ftampabayboating.com%2Fnews%2Fflorida-boat-ramp-shortage','_blank');}});}
 </script>

@@ -42,6 +42,12 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Ar
 .zcard p:last-child{margin-bottom:4px}
 .zcard img{width:100%;border-radius:10px;display:block;margin-bottom:6px}
 .zcap{color:var(--muted);font-size:.78rem;margin:0 0 4px}
+.vidwrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;margin-bottom:6px}
+.vidwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.gal figure{margin:0}
+.gal img{width:100%;border-radius:10px;display:block;margin-bottom:5px}
+.gal .wide{grid-column:1/-1}
 .vp-news{background:var(--navy);color:#fff;border-radius:14px;padding:16px 17px;margin:16px 0 12px}
 .vp-news h3{margin:0 0 6px;font-size:1.05rem}
 .vp-news p{margin:0 0 10px;color:#cfe0ef;line-height:1.5;font-size:.94rem}
@@ -65,6 +71,7 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Ar
 <div class="vp-cap">The beaked whale in the surf at Manatee Beach, Holmes Beach, Monday morning. Photo: Ernie Vanderwalt.</div>
 <div class="vp-tabs">
 <button class="vp-tab on" data-p="p1">What Happened</button>
+<button class="vp-tab" data-p="p5">Photos &amp; Video</button>
 <button class="vp-tab" data-p="p2">Why It's Rare</button>
 <button class="vp-tab" data-p="p3">If You Find One</button>
 <button class="vp-tab" data-p="p4">Sources</button>
@@ -94,6 +101,28 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Ar
 </div>
 </section>
 
+<section class="vp-panel" id="p5">
+<div class="zcard">
+<h3>Ernie's video from the beach</h3>
+<div class="vidwrap"><iframe src="https://www.youtube-nocookie.com/embed/HV2Lbg23NO0" title="Juvenile beaked whale stranding on Anna Maria Island — video by Ernie Vanderwalt" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<p class="zcap">Ernie Vanderwalt filmed the whale and its recovery at Manatee Beach on Monday morning. Video: Ernie Vanderwalt.</p>
+</div>
+<div class="zcard">
+<h3>More of Ernie's photos</h3>
+<div class="gal">
+<figure><img src="ernie-gallery-surf-side.jpg" alt="The beaked whale whole at the waterline at Manatee Beach" loading="lazy"><figcaption class="zcap">The whole animal at the waterline — all 14 feet of it. Photo: Ernie Vanderwalt.</figcaption></figure>
+<figure><img src="ernie-gallery-head-surf.jpg" alt="Close view of the beaked whale's head and long beak in the surf" loading="lazy"><figcaption class="zcap">The long, narrow beak in the surf — the feature beaked whales are named for. Photo: Ernie Vanderwalt.</figcaption></figure>
+<figure><img src="ernie-gallery-bite-rakes.jpg" alt="White shark-tooth rake marks on the beaked whale's flank" loading="lazy"><figcaption class="zcap">The white rake marks on the flank, left by shark teeth. Responders do not think the sharks killed the whale. Photo: Ernie Vanderwalt.</figcaption></figure>
+<figure><img src="ernie-gallery-crew-surf.jpg" alt="Responders in the surf moving the beaked whale" loading="lazy"><figcaption class="zcap">Responders in the surf, working together to move the whale. Photo: Ernie Vanderwalt.</figcaption></figure>
+<figure><img src="ernie-gallery-measuring.jpg" alt="Responders measuring the beaked whale with a tape" loading="lazy"><figcaption class="zcap">Running a tape along the animal to measure it. Photo: Ernie Vanderwalt.</figcaption></figure>
+<figure><img src="ernie-gallery-loader-lift.jpg" alt="A front loader carrying the beaked whale across Manatee Beach" loading="lazy"><figcaption class="zcap">A City of Holmes Beach Public Works loader carries the whale off the beach. Photo: Ernie Vanderwalt.</figcaption></figure>
+<figure><img src="ernie-gallery-surf-overhead.jpg" alt="The beaked whale in shallow water seen from directly above" loading="lazy"><figcaption class="zcap">The whale in the shallows, seen from above. Photo: Ernie Vanderwalt.</figcaption></figure>
+<figure><img src="ernie-gallery-sand-top.jpg" alt="The beaked whale on dry sand seen from the head end" loading="lazy"><figcaption class="zcap">On dry sand, seen from the head — beak, eye and melon. Photo: Ernie Vanderwalt.</figcaption></figure>
+<figure class="wide"><img src="ernie-gallery-tail-truck.jpg" alt="The beaked whale's tail fluke draped over the side of a white truck" loading="lazy"><figcaption class="zcap">The tail fluke over the side of the Mote Marine Laboratory truck that took the whale in for its necropsy. Photo: Ernie Vanderwalt.</figcaption></figure>
+</div>
+</div>
+</section>
+
 <section class="vp-panel" id="p2">
 <div class="zcard">
 <h3>An animal almost nobody sees alive</h3>
@@ -120,7 +149,7 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Ar
 <h3>Sources</h3>
 <p>Ernie Vanderwalt, eyewitness video and posts, December 21, 2026: the 14-foot measurement and one-to-four-year age estimate, the shark bite marks and responders' view that the sharks did not kill it, the City of Holmes Beach Public Works crew moving the whale, the Mote Marine Laboratory vehicle, and the planned afternoon necropsy to determine species, cause of death and age from a tooth.</p>
 <p>ABC7 Sarasota (WWSB), December 21, 2026: secondary confirmation that the beaked whale found on Holmes Beach was taken to Mote for necropsy and that the cause of death has not been released. No ABC7 photo is used in this story.</p>
-<p>Photos on this page: Ernie Vanderwalt, used with his permission, granted December 21, 2026.</p>
+<p>Photos and video on this page: Ernie Vanderwalt, used with his permission, granted December 21, 2026.</p>
 <p>Mote Marine Laboratory, Stranding Investigations Program (mote.org program descriptions): 24-hour response to marine mammals and sea turtles in Sarasota and Manatee counties; deceased animals are transported to Mote for necropsies.</p>
 <p>NOAA Fisheries, "Beaked Whale Strandings in the Mariana Archipelago May Be Associated with Sonar" (fisheries.noaa.gov): beaked whales' deep-water habitat, record dives of 9,816 feet and 137.5 minutes, and how rarely they are seen at the surface. NOAA Fisheries stranding reporting page: keep people and pets at least 50 yards back.</p>
 <p>Florida Fish and Wildlife Conservation Commission (myfwc.com): the Wildlife Alert Hotline, 888-404-FWCC (3922), takes reports of stranded or injured marine mammals and sea turtles and is answered 24 hours a day; cell callers can use *FWC or #FWC.</p>

@@ -58,6 +58,12 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Ar
 #tbb-share-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0}
 #tbb-share-row .tbb-share-label{font-weight:700;color:var(--navy);font-size:.95rem}
 .tbb-share-btn{background:#fff;border:1px solid #0a2540;color:#0a2540;font:inherit;font-size:15px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;line-height:1.2}
+.qa-cards{margin:20px 0 4px}
+.qa-cards h2{margin:0 0 6px;color:var(--navy);font-size:1.3rem}
+.qa-cards p{margin:0 0 12px;color:#2c475e;line-height:1.5;font-size:.95rem}
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qa-grid img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
+@media(min-width:700px){.qa-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -83,6 +89,16 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Ar
 </div>
 </details>
 <div class="vp-links"><a href="https://www.youtube.com/@Sailing_With_Phoenix" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/sailing_with_phoenix/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@sailing_with_phoenix" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/sailing.with.phoenix" target="_blank" rel="noopener">Facebook</a><a href="https://trackoliver.com" target="_blank" rel="noopener">Live Tracker</a></div>
+</div>
+<div class="qa-cards">
+<h2>The questions, on cards</h2>
+<p>All twenty questions and answers, one card for each topic. Tap a card to see it full screen.</p>
+<div class="qa-grid">
+<img src="qa-cat-sailor-v1.jpg" alt="Q and A card: The Sailor — questions and answers about Oliver Widger">
+<img src="qa-cat-boat-v1.jpg" alt="Q and A card: The Boat — questions and answers about Phoenix do Mar">
+<img src="qa-cat-voyage-v1.jpg" alt="Q and A card: The Voyage — questions and answers about the solo sail around the world">
+<img src="qa-cat-life-v1.jpg" alt="Q and A card: Life at Sea — questions and answers about daily life on the voyage">
+</div>
 </div>
 <div class="vp-tabs">
 <button class="vp-tab on" data-p="p1">The Sailor</button>

@@ -5087,6 +5087,7 @@ const COMPANIES = [
  ["Totally Tiki Tours","St. Petersburg","Tiki boat tours","(727) 377-0700","https://www.totallytikitours.com/","charter-logos/totally-tiki-tours.webp","5.0 ★ (951 reviews)"],
  ["Swift Fish Charters","Tampa","Inshore fishing (redfish, trout, snook, tarpon, fly)","(813) 714-0889","https://www.swiftfishcharters.com/","charter-logos/swift-fish.png","5.0 ★ (171 reviews)"],
  ["Ships Ahoy Charter","St. Petersburg","Private charters, boat rental","(727) 692-6596","http://shipsahoycharter.com/","charter-logos/ships-ahoy.jpg","5.0 ★ (136 reviews)"],
+ ["St Pete Coastal Cruises","St. Petersburg","Party & sandbar cruises on 50' boats, up to 48 guests — John's Pass Sandbar Party, island parties, booze & sunset cruises, private charters. Departures vary by trip: MarineMax St. Pete, Gulfport Municipal Marina, or SkyBeach Resort — check your booking","(727) 380-0431","https://www.stpetecoastalcruises.com/","charter-logos/st-pete-coastal-cruises.png","4.9 ★ (3,495 reviews)"],
  ["Tampa Bay Sunset Sail","St. Petersburg","Sunset sailing (up to 6 guests)","(813) 738-3702","https://www.tampabaysunsetsail.com/","charter-logos/tampa-bay-sunset-sail.png","5.0 ★ (113 reviews)"],
  ["My Time Fishing Charters","Tampa","Inshore & nearshore fishing (snook, redfish, trout, tarpon)","(813) 469-2610","https://www.mytimefishing.com/","charter-logos/logo-mytimefishing.png","5.0 ★ (78 reviews)"],
  ["Fish This Inshore Charters","Apollo Beach","Inshore fishing","(813) 459-2521","http://fishthisinshorecharters.com/",null,"5.0 ★ (63 reviews)"],
@@ -5098,7 +5099,6 @@ const COMPANIES = [
  ["Light Tackle Adventures","Tampa","Light tackle & fly fishing, tarpon, scalloping","(813) 917-4989","http://lighttackleadventures.com/","charter-logos/light-tackle-adventures.png","5.0 ★ (8 reviews)"],
  ["Reel Coast Adventures","New Port Richey","Inshore fishing (snook, redfish, trout), scalloping, cast net academy, sunset cruises","(727) 236-7077","https://reelcoastadventures.com/","charter-logos/reel-coast-adventures.jpg","5.0 ★ (3 reviews)"],
  ["Afishionado Guide Services","Tampa","Inshore fishing guide","(813) 286-3474","http://afishionado.com/","charter-logos/afishionado.jpg","5.0 ★ (1 review)"],
- ["St Pete Coastal Cruises","St. Petersburg","Party & sandbar cruises on 50' boats, up to 48 guests — John's Pass Sandbar Party, island parties, booze & sunset cruises, private charters. Departures vary by trip: MarineMax St. Pete, Gulfport Municipal Marina, or SkyBeach Resort — check your booking","(727) 380-0431","https://www.stpetecoastalcruises.com/",null,"4.9 ★ (3,495 reviews)"],
  ["Little Toot Dolphin Adventure","Clearwater","Dolphin & sightseeing tours","(727) 446-5503","http://www.littletoot.us/",null,"4.9 ★ (2,876 reviews)"],
  ["Shallow Point Tampa Fishing Charters","Tampa","Inshore fishing (tarpon, snook, redfish, trout)","(813) 758-3406","http://www.shallowpointcharters.com/","charter-logos/shallow-point.png","4.9 ★ (249 reviews)"],
  ["St. Pete Boat Tours","St. Petersburg","Sightseeing boat tours","(727) 420-1435","https://www.stpeteboattour.com/","charter-logos/st-pete-boat-tours.png","4.9 ★ (72 reviews)"],
@@ -5132,7 +5132,8 @@ const DIR_SOCIALS = {
  "EZ Mobile Marine": {fb:"https://www.facebook.com/people/EZ-Mobile-Marine/61591676171837/"},
  "ProSewing": {fb:"https://www.facebook.com/ProSewing"},
  "Nautical Stitch & Style": {ig:"https://www.instagram.com/nautical_stitchandstyle/", tt:"https://www.tiktok.com/@nautical_stitchandstyle", fb:"https://www.facebook.com/NauticalStitchandStyleLLC"},
- "Blue Eye Fishing Charters": {ig:"https://www.instagram.com/capt.jaydenpfeuffer", tt:"https://www.tiktok.com/@jaydenpfeuffer"}
+ "Blue Eye Fishing Charters": {ig:"https://www.instagram.com/capt.jaydenpfeuffer", tt:"https://www.tiktok.com/@jaydenpfeuffer"},
+ "St Pete Coastal Cruises": {ig:"https://www.instagram.com/stpetecoastalcruises/", fb:"https://www.facebook.com/StPeteCoastalCruises"}
 };
 function dirSocialsHtml(name){
   const s = DIR_SOCIALS[name]; if(!s) return "";
@@ -5145,7 +5146,7 @@ function renderDir(){
   const list = COMPANIES.filter(c => !q || c.slice(0,5).join(" ").toLowerCase().includes(q));
   document.getElementById("dir-grid").innerHTML = list.length ? list.map(c=>`
     <div class="dir-card">
-      <div class="dir-logo${c[5]&&(c[5].includes("sea-screamer")||c[5].includes("canning"))?" dark":""}">${c[5]?`<img src="assets/${c[5]}" alt="${c[0]} logo" loading="lazy">`:`<span class="dir-initials">${c[0].split(/\s+/).slice(0,2).map(w=>w[0]).join("")}</span>`}</div>
+      <div class="dir-logo${c[5]&&(c[5].includes("sea-screamer")||c[5].includes("canning")||c[5].includes("coastal-cruises"))?" dark":""}">${c[5]?`<img src="assets/${c[5]}" alt="${c[0]} logo" loading="lazy">`:`<span class="dir-initials">${c[0].split(/\s+/).slice(0,2).map(w=>w[0]).join("")}</span>`}</div>
       <div class="city">${c[1]}</div><h4>${c[0]}</h4>
       ${c[6]?`<div class="dir-rating">★ ${c[6]} <span>Google</span></div>`:""}
       <div class="type">${c[2]}</div>

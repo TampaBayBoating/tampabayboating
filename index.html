@@ -709,6 +709,7 @@ body.dark #verdict-card .area-label{color:#e8eef4}
 #conditions .verdict-card .c-caution{color:#e3c008}
 #conditions .verdict-card .c-go{color:#59ce94}
 #conditions .verdict-card .wx-line{color:#b9d2e4}
+#conditions .verdict-card .wx-reason{color:#eaf3fa}
 #conditions .verdict-card .cond-stamp{color:#a1bdd2}
 #conditions #verdict-card #week-detail{color:#eaf3fa;background:rgba(255,255,255,.05);border-color:rgba(185,210,228,.25)}
 #conditions #verdict-card .week-part{border-bottom-color:rgba(185,210,228,.2)}
@@ -1105,6 +1106,7 @@ body.dark .travel-box .travel-note{color:#8fa8bd}
 .hr-ticks{display:flex;justify-content:space-between;font-size:.74rem;color:#5b6b7c;padding:0 1px}
 .skill-box{margin-top:10px;border-top:1px solid rgba(10,37,64,.14);padding-top:8px}
 .wx-line{font-size:.93rem;color:#33536e;margin-top:6px}
+.wx-reason{font-size:.97rem;font-weight:700}
 .wx-line:empty{display:none}
 .wx-sunmoon{font-size:.93rem;color:#dcebf5;margin:8px 2px 2px}
 .wx-sunmoon:empty{display:none}
@@ -2399,7 +2401,7 @@ if(typeof document!=='undefined'){
     <h2 id="tides-title">Tampa Bay Tides &amp; Marine Forecast</h2>
     <div class="sub" id="tides-sub">Live from NOAA &amp; the National Weather Service · East Bay / Tampa Bay</div>
     <div class="cond-link" style="margin:2px 0 10px;font-size:.95rem"><span style="color:#ffd54f;font-weight:800"><svg class=ic aria-hidden=true><use href=#i-star></use></svg> Tampa Bay's top weather pick:</span> <a href="https://spaghettimodels.com/" target="_blank" rel="noopener">Mike's Weather Page</a></div>
-    <div class="verdict-card" id="verdict-card"><div class="v-tabs"><button type="button" class="v-tab on" onclick="verdictTab('today',this)">Today</button><button type="button" class="v-tab" onclick="verdictTab('hourly',this)">Hour by Hour</button></div><div class="v-row" id="v-panel-today"><div class="verdict-dot" id="verdict-dot"><span id="verdict-score">–</span></div><div class="verdict-main"><h3 id="verdict-title">Checking today's conditions…</h3><div class="score-track"><div class="score-marker" id="score-marker" style="left:50%"></div></div><div class="score-ends"><span>Perfect day</span><span>Stay home</span></div><div class="skill-box" id="skill-today"></div><div class="wx-line" id="wx-pressure"></div><div class="wx-line" id="wx-uv"></div><div class="cond-stamp" id="verdict-stamp"></div></div></div><div id="hourly-block" style="display:none">
+    <div class="verdict-card" id="verdict-card"><div class="v-tabs"><button type="button" class="v-tab on" onclick="verdictTab('today',this)">Today</button><button type="button" class="v-tab" onclick="verdictTab('hourly',this)">Hour by Hour</button></div><div class="v-row" id="v-panel-today"><div class="verdict-dot" id="verdict-dot"><span id="verdict-score">–</span></div><div class="verdict-main"><h3 id="verdict-title">Checking today's conditions…</h3><div class="wx-line wx-reason" id="wx-reason"></div><div class="score-track"><div class="score-marker" id="score-marker" style="left:50%"></div></div><div class="score-ends"><span>Perfect day</span><span>Stay home</span></div><div class="skill-box" id="skill-today"></div><div class="wx-line" id="wx-pressure"></div><div class="wx-line" id="wx-uv"></div><div class="cond-stamp" id="verdict-stamp"></div><div class="cond-stamp" id="verdict-basis"></div></div></div><div id="hourly-block" style="display:none">
       <div class="hr-head">
         <h3>Hour by Hour — <span id="hourly-area">Tampa Bay</span></h3>
         <span class="hr-unit">Boating score %</span>
@@ -8331,6 +8333,109 @@ function setTbScore(s){
   dotEl.style.left = Math.max(3, Math.min(97, 100 - s)) + "%";
   dotEl.classList.add("on");
 }
+/* Reason line (Dec 27, 2026): one plain-English sentence under the verdict
+   saying WHY the score is what it is, built from the same NWS marine periods
+   the score reads — parsed per period so a split day (calm morning, rough
+   night) is named as a split instead of one blended number with no reason. */
+function tbbPeriodInfo(p){
+  const txt = String((p && (p.detailedForecast || p.shortForecast)) || "");
+  const low = txt.toLowerCase();
+  let gust = 0; const gm = low.match(/gusts?[^0-9]{0,18}(\d+)\s*(?:knots|kt)/);
+  if(gm) gust = parseInt(gm[1], 10);
+  const clean = low.replace(/gusts?[^.]{0,30}/g, " ");
+  let wind = 0; let wm; const wre = /(\d+)\s*(?:to\s*(\d+))?\s*knots/g;
+  while((wm = wre.exec(clean))){ const v = parseInt(wm[2] || wm[1], 10); if(v > wind) wind = v; }
+  /* Seas ranges in the order the forecast states them (a plain "Seas N to M
+     feet" plus any "building / rising / subsiding to N to M feet"); the LAST
+     one is where the period ends up, so it is the one the sentence quotes. */
+  const ranges = [];
+  let sm; const sre = /seas[^0-9]{0,14}(\d+)\s*(?:to\s*(\d+))?\s*(?:feet|foot)/g;
+  while((sm = sre.exec(low))) ranges.push({at: sm.index, lo: parseInt(sm[1], 10), hi: parseInt(sm[2] || sm[1], 10)});
+  const bre = /(?:building|rising|subsiding) to\s*(\d+)\s*to\s*(\d+)\s*(?:feet|foot)/g;
+  while((sm = bre.exec(low))) ranges.push({at: sm.index, lo: parseInt(sm[1], 10), hi: parseInt(sm[2], 10)});
+  ranges.sort(function(a, b){ return a.at - b.at; });
+  const last = ranges.length ? ranges[ranges.length - 1] : null;
+  const seasLo = last ? last.lo : 0, seasHi = last ? last.hi : 0;
+  let chop = "";
+  if(!seasHi){
+    const seg = low.split(/bay and inland waters/).pop();
+    const cm = seg.match(/very rough|\brough\b|choppy|moderate chop|light chop|smooth/);
+    if(cm) chop = cm[0];
+  }
+  let eff = seasHi;
+  if(!eff){ if(chop === "very rough") eff = 4; else if(chop === "rough") eff = 3; else if(chop === "moderate chop" || chop === "choppy") eff = 2; else if(chop === "light chop") eff = 1; }
+  let level = 0;
+  if(wind >= 25 || eff >= 6) level = 2;
+  else if(wind >= 15 || eff >= 3 || gust >= 25) level = 1;
+  const sev = eff * 8 + Math.max(0, wind - 5) * 1.8 + Math.max(0, gust - 18) * 1.2;
+  return { wind: wind, gust: gust, seasLo: seasLo, seasHi: seasHi, eff: eff, chop: chop, level: level, sev: sev, orLess: /or less/.test(low), afterMidnight: /after midnight/.test(low) };
+}
+function tbbSeasPhrase(info){
+  if(!info.seasHi) return "";
+  if(info.seasLo && info.seasLo < info.seasHi) return "seas " + info.seasLo + " to " + info.seasHi + " feet";
+  if(info.seasHi === 1) return "seas 1 foot" + (info.orLess ? " or less" : "");
+  return "seas " + info.seasHi + " feet";
+}
+function tbbFrag(info){
+  const sp = tbbSeasPhrase(info);
+  if(sp) return sp;
+  if(info.chop === "very rough") return "with very rough water";
+  if(info.chop === "rough") return "with rough water";
+  if(info.chop === "choppy") return "with choppy water";
+  if(info.chop === "moderate chop") return "with a moderate chop";
+  if(info.chop === "light chop") return "with a light chop";
+  if(info.chop === "smooth") return "with smooth water";
+  if(info.wind >= 10) return "winds to " + info.wind + " kt";
+  return "";
+}
+function tbbPartWord(info, label){
+  if(info.eff >= 3 || info.sev >= 55) return "Rough " + label;
+  if(info.eff <= 1 && info.sev <= 30) return "Calm " + label;
+  return "Choppy " + label;
+}
+function tbbReasonLine(ps, isToday){
+  const day = ps.filter(function(p){ return !/night/i.test(String(p.name || "")); })[0] || null;
+  const night = ps.filter(function(p){ return /night/i.test(String(p.name || "")); })[0] || null;
+  const di = day ? tbbPeriodInfo(day) : null;
+  const ni = night ? tbbPeriodInfo(night) : null;
+  function dayLabel(){
+    const nm = String(day.name || "");
+    if(!isToday) return nm || "that day";
+    if(/afternoon/i.test(nm)) return "this afternoon";
+    const h = new Date().getHours();
+    return h < 12 ? "this morning" : (h < 17 ? "this afternoon" : "today");
+  }
+  function nightLabel(){
+    const nm = String(night.name || "");
+    if(/^tonight$/i.test(nm)) return "tonight";
+    return nm.replace(/\s*night\s*$/i, "") + " night";
+  }
+  if(di && ni){
+    if(Math.abs(di.sev - ni.sev) >= 20){
+      let tail = tbbFrag(ni);
+      if(ni.seasHi && ni.afterMidnight && tail) tail += " after midnight";
+      if(ni.sev > di.sev) return tbbPartWord(di, dayLabel()) + ". Turns " + (ni.level >= 1 ? "rough " : "") + nightLabel() + (tail ? ", " + tail : "") + ".";
+      return tbbPartWord(di, dayLabel()) + ". Eases " + nightLabel() + (tail ? ", " + tail : "") + ".";
+    }
+    const worst = di.sev >= ni.sev ? di : ni;
+    if(di.level === 0 && ni.level === 0 && di.wind <= 12 && ni.wind <= 12 && di.eff <= 1 && ni.eff <= 1){
+      return (di.seasHi || ni.seasHi) ? "Light winds and small seas all day." : "Light winds and a light chop all day.";
+    }
+    if(worst.level >= 1 || worst.eff >= 3){
+      const f = worst.seasHi ? tbbSeasPhrase(worst) : (worst.wind ? "winds to " + Math.max(di.wind, ni.wind) + " kt" : "");
+      return "Rough all day" + (f ? ", " + f : "") + ".";
+    }
+    const f2 = tbbFrag(worst);
+    return "Choppy all day" + (f2 ? ", " + f2 : "") + ".";
+  }
+  const only = di || ni;
+  if(!only) return "";
+  const lbl = di ? (isToday ? "today" : String(day.name || "today")) : nightLabel();
+  if(only.level >= 1 || only.eff >= 3){ const f = tbbFrag(only); return "Rough " + lbl + (f ? ", " + f : "") + "."; }
+  if(only.eff <= 1 && only.sev <= 30){ const f = tbbSeasPhrase(only); return "Calm " + lbl + (f ? ", " + f : "") + "."; }
+  const f3 = tbbFrag(only);
+  return "Choppy " + lbl + (f3 ? ", " + f3 : "") + ".";
+}
 function renderVerdict(ps, label, isToday, rain){
   const card = document.getElementById("verdict-card");
   const title = document.getElementById("verdict-title");
@@ -8341,6 +8446,8 @@ function renderVerdict(ps, label, isToday, rain){
     const sEl0 = document.getElementById("verdict-score"); if(sEl0) sEl0.textContent = "\u2013";
     if(isToday){ setHeroScore(null); setTbScore(null); }
     const mk0 = document.getElementById("score-marker"); if(mk0) mk0.style.left = "50%";
+    const rsn0 = document.getElementById("wx-reason"); if(rsn0) rsn0.textContent = "";
+    const bas0 = document.getElementById("verdict-basis"); if(bas0) bas0.textContent = "";
     skillRows(document.getElementById("skill-today"), null);
     return;
   }
@@ -8358,6 +8465,15 @@ function renderVerdict(ps, label, isToday, rain){
   }
   card.classList.add(cls);
   title.textContent = band;
+  const reasonEl = document.getElementById("wx-reason");
+  if(reasonEl) reasonEl.textContent = tbbReasonLine(ps, isToday);
+  const basisEl = document.getElementById("verdict-basis");
+  if(basisEl){
+    const mloc = marineNow ? marineNow.loc : null;
+    basisEl.textContent = !mloc ? "" : (mloc.zone === "GMZ830"
+      ? "Based on the National Weather Service forecast for Tampa Bay waters."
+      : "Based on the National Weather Service forecast for the open water off " + mloc.name + ".");
+  }
   const scoreEl = document.getElementById("verdict-score");
   if(scoreEl) scoreEl.textContent = s + "%";
   skillRows(document.getElementById("skill-today"), s);

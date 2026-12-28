@@ -5369,7 +5369,7 @@ const FUEL = [
 ];
 const BAIT = [
  ["River to Bay Bait & Tackle","Riverview","Grand opening January 2nd — Live shrimp, pinfish, fiddler crabs, frozen bait, rods & reels — family & veteran-owned","(813) 422-4987","https://rivertobaybait.com/","river-to-bay-logo.jpg",null],
- ["Morning Star Shrimp, LLC","Hernando Beach","Wholesale live shrimp supplier — delivers to bait shops from Hernando Beach to Englewood. Wholesale delivery only — no pickups, no retail sales.","(727) 919-4622","https://www.facebook.com/people/Morning-Star-Shrimp-LLC/61585208319010/","bait-wholesale-logos/morning-star-shrimp.png",null],
+ ["Morning Star Shrimp, LLC","Hernando Beach","WHOLESALE ONLY — Wholesale live shrimp supplier, delivers to bait shops from Hernando Beach to Englewood. No pickups, no retail sales.","(727) 919-4622","https://www.facebook.com/people/Morning-Star-Shrimp-LLC/61585208319010/","bait-wholesale-logos/morning-star-shrimp.png",null],
  ["One Stop Bait Shop","Tampa","Live shrimp, fiddler crabs, tackle, ice","(813) 867-8613",""],
  ["Reel Them In Bait and Tackle","Gibsonton","Live shrimp, greenbacks, rods & reels","(813) 513-3823",""],
  ["Riviera Bait & Tackle","St. Petersburg","Live shrimp, custom rods, reel repair","(727) 954-6365","https://rivierabait.com/"],
@@ -5391,7 +5391,7 @@ function renderBait(){
     : '<div class="no-results">No matches — try clearing the search.</div>';
 }
 function svcCard(b){
-  return `<div class="dir-card">${b[5]?`<div class="dir-logo"><img src="assets/${b[5]}" alt="${b[0]} logo" loading="lazy"></div>`:""}<div class="city">${b[1]}</div><h4>${b[0]}</h4><div class="type">${b[2].replace("Grand opening January 2nd",'<span style="color:#d42a2a;font-weight:700">Grand opening January 2nd</span>')}</div>
+  return `<div class="dir-card">${b[5]?`<div class="dir-logo"><img src="assets/${b[5]}" alt="${b[0]} logo" loading="lazy"></div>`:""}<div class="city">${b[1]}</div><h4>${b[0]}</h4><div class="type">${b[2].replace("Grand opening January 2nd",'<span style="color:#d42a2a;font-weight:700">Grand opening January 2nd</span>').replace("WHOLESALE ONLY",'<span style="color:#d42a2a;font-weight:700">WHOLESALE ONLY</span>')}</div>
   <div class="contact">${b[3]?"<svg class=ic aria-hidden=true><use href=#i-phone></use></svg> "+b[3]+"<br>":""}${b[4]?`<svg class=ic aria-hidden=true><use href=#i-link></use></svg> <a href="${b[4]}" target="_blank" rel="noopener">Visit website</a>`:""}</div>${dirSocialsHtml(b[0])}</div>`;
 }
 function renderFuel(){

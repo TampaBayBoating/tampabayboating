@@ -5406,7 +5406,7 @@ const BAIT = [
 let fuelMode = "fuel";
 function fuelTab(m){ fuelMode=m; document.getElementById("pill-fuel").classList.toggle("sel",m==="fuel"); document.getElementById("pill-bait").classList.toggle("sel",m==="bait"); renderFuel(); }
 function svcCard(b){
-  return `<div class="dir-card">${b[5]?`<div class="dir-logo"><img src="assets/${b[5]}" alt="${b[0]} logo" loading="lazy"></div>`:""}<div class="city">${b[1]}</div><h4>${b[0]}</h4><div class="type">${b[2]}</div>
+  return `<div class="dir-card">${b[5]?`<div class="dir-logo"><img src="assets/${b[5]}" alt="${b[0]} logo" loading="lazy"></div>`:""}<div class="city">${b[1]}</div><h4>${b[0]}</h4><div class="type">${b[2].replace("Grand opening January 2nd",'<span style="color:#d42a2a;font-weight:700">Grand opening January 2nd</span>')}</div>
   <div class="contact">${b[3]?"<svg class=ic aria-hidden=true><use href=#i-phone></use></svg> "+b[3]+"<br>":""}${b[4]?`<svg class=ic aria-hidden=true><use href=#i-link></use></svg> <a href="${b[4]}" target="_blank" rel="noopener">Visit website</a>`:""}</div>${dirSocialsHtml(b[0])}</div>`;
 }
 function renderFuel(){

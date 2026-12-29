@@ -31,6 +31,7 @@ a{color:#0072b2}
 #mapwrap{flex:1;min-height:0;position:relative}
 #fish-map{position:absolute;inset:0;width:100%;height:100%;background:#0a2540}
 .leaflet-popup-content{font-family:inherit;line-height:1.45;margin:14px 16px}
+.leaflet-popup-content.leaflet-popup-scrolled{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 /* ---- fish pins + popup (same classes as the Boater's Map fishing layer) ---- */
 .fish-pin-wrap{background:none;border:none}
 .fish-pin{font-size:15px;line-height:24px;width:26px;height:26px;text-align:center;background:#fff;border:2px solid var(--teal);border-radius:50%;box-shadow:0 1px 4px rgba(10,37,64,.35);cursor:pointer}
@@ -184,6 +185,10 @@ L.control.zoom({position: 'bottomleft'}).addTo(map);
 L.control.layers({ 'Satellite': satBase, 'Street': streetBase }, null, {collapsed: window.innerWidth < 560}).addTo(map);
 
 var markers = [];
+var curFishPopup = null;
+function fishPopupMaxH(){ return Math.max(150, map.getSize().y - 84); }
+function fishPopupMaxW(){ return Math.min(290, Math.max(200, map.getSize().x - 56)); }
+function fishPopupRefresh(){ try{ if(curFishPopup) curFishPopup.update(); }catch(_){ } }
 function openFishPopup(s){
   var spNames = s.species.map(function(sp){ return sp.n; }).join(', ');
   var jump = s.species[0];
@@ -192,12 +197,14 @@ function openFishPopup(s){
     + (spNames ? '<div class="fish-spot-line"><b>Caught here:</b> ' + spNames + '</div>' : '')
     + (s.bait ? '<div class="fish-spot-line"><b>Bait:</b> ' + s.bait + '</div>' : '')
     + (s.note ? '<div class="fish-spot-line fish-spot-note">' + s.note + '</div>' : '')
-    + '<div class="fish-spot-line"><a href="https://tampabayboating.com/#/fishing" target="_blank" rel="noopener"><b>How to fish them \u2192</b></a></div>'
-    + '<div class="fish-spot-line"><a href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng + '" target="_blank" rel="noopener"><b>Directions \u2192</b></a></div>';
-  L.popup({maxWidth: 290, autoPanPadding: [30, 30]}).setLatLng([s.lat, s.lng]).setContent(h).openOn(map);
+    + '<div class="fish-spot-line"><a href="https://tampabayboating.com/#/fishing" target="_blank" rel="noopener"><b>How to fish them \u2192</b></a></div>';
+  var hEl = document.createElement('div');
+  hEl.innerHTML = h;
+  var winsEl = hEl.querySelector('#mfish-wins');
+  curFishPopup = L.popup({maxWidth: fishPopupMaxW(), maxHeight: fishPopupMaxH(), autoPanPadding: [24, 28], keepInView: true}).setLatLng([s.lat, s.lng]).setContent(hEl).openOn(map);
   fishStationDay(s.station).then(function(day){
-    var wEl = document.getElementById('mfish-wins'); if(!wEl) return;
-    if(!day.wins.length){ wEl.innerHTML = '<div class="fish-spot-hint">Tide windows unavailable right now.</div>'; return; }
+    var wEl = winsEl; if(!wEl) return;
+    if(!day.wins.length){ wEl.innerHTML = '<div class="fish-spot-hint">Tide windows unavailable right now.</div>'; fishPopupRefresh(); return; }
     var parts = day.wins.map(function(w){
       var peakR = 0, sum = 0;
       for(var j = w.start; j <= w.end; j++){ peakR = Math.max(peakR, day.ratings[j]); sum += day.slopes[j]; }
@@ -206,7 +213,8 @@ function openFishPopup(s){
       return '<div class="fish-spot-win">' + '\uD83D\uDC1F'.repeat(peakR) + ' ' + fishFmtH(w.start) + '\u2013' + fishFmtH(w.end + 1) + '</div><div class="fish-spot-why">' + why + '</div>';
     });
     wEl.innerHTML = '<div class="fish-spot-best">Best today:</div>' + parts.join('');
-  }).catch(function(){ var wEl = document.getElementById('mfish-wins'); if(wEl) wEl.innerHTML = '<div class="fish-spot-hint">Tide windows unavailable right now.</div>'; });
+    fishPopupRefresh();
+  }).catch(function(){ var wEl = winsEl; if(wEl) wEl.innerHTML = '<div class="fish-spot-hint">Tide windows unavailable right now.</div>'; fishPopupRefresh(); });
 }
 function selectSpot(i){
   markers.forEach(function(mk, j){ try{ mk.setIcon(fishPinIcon(j === i)); }catch(_){ } });
@@ -238,6 +246,14 @@ document.querySelectorAll('.chip').forEach(function(c){
 });
 fitTo(markers);
 setTimeout(function(){ try{ map.invalidateSize(); }catch(_){ } }, 300);
+window.addEventListener('resize', function(){
+  try{ map.invalidateSize(); }catch(_){ }
+  if(curFishPopup){
+    curFishPopup.options.maxWidth = fishPopupMaxW();
+    curFishPopup.options.maxHeight = fishPopupMaxH();
+    fishPopupRefresh();
+  }
+});
 /* hooks for the headless render check */
 window.__fishMap = map;
 window.__fishMarkers = markers;

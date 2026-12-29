@@ -2759,6 +2759,7 @@ function twlPlay(btn){
 <button class="cat-card" data-fp="bait" onclick="fnav('bait',this)"><span class="c-ico"><svg class=tic aria-hidden=true><use href=#i-bag></use></svg></span><b>Bait &amp; Tackle</b><i>Bait, hooks, knots &amp; cast nets</i></button>
 <button class="cat-card sel" data-fp="bite" onclick="fnav('bite',this)"><span class="c-ico"><svg class=tic aria-hidden=true><use href=#i-drop></use></svg></span><b>Today's Bite</b><i>When they'll feed</i></button>
 <button class="cat-card" data-fp="license" onclick="fnav('license',this)"><span class="c-ico"><svg class=tic aria-hidden=true><use href=#i-doc></use></svg></span><b>License &amp; Rules</b><i>Licenses, seasons &amp; limits</i></button>
+<a class="cat-card" href="/fishing-map"><span class="c-ico"><svg class=tic aria-hidden=true><use href=#i-fish></use></svg></span><b>Fishing Map</b><i>Spots &amp; reefs on satellite</i></a>
 <a class="cat-card" href="#/map"><span class="c-ico"><svg class=tic aria-hidden=true><use href=#i-map></use></svg></span><b>Boater's Map</b><i>Ramps, fuel &amp; sandbars</i></a>
 <a class="cat-card" href="#/tides"><span class="c-ico"><svg class=tic aria-hidden=true><use href=#i-compass></use></svg></span><b>Tides &amp; Weather</b><i>Tides, radar &amp; forecast</i></a>
 <a class="cat-card" href="#/charters"><span class="c-ico"><svg class=tic aria-hidden=true><use href=#i-cap></use></svg></span><b>Charters</b><i>Hire a local captain</i></a>
@@ -3086,7 +3087,6 @@ function twlPlay(btn){
         <button class="map-filter" data-cat="fuel" style="--c:#e25822" onclick="mapFilter('fuel',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-fuel></use></svg> Fuel</button>
         <button class="map-filter" data-cat="bait" style="--c:#2e9e5b" onclick="mapFilter('bait',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-shrimp></use></svg> Bait</button>
         <button class="map-filter" data-cat="tackle" style="--c:#0d9488" onclick="mapFilter('tackle',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-rod></use></svg> Fishing Tackle</button>
-        <button class="map-filter" data-cat="fish" style="--c:#0e7a5f" onclick="mapFilter('fish',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-fish></use></svg> Fishing Spots</button>
         <button class="map-filter" data-cat="ice" style="--c:#22d3ee" onclick="mapFilter('ice',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-ice></use></svg> Ice</button>
         <button class="map-filter" data-cat="dine" style="--c:#8b5cf6" onclick="mapFilter('dine',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-dine></use></svg> Dock &amp; Dine</button>
         <button class="map-filter" data-cat="ramp" style="--c:#4f46e5" onclick="mapFilter('ramp',this)"><span class="dot"></span><svg class=ic aria-hidden=true><use href=#i-anchor></use></svg> Boat Ramps</button>
@@ -9870,7 +9870,7 @@ function fishPinIcon(sel){
   return L.divIcon({ className:"fish-pin-wrap", html:'<div class="fish-pin' + (sel ? " sel" : "") + '">\uD83D\uDC1F</div>', iconSize:[26,26], iconAnchor:[13,13] });
 }
 /* ============ FISHING SPOTS ON THE BOATER'S MAP (Nov 14) ============ */
-try{ FISH_SPOTS.forEach(function(sp){ MAP_PINS.push([sp.name,'fish',sp.lat,sp.lng,'']); }); if(window.tbbMap&&window.tbbDraw)window.tbbDraw('all'); }catch(e){}
+/* Fishing spots retired from the Boater's Map Dec 29, 2026 — they live on the standalone Fishing Map page (/fishing-map), one home only. */
 window.tbbOpenFishPin=function(p){
   var s=null;
   for(var k=0;k<FISH_SPOTS.length;k++){ if(FISH_SPOTS[k].name===p[0] && Math.abs(FISH_SPOTS[k].lat-p[2])<1e-6){ s=FISH_SPOTS[k]; break; } }

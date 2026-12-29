@@ -5,7 +5,7 @@
 <meta name="description" content="Boating news from Tampa Bay waters: crashes, rescues, court cases, red tide and the stories behind them — reported and fact-checked by Tampa Bay Boating.">
 <style>
 *{box-sizing:border-box} :root{--navy:#0a2540;--ink:#12293e;--muted:#5a6b7a;--sun:#ffb703;--line:#e3e9ee;--card:#ffffff}
-body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f4f7f9}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#ffffff}
 a{color:#0072b2}
 .vp-head{background:linear-gradient(160deg,#0a2540,#0d3b5c);color:#fff;padding:14px 16px 18px}
 .vp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;max-width:880px;margin:0 auto}
@@ -16,19 +16,19 @@ a{color:#0072b2}
 .vp-hero h1{color:#fff;font-size:1.8rem;line-height:1.18;margin:14px 0 8px}
 .vp-hero p{color:#cfe2ee;margin:0;font-size:1rem;line-height:1.5;max-width:660px}
 .vp-main{max-width:880px;margin:0 auto;padding:16px 16px 34px}
-.story{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;margin-bottom:10px}
-a.story{display:flex;gap:12px;align-items:flex-start;padding:10px}
-.story img{width:118px;height:88px;object-fit:cover;object-position:center;display:block;border-radius:9px;flex:0 0 auto}
-.story .in{padding:2px 2px 2px 0;flex:1;min-width:0}
-.story .date{color:var(--muted);font-size:.7rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
-.story h2{margin:2px 0 4px;font-size:1.02rem;line-height:1.25;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.story p{margin:0;font-size:.86rem;line-height:1.4;color:#33536e;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.story .go{display:inline-block;margin-top:6px;background:var(--sun);color:var(--navy);font-weight:700;padding:5px 10px;border-radius:8px;font-size:.8rem}
-.story>a{display:flex;gap:12px;align-items:flex-start;padding:10px;text-decoration:none;color:inherit}
-.story .follow{border-top:1px solid var(--line);padding:11px 16px 14px}
-.story .follow b{color:var(--navy);font-size:.92rem}
-.story .follow .vp-links{margin-top:8px}
-.story .follow .vp-links a{padding:8px 13px;font-size:.88rem}
+.day{background:#ffffff;border:1px solid var(--line);border-radius:16px;padding:12px;margin:0 0 14px;box-shadow:0 1px 4px rgba(10,37,64,.08)}
+.day-head{margin:0 0 12px;padding:9px 14px;background:var(--navy);color:#fff;font-size:.95rem;font-weight:700;letter-spacing:.6px;border-radius:10px;border-left:6px solid var(--sun)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:12px 10px}
+.cell{display:block;text-decoration:none;color:inherit;min-width:0}
+.sq{display:block;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#0d3b5c}
+.sq img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.tag{display:block;margin-top:6px;color:var(--muted);font-size:.62rem;font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.hl{display:block;margin-top:2px;font-size:.8rem;font-weight:600;line-height:1.25;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag + .hl{margin-top:1px}
+.follow{border-top:1px solid var(--line);margin-top:12px;padding:11px 2px 2px}
+.follow b{color:var(--navy);font-size:.92rem}
+.follow .vp-links{margin-top:8px}
+.follow .vp-links a{padding:8px 13px;font-size:.88rem}
 .vp-news{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:6px}
 .vp-news h3{margin:0 0 4px;color:var(--navy)} .vp-news p{margin:0 0 8px;color:#33536e;font-size:.93rem;line-height:1.5}
 .vp-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -45,353 +45,116 @@ a.story{display:flex;gap:12px;align-items:flex-start;padding:10px}
 </div>
 </header>
 <main class="vp-main">
-<a class="story" href="https://tampabayboating.com/news/fwc-license-platform-breach">
-<img src="https://tampabayboating.com/news/fwc-license-platform-breach/fwc-license-platform-breach-post-916.jpg" alt="Tampa Bay Boating card: Fishing license data breach — the Florida Fish and Wildlife Conservation Commission seal">
-<div class="in">
-<div class="date">December 29, 2026</div>
-<h2>FWC License Platform Breach: Customer Info Compromised</h2>
-<p>A third-party vendor behind Go Outdoors Florida had a security breach, and FWC says customer information was compromised. The breach hit numerous states. What was taken has not been disclosed.</p>
-<span class="go">Read the full story</span>
+<!-- news-by-day-tiles-v1 -->
+<section class="day" aria-label="Tuesday, December 29, 2026">
+<h2 class="day-head">Tuesday, December 29, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/fwc-license-platform-breach"><span class="sq"><img src="https://tampabayboating.com/news/fwc-license-platform-breach/fwc-license-platform-breach-post-916.jpg" alt="Tampa Bay Boating card: Fishing license data breach — the Florida Fish and Wildlife Conservation Commission seal" loading="lazy"></span><span class="hl">FWC License Platform Breach: Customer Info Compromised</span></a>
+<a class="cell" href="https://tampabayboating.com/news/gulf-scamp-yellowmouth-grouper-closure"><span class="sq"><img src="https://tampabayboating.com/news/gulf-scamp-yellowmouth-grouper-closure/gulf-scamp-yellowmouth-grouper-closure-post-916-v3.jpg" alt="A scamp grouper — Tampa Bay Boating Fish Chart" loading="lazy"></span><span class="hl">Scamp and Yellowmouth Grouper Close January 1 in Gulf State Waters</span></a>
+<a class="cell" href="https://tampabayboating.com/news/nye-fireworks-from-a-boat"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-nye-fireworks-from-a-boat-v3.jpg" alt="A gold fireworks burst over the water at night, an American flag and a crowd watching from the beach" loading="lazy"></span><span class="hl">Are You Watching Them From the Beach or From a Boat?</span></a>
+<a class="cell" href="https://tampabayboating.com/news/tampa-bay-fishing-map"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-tampa-bay-fishing-map.jpg" alt="The Tampa Bay Boating Fishing Map: satellite view of Tampa Bay and the Gulf with fishing spots and artificial reefs marked" loading="lazy"></span><span class="hl">The Fishing Map Is Live</span></a>
+<a class="cell" href="https://tampabayboating.com/news/tampa-bay-polar-plunge"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-tampa-bay-polar-plunge.jpg" alt="The Tampa Bay Polar Plunge crowd at Redington Shores Beach Access, January 1, 2026. Photo: Tampa Bay Polar Plunge" loading="lazy"></span><span class="hl">Tampa Bay Polar Plunge: New Year's Day at Redington Shores</span></a>
+<a class="cell" href="https://tampabayboating.com/news/us-strikes-cuba"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-us-strikes-cuba-update.jpg" alt="Tampa Bay Boating card: U.S. strikes Cuba, update — an F-35C Lightning II launches from the carrier USS Nimitz. U.S. Navy file photo" loading="lazy"></span><span class="tag">UPDATE</span><span class="hl">UPDATE: Cuba Severs Ties With U.S. After Havana Shipyard Strike</span></a>
 </div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/gulf-scamp-yellowmouth-grouper-closure">
-<img src="https://tampabayboating.com/news/gulf-scamp-yellowmouth-grouper-closure/gulf-scamp-yellowmouth-grouper-closure-post-916-v3.jpg" alt="A scamp grouper — Tampa Bay Boating Fish Chart">
-<div class="in">
-<div class="date">December 29, 2026</div>
-<h2>Scamp and Yellowmouth Grouper Close January 1 in Gulf State Waters</h2>
-<p>Six months closed starting Friday — scamp and yellowmouth grouper are off limits in Gulf state waters January 1 through June 30, and past 9 miles black and yellowfin grouper close too.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Monday, December 28, 2026">
+<h2 class="day-head">Monday, December 28, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/314-in-the-morning"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-314-in-the-morning.jpg" alt="Airspeed at anchor off Dominica. Photo: Josh Youssef" loading="lazy"></span><span class="tag">A Boater's Story</span><span class="hl">3:14 in the Morning: The Night His Anchor Dragged</span></a>
 </div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/nye-fireworks-from-a-boat">
-<img src="https://tampabayboating.com/assets/news-thumb-nye-fireworks-from-a-boat-v3.jpg" alt="A gold fireworks burst over the water at night, an American flag and a crowd watching from the beach">
-<div class="in">
-<div class="date">December 29, 2026</div>
-<h2>Are You Watching Them From the Beach or From a Boat?</h2>
-<p>Every confirmed New Year's Eve fireworks show around Tampa Bay for Thursday, December 31 — where to watch from a boat, where to watch on land, and where to park, Clearwater Beach to Sarasota.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Saturday, December 26, 2026">
+<h2 class="day-head">Saturday, December 26, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/us-warship-spotted-off-cuba"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-us-warship-spotted-off-cuba.jpg" alt="Tampa Bay Boating card: Warship spotted off Cuba — the USS Hershel 'Woody' Williams, a U.S. Navy expeditionary sea base. U.S. Navy file photo" loading="lazy"></span><span class="hl">U.S. Warship Spotted Off Cuba as Tankers Land in Florida</span></a>
 </div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/tampa-bay-fishing-map">
-<img src="https://tampabayboating.com/assets/news-thumb-tampa-bay-fishing-map.jpg" alt="The Tampa Bay Boating Fishing Map: satellite view of Tampa Bay and the Gulf with fishing spots and artificial reefs marked">
-<div class="in">
-<div class="date">December 29, 2026</div>
-<h2>The Fishing Map Is Live</h2>
-<p>Our free Fishing Map is live — a satellite view of Tampa Bay and the Gulf with the inshore spots and artificial reefs on it. Tap a spot for what's caught there, the bait to bring and today's best tide windows.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Thursday, December 24, 2026">
+<h2 class="day-head">Thursday, December 24, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/beer-can-island"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-beer-can.jpg" alt="Beer Can Island owners and supporters in downtown Tampa after the December 17, 2026 hearing" loading="lazy"></span><span class="hl">Beer Can Island vs. the County — One Case Dismissed</span></a>
+<a class="cell" href="https://tampabayboating.com/news/winter-village-curtis-hixon"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-winter-village-curtis-hixon.jpg" alt="Tampa Bay Boating card: Ice skating on the Riverwalk — skaters on the Winter Village ice rink at Curtis Hixon Waterfront Park in Tampa" loading="lazy"></span><span class="hl">Winter Village Brings an Ice Rink to the Tampa Riverwalk Through January 3</span></a>
+<a class="cell" href="https://tampabayboating.com/news/madeira-beach-buys-suncoast-boat-rental"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-madeira-beach-buys-suncoast-boat-rental.jpg" alt="Tampa Bay Boating card: Madeira Beach buys again — satellite view of the Suncoast Boat Rental property at 545 150th Ave, pinned between the city marina and the city-owned 555 150th Ave lot" loading="lazy"></span><span class="hl">Madeira Beach Buys the Suncoast Boat Rental Property for $3.5 Million</span></a>
+<a class="cell" href="https://tampabayboating.com/news/venice-myakka-river-park-flooding"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-venice-myakka-river-park-flooding.jpg" alt="Tampa Bay Boating card: Park closed, river flooding — the City of Venice's photo of floodwater across the park road at Venice Myakka River Park. Photo: City of Venice" loading="lazy"></span><span class="hl">Park Closed: Flooding Shuts Venice Myakka River Park and Its Kayak Launch</span></a>
 </div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/tampa-bay-polar-plunge">
-<img src="https://tampabayboating.com/assets/news-thumb-tampa-bay-polar-plunge.jpg" alt="The Tampa Bay Polar Plunge crowd at Redington Shores Beach Access, January 1, 2026. Photo: Tampa Bay Polar Plunge">
-<div class="in">
-<div class="date">December 29, 2026</div>
-<h2>Tampa Bay Polar Plunge: New Year's Day at Redington Shores</h2>
-<p>The 5th annual plunge runs Friday, January 1, 2027, at 11:00 AM at Redington Shores Beach Access, 18200 Gulf Blvd. Free and open to the public — parking fees apply — with an after-party at Friendly Tavern.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Wednesday, December 23, 2026">
+<h2 class="day-head">Wednesday, December 23, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/clearwater-beach-mandalay-point"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-clearwater-beach-mandalay-point.jpg" alt="Tampa Bay Boating card: No condos here, Florida bought it — satellite view of Mandalay Point at the north tip of Clearwater Beach, pinned on the estate's dune line. Satellite: Esri World Imagery" loading="lazy"></span><span class="hl">No Condos Here: Florida Buys Mandalay Point for $20.5 Million</span></a>
+<a class="cell" href="https://tampabayboating.com/news/fwc-2026-inshore-report"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-fwc-2026-inshore-report.jpg" alt="Tampa Bay Boating card: Snook, reds and trout all beat the goal — snook, redfish and seatrout pictures from the Tampa Bay Boating Fish Chart" loading="lazy"></span><span class="hl">Snook, Redfish and Trout All Beat the State's Goals Just North of Tampa Bay</span></a>
 </div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/us-strikes-cuba">
-<img src="https://tampabayboating.com/assets/news-thumb-us-strikes-cuba-update.jpg" alt="Tampa Bay Boating card: U.S. strikes Cuba, update — an F-35C Lightning II launches from the carrier USS Nimitz. U.S. Navy file photo">
-<div class="in">
-<div class="date">December 29, 2026 · UPDATE</div>
-<h2>UPDATE: Cuba Severs Ties With U.S. After Havana Shipyard Strike</h2>
-<p>Cuba says one person was injured, denies any offensive weapons program, and has severed diplomatic relations, with a deadline to be set for U.S. diplomats to leave. The Pentagon says four F-35A jets dropped 32 precision-guided bombs on the shipyard, and satellite photos show a building flattened. The FAA has extended its ban on U.S. flights in Cuban airspace to Tuesday morning.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Tuesday, December 22, 2026">
+<h2 class="day-head">Tuesday, December 22, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/coast-guard-rescue-lignumvitae-key"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-coast-guard-rescue-lignumvitae-key.jpg" alt="Tampa Bay Boating card: Taking on water, 4 rescued — a Coast Guard crew member bails a 27-foot boat taking on water near Lignumvitae Key. U.S. Coast Guard photo" loading="lazy"></span><span class="hl">Coast Guard Rescues 4 Near Lignumvitae Key</span></a>
+<a class="cell" href="https://tampabayboating.com/news/oliver-widger-questions"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-oliver-qa.jpg" alt="Tampa Bay Boating card: Your questions about Oliver Widger, answered in his own words — Phoenix do Mar under sail at sunset on departure day. Photo: Oliver Widger" loading="lazy"></span><span class="hl">Your Questions About Oliver Widger, Answered in His Own Words</span></a>
 </div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/314-in-the-morning">
-<img src="https://tampabayboating.com/assets/news-thumb-314-in-the-morning.jpg" alt="Airspeed at anchor off Dominica. Photo: Josh Youssef">
-<div class="in">
-<div class="date">December 28, 2026 · A Boater's Story</div>
-<h2>3:14 in the Morning: The Night His Anchor Dragged</h2>
-<p>Josh Youssef lives aboard Airspeed, a 67-foot aluminum cutter, with his wife Julie and their two boys. At anchor in Anse Mitan, Martinique, a 33-knot squall came through at 3:14 in the morning and the boat began to drag. What saved them was an alarm, and time. Josh tells the story himself, including the Puerto Rico night that taught him the lesson first.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Monday, December 21, 2026">
+<h2 class="day-head">Monday, December 21, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/beaked-whale-holmes-beach"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-beaked-whale-4up-v3.jpg" alt="Tampa Bay Boating card: A beaked whale on Holmes Beach — Ernie Vanderwalt's photo of the beaked whale in the surf at Manatee Beach" loading="lazy"></span><span class="hl">A Beaked Whale on Holmes Beach</span></a>
+<a class="cell" href="https://tampabayboating.com/news/florida-boat-ramp-shortage"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-ramp-90-card-v5-dec21.jpg" alt="Tampa Bay Boating investigation card: We thought Dunedin's $60 a day was high. Then we started digging. Satellite view of the Silver Palm Park boat ramp in Boca Raton — $90 to launch your boat for one day, the highest daily boat launch fee in America" loading="lazy"></span><span class="hl">Does Your Boat Ramp Seem Crowded? You're Not Alone.</span></a>
+<a class="cell" href="https://tampabayboating.com/news/duhme-road-reserve"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-duhme-road-reserve.jpg" alt="Satellite view of the Duhme Road parcels and their mangrove island on Boca Ciega Bay — The county bought the island, $1.2M for Boca Ciega Bay land, public access still undecided" loading="lazy"></span><span class="hl">The County Bought the Island. Nobody Has Decided If You Can Go There.</span></a>
 </div>
-</a>
-
-
-<a class="story" href="https://tampabayboating.com/news/beer-can-island">
-<img src="https://tampabayboating.com/assets/news-thumb-beer-can.jpg" alt="Beer Can Island owners and supporters in downtown Tampa after the December 17, 2026 hearing">
-<div class="in">
-<div class="date">December 24, 2026</div>
-<h2>Beer Can Island vs. the County — One Case Dismissed</h2>
-<p>New: an interactive game now lets you explore Pine Key and the owners' plan for the island — the dock, the boardwalk and the beaches. At the December 17 hearing, the county code enforcement board dismissed the $15,000 case against the island's four owners. The $30,000 fine still stands, and the owners are appealing it.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Sunday, December 20, 2026">
+<h2 class="day-head">Sunday, December 20, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/contender-great-white"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-contender-great-white.jpg" alt="Satellite map of Contender the great white shark's tracked route down the East Coast to Florida — Florida's famous great white is back for the winter" loading="lazy"></span><span class="hl">Florida's Famous Great White Is Back for the Winter</span></a>
 </div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/us-warship-spotted-off-cuba">
-<img src="https://tampabayboating.com/assets/news-thumb-us-warship-spotted-off-cuba.jpg" alt="Tampa Bay Boating card: Warship spotted off Cuba — the USS Hershel 'Woody' Williams, a U.S. Navy expeditionary sea base. U.S. Navy file photo">
-<div class="in">
-<div class="date">December 26, 2026</div>
-<h2>U.S. Warship Spotted Off Cuba as Tankers Land in Florida</h2>
-<p>A U.S. Navy sea base was filmed off Cuba's eastern coast on Christmas Eve, and the next day more than a dozen Air Force refueling tankers arrived at Florida bases — at least eight KC-135s at MacDill Air Force Base in Tampa. The military calls it training. No attack has been announced and no decision has been made.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Saturday, December 19, 2026">
+<h2 class="day-head">Saturday, December 19, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/news/christmas-boat-parades"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-parades.jpg" alt="A boat covered in Christmas lights on the water at night — Christmas boat parades this weekend" loading="lazy"></span><span class="hl">Christmas Boat Parades — Treasure Island Moved to Sunday</span></a>
+<a class="cell" href="https://tampabayboating.com/news/dunedin-ramp-fees"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-dunedin-ramp-fees.jpg" alt="Satellite view of Dunedin Marina and its boat ramp — Dunedin's boat ramp fee goes from $10 to $60" loading="lazy"></span><span class="hl">Dunedin's Boat Ramp Fee Goes From $10 to $60</span></a>
+<a class="cell" href="https://tampabayboating.com/news/seven-mile-hogfish"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-seven-mile-hogfish.jpg" alt="The Seven Mile Bridge at Marathon — Should hogfish rules be the same statewide? Vote YES or NO in the comments" loading="lazy"></span><span class="hl">Should hogfish rules be the same statewide?</span></a>
+<a class="cell" href="https://tampabayboating.com/news/tom-boy-shipwreck"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-tom-boy.jpg" alt="The schooner Tom Boy's anchor still hanging on her hull on the bottom of Lake Superior" loading="lazy"></span><span class="hl">The Captain Who Survived Nine Shipwrecks</span></a>
 </div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/winter-village-curtis-hixon">
-<img src="https://tampabayboating.com/assets/news-thumb-winter-village-curtis-hixon.jpg" alt="Tampa Bay Boating card: Ice skating on the Riverwalk — skaters on the Winter Village ice rink at Curtis Hixon Waterfront Park in Tampa">
-<div class="in">
-<div class="date">December 24, 2026</div>
-<h2>Winter Village Brings an Ice Rink to the Tampa Riverwalk Through January 3</h2>
-<p>Winter Village is open at Curtis Hixon Waterfront Park, 600 N Ashley Dr, through January 3, 2027. Walking in is free, and the outdoor ice rink on the Riverwalk is $17 a skater — $15 for kids under 12 — with skate rental and 75 minutes on the ice included. The Pirate Water Taxi's River of Lights cruise leaves from the park.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Wednesday, December 16, 2026">
+<h2 class="day-head">Wednesday, December 16, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/davis-islands-world-sailors.html"><span class="sq"><img src="https://tampabayboating.com/assets/davis-islands-sailors-card-v2.jpg" alt="Map of Davis Islands in Tampa Bay, marking the Davis Islands Yacht Club" loading="lazy"></span><span class="hl">Davis Islands Couple Sails Around the World and Comes Home</span></a>
 </div>
-</a>
-<a class="story" href="https://tampabayboating.com/news/madeira-beach-buys-suncoast-boat-rental">
-<img src="https://tampabayboating.com/assets/news-thumb-madeira-beach-buys-suncoast-boat-rental.jpg" alt="Tampa Bay Boating card: Madeira Beach buys again — satellite view of the Suncoast Boat Rental property at 545 150th Ave, pinned between the city marina and the city-owned 555 150th Ave lot">
-<div class="in">
-<div class="date">December 24, 2026</div>
-<h2>Madeira Beach Buys the Suncoast Boat Rental Property for $3.5 Million</h2>
-<p>Madeira Beach closed on December 15 on the Suncoast Boat Rental property at 545 150th Ave, the narrow waterfront strip between the city marina and the 555 150th Ave lot it bought in 2025. The city now controls 10 continuous acres at its entrance, and the commission approved the closing 4 to 1.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Tuesday, December 15, 2026">
+<h2 class="day-head">Tuesday, December 15, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/mullock-creek-ramp.html"><span class="sq"><img src="https://tampabayboating.com/assets/mullock-creek-card-v2.jpg" alt="Map of the Mullock Creek Marina site in south Fort Myers" loading="lazy"></span><span class="hl">The Boat Ramp Lee County Almost Sold Is Staying Public</span></a>
 </div>
-</a>
-<a class="story" href="https://tampabayboating.com/news/venice-myakka-river-park-flooding">
-<img src="https://tampabayboating.com/assets/news-thumb-venice-myakka-river-park-flooding.jpg" alt="Tampa Bay Boating card: Park closed, river flooding — the City of Venice's photo of floodwater across the park road at Venice Myakka River Park. Photo: City of Venice">
-<div class="in">
-<div class="date">December 24, 2026</div>
-<h2>Park Closed: Flooding Shuts Venice Myakka River Park and Its Kayak Launch</h2>
-<p>The City of Venice closed Venice Myakka River Park on Tuesday, December 22, after the Myakka River hit minor flood stage. The whole park is closed, its kayak launch included, the city expects the river to keep rising through the weekend, and no reopening date has been announced.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Monday, December 14, 2026">
+<h2 class="day-head">Monday, December 14, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/seven-mile-bridge-sailboat-power-outage.html"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-seven-mile.jpg" alt="Satellite view of the Seven Mile Bridge crossing the water to Marathon, Florida" loading="lazy"></span><span class="hl">Sailboat Lodged Against Seven Mile Bridge Knocks Out Power Toward Key West</span></a>
 </div>
-</a>
-<a class="story" href="https://tampabayboating.com/news/clearwater-beach-mandalay-point">
-<img src="https://tampabayboating.com/assets/news-thumb-clearwater-beach-mandalay-point.jpg" alt="Tampa Bay Boating card: No condos here, Florida bought it — satellite view of Mandalay Point at the north tip of Clearwater Beach, pinned on the estate's dune line. Satellite: Esri World Imagery">
-<div class="in">
-<div class="date">December 23, 2026</div>
-<h2>No Condos Here: Florida Buys Mandalay Point for $20.5 Million</h2>
-<p>The State of Florida closed Tuesday on Mandalay Point, about 30 acres of undeveloped beach-to-bay land at the northern tip of Clearwater Beach. The $20.5 million Florida Forever purchase is the largest residential sale in Pinellas County history, and the land becomes part of Caladesi Island State Park.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Sunday, December 13, 2026">
+<h2 class="day-head">Sunday, December 13, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/kolibrie-missing-sailboat.html"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-kolibrie.jpg" alt="The sailboat Kolibrie at anchor, seen from the stern" loading="lazy"></span><span class="hl">Missing Sailboat Kolibrie — Three Aboard, Headed for Daytona</span></a>
+<a class="cell" href="https://tampabayboating.com/palm-beach-missiles.html"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-missiles.jpg" alt="Two U.S. Army Avenger air defense systems with Stinger missile pods mounted on Humvees" loading="lazy"></span><span class="hl">Missiles on the Beach in Palm Beach</span></a>
+<a class="cell" href="https://tampabayboating.com/sawfish-catch.html"><span class="sq"><img src="https://tampabayboating.com/assets/sawfish-card.jpg" alt="A sawfish bursting out of the water beside a kayak in the Indian River Lagoon" loading="lazy"></span><span class="hl">A Sawfish Crashed a Veterans' Fishing Morning</span></a>
 </div>
-</a>
-<a class="story" href="https://tampabayboating.com/news/fwc-2026-inshore-report">
-<img src="https://tampabayboating.com/assets/news-thumb-fwc-2026-inshore-report.jpg" alt="Tampa Bay Boating card: Snook, reds and trout all beat the goal — snook, redfish and seatrout pictures from the Tampa Bay Boating Fish Chart">
-<div class="in">
-<div class="date">December 23, 2026</div>
-<h2>Snook, Redfish and Trout All Beat the State's Goals Just North of Tampa Bay</h2>
-<p>FWC's 2026 Annual Reviews are out, and in the Big Bend region — the coast from Alligator Point down to the Pasco–Pinellas line — all three inshore stocks are beating the state's management goals. Redfish just posted one of their strongest baby classes on record. Snook are off their 2021 peak, and FWC is not changing any rules.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Saturday, December 12, 2026">
+<h2 class="day-head">Saturday, December 12, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/flagler-seaplane.html"><span class="sq"><img src="https://tampabayboating.com/assets/flagler-seaplane-card.jpg" alt="A yellow seaplane overturned on the sand at Flagler Beach with responders standing nearby" loading="lazy"></span><span class="hl">A Plane Landed on the Beach</span></a>
+<a class="cell" href="https://tampabayboating.com/jetski-flee.html"><span class="sq"><img src="https://tampabayboating.com/assets/jetski-flee-card.jpg" alt="Jet ski speeding away from the Courtney Campbell Causeway boat ramp dock at night, from FWC body camera video" loading="lazy"></span><span class="hl">"Bye!" — Jet Skier Flees FWC, Then Comes Back</span></a>
 </div>
-</a>
-<a class="story" href="https://tampabayboating.com/news/coast-guard-rescue-lignumvitae-key">
-<img src="https://tampabayboating.com/assets/news-thumb-coast-guard-rescue-lignumvitae-key.jpg" alt="Tampa Bay Boating card: Taking on water, 4 rescued — a Coast Guard crew member bails a 27-foot boat taking on water near Lignumvitae Key. U.S. Coast Guard photo">
-<div class="in">
-<div class="date">December 22, 2026</div>
-<h2>Coast Guard Rescues 4 Near Lignumvitae Key</h2>
-<p>A 27-foot boat took on water near Lignumvitae Key on Tuesday with four people aboard. A Coast Guard Station Islamorada crew found where the water was coming in and pumped the boat out. Three people rode back to shore, the owner stayed with a salvage crew for repairs, and no injuries were reported.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Friday, December 11, 2026">
+<h2 class="day-head">Friday, December 11, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/parrish-mangrove.html"><span class="sq"><img src="https://tampabayboating.com/assets/parrish-mangrove-card.jpg" alt="Boat lodged in the mangroves near the Fort Hamer boat ramp in Parrish" loading="lazy"></span><span class="hl">Boat Slams Into the Mangroves at Fort Hamer</span></a>
+<a class="cell" href="https://tampabayboating.com/record-catfish.html"><span class="sq"><img src="https://tampabayboating.com/assets/record-blue-catfish-card.jpg" alt="Thomas Etheridge with the record 78-pound blue catfish" loading="lazy"></span><span class="hl">78-Pound Catfish Breaks the Florida Record</span></a>
+<a class="cell" href="https://tampabayboating.com/phoenix-voyage.html"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-phoenix.jpg" alt="Phoenix do Mar under sail at sunset — Oliver Widger's solo sail around the world" loading="lazy"></span><span class="hl">Sailing With Phoenix — Around the World Alone</span></a>
 </div>
-</a>
-
-
-<a class="story" href="https://tampabayboating.com/news/oliver-widger-questions">
-<img src="https://tampabayboating.com/assets/news-thumb-oliver-qa.jpg" alt="Tampa Bay Boating card: Your questions about Oliver Widger, answered in his own words — Phoenix do Mar under sail at sunset on departure day. Photo: Oliver Widger">
-<div class="in">
-<div class="date">December 22, 2026</div>
-<h2>Your Questions About Oliver Widger, Answered in His Own Words</h2>
-<p>Is Phoenix the cat with him? What has broken? What does he eat, and how does he sleep? Twenty questions readers ask about the solo, nonstop sail around the world, answered from what Oliver himself has said since Day 1.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/beaked-whale-holmes-beach">
-<img src="https://tampabayboating.com/assets/news-thumb-beaked-whale-4up-v3.jpg" alt="Tampa Bay Boating card: A beaked whale on Holmes Beach — Ernie Vanderwalt's photo of the beaked whale in the surf at Manatee Beach">
-<div class="in">
-<div class="date">December 21, 2026</div>
-<h2>A Beaked Whale on Holmes Beach</h2>
-<p>A juvenile beaked whale, 14 feet long, was found dead Monday morning at Manatee Beach in Holmes Beach. Shark bites mark the body, but responders do not think sharks killed it. Mote Marine Laboratory has the animal, and a necropsy is expected to say what species it was and how it died.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/florida-boat-ramp-shortage">
-<img src="https://tampabayboating.com/assets/news-thumb-ramp-90-card-v5-dec21.jpg" alt="Tampa Bay Boating investigation card: We thought Dunedin's $60 a day was high. Then we started digging. Satellite view of the Silver Palm Park boat ramp in Boca Raton — $90 to launch your boat for one day, the highest daily boat launch fee in America">
-<div class="in">
-<div class="date">December 21, 2026</div>
-<h2>Does Your Boat Ramp Seem Crowded? You're Not Alone.</h2>
-<p>Florida added 3,243,407 residents and 114,340 registered boats in ten years — and exactly one verified new public boat ramp opened in the whole state. The proof from all six regions, the fee map from America's highest ramp fee ($90, in Boca Raton) down to free, all 50 states compared, and what boaters can do about it.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/duhme-road-reserve">
-<img src="https://tampabayboating.com/assets/news-thumb-duhme-road-reserve.jpg" alt="Satellite view of the Duhme Road parcels and their mangrove island on Boca Ciega Bay — The county bought the island, $1.2M for Boca Ciega Bay land, public access still undecided">
-<div class="in">
-<div class="date">December 21, 2026</div>
-<h2>The County Bought the Island. Nobody Has Decided If You Can Go There.</h2>
-<p>Pinellas County voted 6-0 on December 15 to buy two parcels off Duhme Road — coastal wetlands, a mangrove island and the bay bottom around it — for $1.2 million, less than half the appraised value. The land will be preserved. Whether boaters and paddlers ever get access has not been decided.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/contender-great-white">
-<img src="https://tampabayboating.com/assets/news-thumb-contender-great-white.jpg" alt="Satellite map of Contender the great white shark's tracked route down the East Coast to Florida — Florida's famous great white is back for the winter">
-<div class="in">
-<div class="date">December 20, 2026</div>
-<h2>Florida's Famous Great White Is Back for the Winter</h2>
-<p>Contender, the 13-foot-9, 1,653-pound great white OCEARCH tagged off the Florida-Georgia coast in January 2025, has come back down from Canada for the winter — his tag pinged off the FL/GA line on December 15. Two more tagged great whites are in the Gulf right now.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/christmas-boat-parades">
-<img src="https://tampabayboating.com/assets/news-thumb-parades.jpg" alt="A boat covered in Christmas lights on the water at night — Christmas boat parades this weekend">
-<div class="in">
-<div class="date">December 19, 2026</div>
-<h2>Christmas Boat Parades — Treasure Island Moved to Sunday</h2>
-<p>Updated: Treasure Island's lighted boat parade has been rescheduled to Sunday, December 20 at 6:00 PM because of the Small Craft Advisory. Tampa's Riverwalk parade tonight and the rest of the weekend slate are unchanged — routes, start times, viewing spots and parking for every parade.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/dunedin-ramp-fees">
-<img src="https://tampabayboating.com/assets/news-thumb-dunedin-ramp-fees.jpg" alt="Satellite view of Dunedin Marina and its boat ramp — Dunedin's boat ramp fee goes from $10 to $60">
-<div class="in">
-<div class="date">December 19, 2026</div>
-<h2>Dunedin's Boat Ramp Fee Goes From $10 to $60</h2>
-<p>The City Commission voted 5-0 to raise the marina ramp fees from January 1, 2027: daily launch $60, annual pass $120 and residents only, new $500 commercial pass. The ramp has been closed since the 2024 hurricanes and is expected to reopen in early 2027.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/seven-mile-hogfish">
-<img src="https://tampabayboating.com/assets/news-thumb-seven-mile-hogfish.jpg" alt="The Seven Mile Bridge at Marathon — Should hogfish rules be the same statewide? Vote YES or NO in the comments">
-<div class="in">
-<div class="date">December 19, 2026</div>
-<h2>Should hogfish rules be the same statewide?</h2>
-<p>Same fish, same state, two rulebooks: 16 inches and one per person in the Keys, 14 inches and five per person in the Gulf. Our survey asks whether they should match. Vote YES for one statewide rulebook, NO to keep the two.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/news/tom-boy-shipwreck">
-<img src="https://tampabayboating.com/assets/news-thumb-tom-boy.jpg" alt="The schooner Tom Boy's anchor still hanging on her hull on the bottom of Lake Superior">
-<div class="in">
-<div class="date">December 19, 2026</div>
-<h2>The Captain Who Survived Nine Shipwrecks</h2>
-<p>A schooner hauling black powder sank in a Lake Superior gale in 1880. Her captain had already survived eight wrecks. She was found upright last year with both masts standing, and her discovery was announced this week.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/davis-islands-world-sailors.html">
-<img src="https://tampabayboating.com/assets/davis-islands-sailors-card-v2.jpg" alt="Map of Davis Islands in Tampa Bay, marking the Davis Islands Yacht Club">
-<div class="in">
-<div class="date">December 16, 2026</div>
-<h2>Davis Islands Couple Sails Around the World and Comes Home</h2>
-<p>Bob Touton and Martha Bone sailed back into Tampa Bay on December 15, finishing a nearly two-year trip around the world on their 47-foot boat Salinity — 34,000 miles, 19 countries — after Hurricanes Helene and Milton flooded their home and damaged the boat weeks before they were set to leave.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/mullock-creek-ramp.html">
-<img src="https://tampabayboating.com/assets/mullock-creek-card-v2.jpg" alt="Map of the Mullock Creek Marina site in south Fort Myers">
-<div class="in">
-<div class="date">December 15, 2026</div>
-<h2>The Boat Ramp Lee County Almost Sold Is Staying Public</h2>
-<p>Lee County staff recommended canceling the planned Mullock Creek public boat ramp in south Fort Myers and selling the land. Commissioners voted not to cancel. The redevelopment moves forward and the waterfront stays public.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/seven-mile-bridge-sailboat-power-outage.html">
-<img src="https://tampabayboating.com/assets/news-thumb-seven-mile.jpg" alt="Satellite view of the Seven Mile Bridge crossing the water to Marathon, Florida">
-<div class="in">
-<div class="date">December 14, 2026</div>
-<h2>Sailboat Lodged Against Seven Mile Bridge Knocks Out Power Toward Key West</h2>
-<p>A small sailboat's mast hit the transmission lines at the Seven Mile Bridge in Marathon, the boat lodged against the bridge, and power toward Key West was shut down as a precaution. The boat was cleared by 3 p.m. and Keys Energy Services began restoring customers.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/kolibrie-missing-sailboat.html">
-<img src="https://tampabayboating.com/assets/news-thumb-kolibrie.jpg" alt="The sailboat Kolibrie at anchor, seen from the stern">
-<div class="in">
-<div class="date">December 13, 2026</div>
-<h2>Missing Sailboat Kolibrie — Three Aboard, Headed for Daytona</h2>
-<p>A white 36-foot Bayfield left New Bern, NC on Dec 8 with Doug and Lisa Brandow and Capt. William Scott Elliot aboard, bound for Daytona, and has not been heard from since. The Coast Guard is asking every mariner on that coast to keep a sharp lookout.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/palm-beach-missiles.html">
-<img src="https://tampabayboating.com/assets/news-thumb-missiles.jpg" alt="Two U.S. Army Avenger air defense systems with Stinger missile pods mounted on Humvees">
-<div class="in">
-<div class="date">December 13, 2026</div>
-<h2>Missiles on the Beach in Palm Beach</h2>
-<p>Palm Beach voted to let the Army put two loaded Avenger missile systems on the beach by the Par 3 Golf Course through January 3, for the G20 Summit and the President's stay at Mar-a-Lago. Two more sit on a barge in the Lake Worth Lagoon.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/sawfish-catch.html">
-<img src="https://tampabayboating.com/assets/sawfish-card.jpg" alt="A sawfish bursting out of the water beside a kayak in the Indian River Lagoon">
-<div class="in">
-<div class="date">December 13, 2026</div>
-<h2>A Sawfish Crashed a Veterans' Fishing Morning</h2>
-<p>A Heroes on the Water outing in the Indian River Lagoon was already a good day of fishing. Then a kayak angler hooked one of the rarest fish in Florida waters, an endangered sawfish, and let it go.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/flagler-seaplane.html">
-<img src="https://tampabayboating.com/assets/flagler-seaplane-card.jpg" alt="A yellow seaplane overturned on the sand at Flagler Beach with responders standing nearby">
-<div class="in">
-<div class="date">December 12, 2026</div>
-<h2>A Plane Landed on the Beach</h2>
-<p>A small seaplane had engine trouble over Flagler Beach this morning, landed on the sand, and flipped at the waterline. Nobody was hurt.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/jetski-flee.html">
-<img src="https://tampabayboating.com/assets/jetski-flee-card.jpg" alt="Jet ski speeding away from the Courtney Campbell Causeway boat ramp dock at night, from FWC body camera video">
-<div class="in">
-<div class="date">December 12, 2026</div>
-<h2>"Bye!" — Jet Skier Flees FWC, Then Comes Back</h2>
-<p>An FWC officer asked his name at the Courtney Campbell ramp. He said "Oh, I don't know. Bye!" and sped off on his jet ski. Forty-five minutes later he rode back to waiting officers. Watch the bodycam video.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/parrish-mangrove.html">
-<img src="https://tampabayboating.com/assets/parrish-mangrove-card.jpg" alt="Boat lodged in the mangroves near the Fort Hamer boat ramp in Parrish">
-<div class="in">
-<div class="date">December 11, 2026</div>
-<h2>Boat Slams Into the Mangroves at Fort Hamer</h2>
-<p>Three people were rescued Wednesday morning after their boat hit a mangrove island right after leaving the Fort Hamer ramp in Parrish. One man went to the hospital, and FWC is investigating.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/record-catfish.html">
-<img src="https://tampabayboating.com/assets/record-blue-catfish-card.jpg" alt="Thomas Etheridge with the record 78-pound blue catfish">
-<div class="in">
-<div class="date">December 11, 2026</div>
-<h2>78-Pound Catfish Breaks the Florida Record</h2>
-<p>Thomas Etheridge caught a 78-pound, 5-ounce blue catfish in a Nassau County farm pond. It beat a state record set just this February.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<div class="story">
-<a href="https://tampabayboating.com/phoenix-voyage.html">
-<img src="https://tampabayboating.com/assets/news-thumb-phoenix.jpg" alt="Phoenix do Mar under sail at sunset — Oliver Widger's solo sail around the world">
-<div class="in">
-<div class="date">December 11, 2026</div>
-<h2>Sailing With Phoenix — Around the World Alone</h2>
-<p>Oliver Widger is 79 days into a solo nonstop sail around the world. We are tracking his position. His live tracker is on our story page.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
 <div class="follow">
 <b>Follow Oliver</b>
 <div class="vp-links">
@@ -403,36 +166,20 @@ a.story{display:flex;gap:12px;align-items:flex-start;padding:10px}
 <a href="https://www.facebook.com/sailing.with.phoenix">Facebook</a>
 </div>
 </div>
+</section>
+<section class="day" aria-label="Monday, December 7, 2026">
+<h2 class="day-head">Monday, December 7, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/ferry-crash.html"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-ferry.jpg" alt="The damaged Clearwater Ferry under the Memorial Causeway on the night of April 27, 2025" loading="lazy"></span><span class="hl">The Deadly Clearwater Ferry Crash — The Full Story</span></a>
+<a class="cell" href="https://tampabayboating.com/brock-horner.html"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-horner.jpg" alt="Brock Horner's 2025 booking photo" loading="lazy"></span><span class="hl">The Brock Horner Case — Guilty</span></a>
 </div>
-
-<a class="story" href="https://tampabayboating.com/ferry-crash.html">
-<img src="https://tampabayboating.com/assets/news-thumb-ferry.jpg" alt="The damaged Clearwater Ferry under the Memorial Causeway on the night of April 27, 2025">
-<div class="in">
-<div class="date">December 7, 2026</div>
-<h2>The Deadly Clearwater Ferry Crash — The Full Story</h2>
-<p>One night under the Memorial Causeway left one man dead, ten people hurt, and the man behind Jannus Live facing prison, lawsuits, and the end of everything he built in St. Pete.</p>
-<span class="go">Read the full story</span>
+</section>
+<section class="day" aria-label="Saturday, December 5, 2026">
+<h2 class="day-head">Saturday, December 5, 2026</h2>
+<div class="grid">
+<a class="cell" href="https://tampabayboating.com/key-west-rescue.html"><span class="sq"><img src="https://tampabayboating.com/assets/news-thumb-key-west.jpg" alt="The stranded sailboat off Key West with hand-written HELP and SOS signs" loading="lazy"></span><span class="hl">Two Days Adrift — Saved by a Hand-Written HELP Sign</span></a>
 </div>
-</a>
-<a class="story" href="https://tampabayboating.com/brock-horner.html">
-<img src="https://tampabayboating.com/assets/news-thumb-horner.jpg" alt="Brock Horner's 2025 booking photo">
-<div class="in">
-<div class="date">December 7, 2026</div>
-<h2>The Brock Horner Case — Guilty</h2>
-<p>A charter captain jumped onto a young fisherman's boat on Charlotte Harbor — and the camera was rolling. A jury convicted him December 2. Sentencing is January 19.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
-
-<a class="story" href="https://tampabayboating.com/key-west-rescue.html">
-<img src="https://tampabayboating.com/assets/news-thumb-key-west.jpg" alt="The stranded sailboat off Key West with hand-written HELP and SOS signs">
-<div class="in">
-<div class="date">December 5, 2026</div>
-<h2>Two Days Adrift — Saved by a Hand-Written HELP Sign</h2>
-<p>His sailboat died off Key West and he drifted for two days. A passing boater read the HELP sign on his deck and called the Coast Guard. The oldest signal on the water still works.</p>
-<span class="go">Read the full story</span>
-</div>
-</a>
+</section>
 <div class="vp-news">
 <h3>Get This Week on the Water — free</h3>
 <p>Tampa Bay boating news, fishing reports, events and fuel prices, every week. No cost, no spam — local businesses sponsor it so boaters never pay.</p>
@@ -445,5 +192,6 @@ a.story{display:flex;gap:12px;align-items:flex-start;padding:10px}
 <a href="https://tampabayboating.com/">Fishing Reports</a>
 </div>
 <p class="vp-fine">Every story on this page is checked against the original reports — FWC, the U.S. Coast Guard, court records and named local sources — before it is published. Corrections: david@tampabayboating.com</p>
+
 </main>
 </body></html>

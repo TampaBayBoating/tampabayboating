@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fishing Map — Tampa Bay Boating</title>
+<meta name="description" content="Tampa Bay Boating's free fishing map: inshore spots and Gulf artificial reefs on satellite view, with what's caught there, the bait, and today's best tide windows.">
+<meta property="og:title" content="Fishing Map — Tampa Bay Boating">
+<meta property="og:description" content="Inshore spots and Gulf artificial reefs on satellite view — species, bait, and today's best tide windows. Free, from Tampa Bay Boating.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#0a2540;--ink:#12293e;--muted:#5a6b7a;--sun:#ffc61a;--teal:#0e7c7b;--line:#dbe4ea}
+html,body{height:100%}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f4f7f9;display:flex;flex-direction:column;height:100dvh}
+a{color:#0072b2}
+/* ---- header (standalone-page shell, same pattern as the site's other pages) ---- */
+.vp-head{background:linear-gradient(160deg,#0a2540,#0d3b5c);color:#fff;padding:12px 16px 14px;flex:none}
+.vp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;max-width:980px;margin:0 auto}
+.vp-brand img{width:46px;height:46px;border-radius:50%}
+.vp-brand b{font-size:1.05rem;letter-spacing:.4px}
+.vp-brand small{display:block;color:#bcd3e2;font-weight:400;font-size:.8rem}
+.vp-home{margin-left:auto;color:#ffd75e;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}
+.vp-title{max-width:980px;margin:12px auto 0}
+.vp-title h1{margin:0;font-size:1.55rem;line-height:1.15}
+.vp-title p{margin:6px 0 0;color:#cfe2ee;font-size:.93rem;line-height:1.45;max-width:640px}
+/* ---- filter chips ---- */
+.chips{flex:none;display:flex;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
+.chip{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.92rem;cursor:pointer;white-space:nowrap;font-family:inherit}
+.chip.on{background:var(--navy);color:#fff}
+/* ---- map ---- */
+#mapwrap{flex:1;min-height:0;position:relative}
+#fish-map{position:absolute;inset:0;width:100%;height:100%;background:#0a2540}
+.leaflet-popup-content{font-family:inherit;line-height:1.45;margin:14px 16px}
+/* ---- fish pins + popup (same classes as the Boater's Map fishing layer) ---- */
+.fish-pin-wrap{background:none;border:none}
+.fish-pin{font-size:15px;line-height:24px;width:26px;height:26px;text-align:center;background:#fff;border:2px solid var(--teal);border-radius:50%;box-shadow:0 1px 4px rgba(10,37,64,.35);cursor:pointer}
+.fish-pin.sel{background:#ffd75e;border-color:var(--navy);transform:scale(1.3)}
+.fish-spot-hint{color:var(--muted);font-weight:600;font-size:.9rem}
+.fish-spot-name{font-weight:800;color:var(--navy);font-size:1.05rem}
+.fish-spot-best{font-weight:800;color:var(--navy);margin-top:8px}
+.fish-spot-win{font-weight:700;color:var(--navy);margin-top:4px}
+.fish-spot-why{color:var(--muted);font-weight:600;font-size:.84rem}
+.fish-spot-line{margin-top:7px;font-size:.92rem}
+.fish-spot-note{color:var(--muted)}
+/* ---- footer ---- */
+.vp-foot{flex:none;background:var(--navy);color:#cfe2ee;padding:10px 16px;font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.vp-foot a{color:#ffd75e;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="vp-head">
+  <a class="vp-brand" href="https://tampabayboating.com/">
+    <img src="assets/tbb-logo-medallion.webp" alt="Tampa Bay Boating">
+    <span><b>TAMPA BAY BOATING</b><small>Bringing the boating community together</small></span>
+    <span class="vp-home">&#8592; Home</span>
+  </a>
+  <div class="vp-title">
+    <h1>&#127907; Fishing Map</h1>
+    <p>Tampa Bay&rsquo;s inshore spots and the Gulf&rsquo;s artificial reefs on satellite view, the way the fishing apps show them. Tap a fish to see what&rsquo;s caught there, the bait to bring, and today&rsquo;s best tide windows.</p>
+  </div>
+</header>
+<nav class="chips" aria-label="Fishing spot filters">
+  <button type="button" class="chip on" data-f="all">All Spots</button>
+  <button type="button" class="chip" data-f="inshore">Inshore &amp; Bay</button>
+  <button type="button" class="chip" data-f="reef">Gulf Reefs</button>
+</nav>
+<main id="mapwrap"><div id="fish-map"></div></main>
+<footer class="vp-foot">
+  <a href="https://tampabayboating.com/">&#8592; Back to TampaBayBoating.com</a>
+  <span>Free to boaters, always. Tide windows are a guide, not a guarantee.</span>
+</footer>
+<script src="leaflet.js"></script>
+<script src="fish-spots.js"></script>
+<script>
+/* ============ FISHING MAP — standalone page (PREVIEW) ============
+   Data: window.FISH_SPOTS from fish-spots.js (50 spots: 35 inshore/bay + 15 Gulf reefs).
+   Popup + tide-window code is the same code the Boater's Map fishing layer runs live. */
+var FISH_STATION_CACHE = {};
+function fishFmtH(h){ h = ((h % 24) + 24) % 24; var ap = h >= 12 ? "PM" : "AM"; var h12 = h % 12 === 0 ? 12 : h % 12; return h12 + " " + ap; }
+function fishPinIcon(sel){
+  return L.divIcon({ className:"fish-pin-wrap", html:'<div class="fish-pin' + (sel ? " sel" : "") + '">\uD83D\uDC1F</div>', iconSize:[26,26], iconAnchor:[13,13] });
+}
+function fishRatingAt(when, slopeFtHr){
+  var flow = Math.min(1, Math.abs(slopeFtHr || 0) / 0.85);
+  var cycle = 29.530588853;
+  var age = ((when.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % cycle;
+  if(age < 0) age += cycle;
+  var phaseFactor = 0.35 + 0.65 * Math.abs(Math.cos(2 * Math.PI * age / cycle));
+  var mins = when.getHours() * 60 + when.getMinutes();
+  var tod = 0.75;
+  if(Math.abs(mins - 410) <= 100 || Math.abs(mins - 1065) <= 100) tod = 1.0;
+  else if(mins >= 600 && mins <= 900) tod = 0.55;
+  var score = 1 + 5 * (0.45 * flow + 0.30 * phaseFactor + 0.25 * tod);
+  return Math.max(1, Math.min(6, Math.round(score)));
+}
+function biteScoreAt(when, slopeFtHr){
+  var flow = Math.min(1, Math.abs(slopeFtHr || 0) / 0.85);
+  var cycle = 29.530588853;
+  var age = ((when.getTime() - Date.UTC(2000, 0, 6, 18, 14)) / 86400000) % cycle;
+  if(age < 0) age += cycle;
+  var phaseFactor = 0.35 + 0.65 * Math.abs(Math.cos(2 * Math.PI * age / cycle));
+  var mins = when.getHours() * 60 + when.getMinutes();
+  var tod = 0.75;
+  if(Math.abs(mins - 410) <= 100 || Math.abs(mins - 1065) <= 100) tod = 1.0;
+  else if(mins >= 600 && mins <= 900) tod = 0.55;
+  return 1 + 5 * (0.45 * flow + 0.30 * phaseFactor + 0.25 * tod);
+}
+function biteBestWindows(raw){
+  var used = [], i;
+  for(i = 0; i < 24; i++) used.push(false);
+  function blocked(idx){
+    for(var j = idx - 1; j <= idx + 1; j++){ if(j >= 0 && j < 24 && used[j]) return true; }
+    return false;
+  }
+  var wins = [];
+  for(var k = 0; k < 2; k++){
+    var p = -1, pv = -1;
+    for(i = 0; i < 24; i++){
+      if(used[i] || blocked(i)) continue;
+      if(raw[i] > pv){ pv = raw[i]; p = i; }
+    }
+    if(p < 0) break;
+    var lo = p, hi = p, floor = pv - 0.8;
+    while(lo - 1 >= 0 && !blocked(lo - 1) && raw[lo - 1] >= floor && (hi - lo + 1) < 5) lo--;
+    while(hi + 1 < 24 && !blocked(hi + 1) && raw[hi + 1] >= floor && (hi - lo + 1) < 5) hi++;
+    for(var m = lo; m <= hi; m++) used[m] = true;
+    wins.push({ start: lo, end: hi, peak: pv });
+  }
+  wins.sort(function(a, b){ return a.start - b.start; });
+  return wins;
+}
+function fishInterpHilo(pts, mins){
+  if(!pts.length) return null;
+  if(mins <= pts[0].m) return pts[0].v;
+  if(mins >= pts[pts.length - 1].m) return pts[pts.length - 1].v;
+  for(var i = 0; i < pts.length - 1; i++){
+    var a = pts[i], b = pts[i + 1];
+    if(mins >= a.m && mins <= b.m){
+      var f = (mins - a.m) / (b.m - a.m);
+      return a.v + (b.v - a.v) * (0.5 - 0.5 * Math.cos(Math.PI * f));
+    }
+  }
+  return pts[pts.length - 1].v;
+}
+async function fishStationDay(station){
+  if(FISH_STATION_CACHE[station]) return FISH_STATION_CACHE[station];
+  var pad = function(n){ return String(n).padStart(2, "0"); };
+  var ymd = function(d){ return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()); };
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var heights = null;
+  try{
+    var r = await fetch("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?date=today&station=" + station + "&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=h&format=json");
+    var d = await r.json();
+    var preds = (d.predictions || []).map(function(p){ var t = String(p.t || ""); return { h:(+t.slice(11, 13)), v:Number(p.v) }; }).filter(function(p){ return !isNaN(p.v); });
+    if(preds.length >= 12){ preds.sort(function(a, b){ return a.h - b.h; }); heights = preds.map(function(p){ return p.v; }); }
+  }catch(e){}
+  if(!heights){
+    var y = new Date(today); y.setDate(y.getDate() - 1);
+    var t2 = new Date(today); t2.setDate(t2.getDate() + 2);
+    var r2 = await fetch("https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=" + ymd(y) + "&end_date=" + ymd(t2) + "&station=" + station + "&product=predictions&datum=MLLW&time_zone=lst_ldt&units=english&interval=hilo&format=json");
+    var d2 = await r2.json();
+    var pts = (d2.predictions || []).map(function(p){ var dt = new Date(String(p.t || "").replace(" ", "T")); return { m:(dt - today) / 60000, v:Number(p.v) }; }).filter(function(p){ return !isNaN(p.v); }).sort(function(a, b){ return a.m - b.m; });
+    if(pts.length < 3) throw 0;
+    heights = [];
+    for(var hh = 0; hh < 24; hh++) heights.push(fishInterpHilo(pts, hh * 60));
+  }
+  var slopes = heights.map(function(v, i){ return (i < heights.length - 1) ? (heights[i + 1] - v) : (v - heights[i - 1]); });
+  var raw = [], ratings = [];
+  heights.forEach(function(v, i){
+    var when = new Date(today.getTime() + i * 3600000);
+    raw.push(biteScoreAt(when, slopes[i]));
+    ratings.push(fishRatingAt(when, slopes[i]));
+  });
+  var out = { wins: biteBestWindows(raw), slopes: slopes, ratings: ratings };
+  FISH_STATION_CACHE[station] = out;
+  return out;
+}
+
+/* ---- the map: satellite first, street on the toggle ---- */
+var satBase = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxZoom: 18, attribution: 'Esri, Maxar, Earthstar Geographics'});
+var streetBase = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'});
+var map = L.map('fish-map', {layers: [satBase], zoomControl: false});
+L.control.zoom({position: 'bottomleft'}).addTo(map);
+L.control.layers({ 'Satellite': satBase, 'Street': streetBase }, null, {collapsed: window.innerWidth < 560}).addTo(map);
+
+var markers = [];
+function openFishPopup(s){
+  var spNames = s.species.map(function(sp){ return sp.n; }).join(', ');
+  var jump = s.species[0];
+  var h = '<div class="fish-spot-name">' + s.name + '</div>'
+    + '<div id="mfish-wins"><div class="fish-spot-hint">Figuring today\u2019s tides\u2026</div></div>'
+    + (spNames ? '<div class="fish-spot-line"><b>Caught here:</b> ' + spNames + '</div>' : '')
+    + (s.bait ? '<div class="fish-spot-line"><b>Bait:</b> ' + s.bait + '</div>' : '')
+    + (s.note ? '<div class="fish-spot-line fish-spot-note">' + s.note + '</div>' : '')
+    + '<div class="fish-spot-line"><a href="https://tampabayboating.com/#/fishing" target="_blank" rel="noopener"><b>How to fish them \u2192</b></a></div>'
+    + '<div class="fish-spot-line"><a href="https://www.google.com/maps/dir/?api=1&destination=' + s.lat + ',' + s.lng + '" target="_blank" rel="noopener"><b>Directions \u2192</b></a></div>';
+  L.popup({maxWidth: 290, autoPanPadding: [30, 30]}).setLatLng([s.lat, s.lng]).setContent(h).openOn(map);
+  fishStationDay(s.station).then(function(day){
+    var wEl = document.getElementById('mfish-wins'); if(!wEl) return;
+    if(!day.wins.length){ wEl.innerHTML = '<div class="fish-spot-hint">Tide windows unavailable right now.</div>'; return; }
+    var parts = day.wins.map(function(w){
+      var peakR = 0, sum = 0;
+      for(var j = w.start; j <= w.end; j++){ peakR = Math.max(peakR, day.ratings[j]); sum += day.slopes[j]; }
+      var avg = sum / (w.end - w.start + 1);
+      var why = avg >= 0 ? 'incoming tide \u2014 water moving in' : 'outgoing tide \u2014 water moving out';
+      return '<div class="fish-spot-win">' + '\uD83D\uDC1F'.repeat(peakR) + ' ' + fishFmtH(w.start) + '\u2013' + fishFmtH(w.end + 1) + '</div><div class="fish-spot-why">' + why + '</div>';
+    });
+    wEl.innerHTML = '<div class="fish-spot-best">Best today:</div>' + parts.join('');
+  }).catch(function(){ var wEl = document.getElementById('mfish-wins'); if(wEl) wEl.innerHTML = '<div class="fish-spot-hint">Tide windows unavailable right now.</div>'; });
+}
+function selectSpot(i){
+  markers.forEach(function(mk, j){ try{ mk.setIcon(fishPinIcon(j === i)); }catch(_){ } });
+  openFishPopup(FISH_SPOTS[i]);
+}
+FISH_SPOTS.forEach(function(s, i){
+  var mk = L.marker([s.lat, s.lng], {icon: fishPinIcon(false)});
+  mk._spot = s;
+  mk.on('click', function(){ selectSpot(i); });
+  markers.push(mk);
+  mk.addTo(map);
+});
+function fitTo(list){
+  if(!list.length) return;
+  map.fitBounds(L.latLngBounds(list.map(function(mk){ return mk.getLatLng(); })), {padding: [24, 24]});
+}
+function setFilter(f){
+  document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-f') === f); });
+  var vis = [];
+  markers.forEach(function(mk){
+    var show = (f === 'all' || mk._spot.cat === f);
+    if(show){ if(!map.hasLayer(mk)) mk.addTo(map); vis.push(mk); }
+    else if(map.hasLayer(mk)) map.removeLayer(mk);
+  });
+  fitTo(vis);
+}
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click', function(){ setFilter(c.getAttribute('data-f')); });
+});
+fitTo(markers);
+setTimeout(function(){ try{ map.invalidateSize(); }catch(_){ } }, 300);
+/* hooks for the headless render check */
+window.__fishMap = map;
+window.__fishMarkers = markers;
+window.__fishSetFilter = setFilter;
+window.__fishSelect = selectSpot;
+window.__fishBase = function(){ return map.hasLayer(satBase) ? 'satellite' : (map.hasLayer(streetBase) ? 'street' : 'none'); };
+</script>
+</body>
+</html>

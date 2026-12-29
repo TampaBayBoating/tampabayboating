@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spearfishing — Tampa Bay Boating</title>
+<meta name="description" content="Spearfishing around Tampa Bay in plain English: the license and gear you need, where spearfishing is against the law, the fish you may never spear, and how to stay safe. Every rule from FWC.">
+<meta property="og:title" content="Spearfishing — Tampa Bay Boating">
+<meta property="og:description" content="The license and gear you need, where spearfishing is against the law, and the fish you may never spear — Florida's rules in plain English, from FWC.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+:root{--navy:#0a2540;--ink:#12293e;--muted:#5a6b7a;--sun:#ffc61a;--teal:#0e7c7b;--line:#dbe4ea;--bad:#b3261e;--good:#146c2e}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#f4f7f9}
+a{color:#0072b2}
+/* ---- header (standalone-page shell, same pattern as the Fishing Map page) ---- */
+.vp-head{background:linear-gradient(160deg,#0a2540,#0d3b5c);color:#fff;padding:12px 16px 14px}
+.vp-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;max-width:980px;margin:0 auto}
+.vp-brand img{width:46px;height:46px;border-radius:50%}
+.vp-brand b{font-size:1.05rem;letter-spacing:.4px}
+.vp-brand small{display:block;color:#bcd3e2;font-weight:400;font-size:.8rem}
+.vp-home{margin-left:auto;color:#ffd75e;font-weight:700;font-size:.85rem;text-decoration:none;white-space:nowrap}
+.vp-title{max-width:980px;margin:12px auto 0}
+.vp-title h1{margin:0;font-size:1.55rem;line-height:1.15}
+.vp-title p{margin:6px 0 0;color:#cfe2ee;font-size:.93rem;line-height:1.45;max-width:640px}
+/* ---- tab chips ---- */
+.chips{display:flex;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;position:sticky;top:0;z-index:5}
+.chip{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.92rem;cursor:pointer;white-space:nowrap;font-family:inherit}
+.chip.on{background:var(--navy);color:#fff}
+/* ---- panels ---- */
+main{max-width:980px;margin:0 auto;padding:16px 14px 26px}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.card h3{margin:0 0 6px;font-size:1.05rem;color:var(--navy)}
+.card p{margin:0 0 8px;line-height:1.5;font-size:.95rem}
+.card p:last-child{margin-bottom:0}
+.card.bad{border-left:5px solid var(--bad)}
+.card.good{border-left:5px solid var(--good)}
+ul.rules{margin:0;padding:0;list-style:none}
+ul.rules li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 10px;line-height:1.5;font-size:.95rem}
+ul.rules li b{color:var(--navy)}
+.fishlist{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.fish{border:1.5px solid var(--bad);color:var(--bad);background:#fdf1f0;border-radius:999px;padding:7px 13px;font-weight:700;font-size:.9rem}
+.btn{display:inline-block;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;border-radius:10px;padding:12px 18px;font-size:.95rem}
+.btn.sun{background:var(--sun);color:var(--navy)}
+.src{color:var(--muted);font-size:.82rem;line-height:1.5;margin-top:14px}
+.kick{font-size:.78rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--teal);margin:0 0 8px}
+/* ---- footer ---- */
+.vp-foot{background:var(--navy);color:#cfe2ee;padding:10px 16px;font-size:.85rem;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.vp-foot a{color:#ffd75e;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header class="vp-head">
+  <a class="vp-brand" href="https://tampabayboating.com/">
+    <img src="assets/tbb-logo-medallion.webp" alt="Tampa Bay Boating">
+    <span><b>TAMPA BAY BOATING</b><small>Bringing the boating community together</small></span>
+    <span class="vp-home">&#8592; Home</span>
+  </a>
+  <div class="vp-title">
+    <h1>&#129343; Spearfishing</h1>
+    <p>Florida&rsquo;s spearfishing rules in plain English &mdash; the license and gear you need, the water that is off limits, the fish you may never spear, and how to come home safe. Every rule here comes from the Florida Fish and Wildlife Conservation Commission (FWC).</p>
+  </div>
+</header>
+<nav class="chips" aria-label="Spearfishing sections">
+  <button type="button" class="chip on" data-tab="gear">License &amp; Gear</button>
+  <button type="button" class="chip" data-tab="where">Where You Can&rsquo;t</button>
+  <button type="button" class="chip" data-tab="fish">Off-Limits Fish</button>
+  <button type="button" class="chip" data-tab="safe">Stay Safe</button>
+  <button type="button" class="chip" data-tab="here">Around Here</button>
+</nav>
+<main>
+  <section class="panel on" id="panel-gear">
+    <div class="card">
+      <p class="kick">What counts as spearfishing</p>
+      <p>Florida counts spearfishing as taking a fish with a hand- or mechanically-propelled spear or lance &mdash; one prong or many, barbed or barbless &mdash; while you are swimming at or below the surface. Spearguns, pole spears and Hawaiian slings are the gear that definition covers.</p>
+    </div>
+    <div class="card">
+      <h3>You need a saltwater fishing license</h3>
+      <p>Spearfishing takes a valid Florida saltwater fishing license, the same license as rod and reel. The free shoreline-only license does <b>not</b> cover it &mdash; FWC says that license is not valid when you take fish by swimming or diving.</p>
+      <p><a href="https://gooutdoorsflorida.com/" target="_blank" rel="noopener">Buy or renew at GoOutdoorsFlorida.com</a> &middot; <a href="https://myfwc.com/license/recreational/saltwater-fishing/" target="_blank" rel="noopener">FWC license requirements</a></p>
+    </div>
+    <div class="card bad">
+      <h3>Gear that can never take a fish</h3>
+      <p><b>Powerheads and bangsticks</b> &mdash; in state waters they are for personal protection only. You cannot harvest any fish with one.</p>
+      <p><b>Rebreathers</b> &mdash; harvest with a rebreather is prohibited in state waters, with one exception: rebreathers are allowed for taking lionfish.</p>
+    </div>
+    <div class="card">
+      <h3>Same limits as rod and reel</h3>
+      <p>A fish you spear is under the same seasons, size limits and bag limits as a fish caught any other legal way. The spear changes how you take the fish, not what you are allowed to keep &mdash; check the current limits in the <a href="#here" data-goto="here">Around Here</a> tab before every trip.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-where">
+    <p class="kick">No spearfishing in this water &mdash; FWC&rsquo;s list</p>
+    <ul class="rules">
+      <li><b>Freshwater.</b> No spearfishing for any species, saltwater or freshwater, in freshwater. Even having spearfishing equipment in or on freshwater is prohibited.</li>
+      <li><b>Within 100 yards of a public swimming beach</b>, any commercial or public fishing pier, or any part of a bridge where public fishing is allowed.</li>
+      <li><b>Within 100 feet of a jetty</b> &mdash; any part of a jetty that is above the surface &mdash; except the last 500 yards of a jetty that extends more than 1,500 yards from the shoreline.</li>
+      <li><b>State park waters.</b> Any body of water under the Division of Recreation and Parks. Possession of spearfishing equipment is prohibited there too, unless it is unloaded and properly stored on a watercraft passing nonstop through the area.</li>
+      <li><b>The Upper Keys.</b> All state waters from the Miami-Dade County line down to and including Long Key.</li>
+      <li><b>Florida Keys National Marine Sanctuary no-take areas.</b></li>
+      <li><b>Anywhere a special local law prohibits it.</b> These local bans exist on top of the state list, so check the area before you go.</li>
+    </ul>
+  </section>
+
+  <section class="panel" id="panel-fish">
+    <div class="card bad">
+      <p class="kick">Never by spear &mdash; no season, no size makes these legal</p>
+      <div class="fishlist">
+        <span class="fish">African pompano</span>
+        <span class="fish">Billfish (all species)</span>
+        <span class="fish">Bonefish</span>
+        <span class="fish">Blue crab</span>
+        <span class="fish">Stone crab</span>
+        <span class="fish">Spiny lobster</span>
+        <span class="fish">Goliath grouper</span>
+        <span class="fish">Nassau grouper</span>
+        <span class="fish">Manta ray</span>
+        <span class="fish">Spotted eagle ray</span>
+        <span class="fish">Permit</span>
+        <span class="fish">Florida pompano</span>
+        <span class="fish">Red drum</span>
+        <span class="fish">Sharks (all species)</span>
+        <span class="fish">Snook</span>
+        <span class="fish">Spotted seatrout</span>
+        <span class="fish">Sturgeon</span>
+        <span class="fish">Tarpon</span>
+        <span class="fish">Tripletail</span>
+        <span class="fish">Weakfish</span>
+      </div>
+      <p>Also off limits: every species that is prohibited from harvest at all, and the marine life (ornamental reef fish) families &mdash; angelfish, butterflyfish, cornetfish, damselfish, parrotfish, pipefish, porcupinefish, puffers, seahorses, squirrelfish, surgeonfish, trumpetfish and trunkfish, plus triggerfish except gray and ocean triggerfish.</p>
+    </div>
+    <div class="card good">
+      <h3>Lionfish are the exception &mdash; FWC wants them gone</h3>
+      <p>Lionfish are invasive, and FWC encourages divers to remove them. There is no minimum size, no bag limit, and the season is open all year. No license is required when you target lionfish with a pole spear, a Hawaiian sling, a hand-held net, or a spearing device designed and marketed only for lionfish.</p>
+      <p><a href="https://myfwc.com/fishing/saltwater/recreational/lionfish/" target="_blank" rel="noopener">FWC&rsquo;s lionfish page</a></p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-safe">
+    <div class="card">
+      <h3>Fly the divers-down flag &mdash; it is the law</h3>
+      <p>Every diver in the water must prominently display a divers-down warning device: the red flag (or buoy) with the white diagonal stripe. On a float or buoy, the symbol must be at least <b>12 &times; 12 inches</b>. Displayed from a boat, it must be at least <b>20 &times; 24 inches</b> and flown at the highest point of the vessel, visible from every direction.</p>
+      <p>Boaters: make a reasonable effort to stay at least <b>300 feet</b> from a divers-down flag in open water, and at least <b>100 feet</b> in rivers, inlets and navigation channels. If you pass closer than that, slow to idle speed.</p>
+      <p><a href="https://myfwc.com/boating/regulations/" target="_blank" rel="noopener">FWC boating regulations &mdash; divers-down warning devices</a></p>
+    </div>
+    <div class="card">
+      <h3>The basics that keep divers alive</h3>
+      <p><b>Never dive alone.</b> Spearfish with a buddy and keep track of each other.</p>
+      <p><b>Leave a plan.</b> Tell someone on shore where you are going and when you will be back.</p>
+      <p><b>Mind the boats and the weather.</b> Surface near your flag, and check the forecast before you go &mdash; conditions on the Gulf change fast.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-here">
+    <div class="card">
+      <h3>The Gulf reefs are the local water</h3>
+      <p>The artificial reefs in the Gulf off Tampa Bay are where local spearfishing happens. They are all on our Fishing Map, on satellite view.</p>
+      <p><a class="btn sun" href="/fishing-map">Open the Fishing Map</a></p>
+      <p>The map shows where the reefs are. It does not mark which spots allow spearfishing &mdash; run any spot against the rules on this page and FWC&rsquo;s current rules before you go.</p>
+    </div>
+    <div class="card">
+      <h3>Part of the fishing family here</h3>
+      <p>Spearfishing sits with the rest of our fishing coverage &mdash; the fish chart, what is in season, and today&rsquo;s fishing report are all in the Fishing section.</p>
+      <p><a href="https://tampabayboating.com/#/fishing">Open the Fishing section</a></p>
+    </div>
+    <div class="card">
+      <h3>Check the limits before every trip</h3>
+      <p>Seasons, sizes and bag limits change. These are FWC&rsquo;s own pages &mdash; the final word:</p>
+      <p><a href="https://www.eregulations.com/florida/fishing/saltwater/spearing" target="_blank" rel="noopener">FWC saltwater regulations &mdash; the Spearing section</a><br>
+      <a href="https://myfwc.com/fishing/saltwater/recreational/full-rule/" target="_blank" rel="noopener">FWC full rule text by species</a><br>
+      <a href="https://myfwc.com/license/recreational/saltwater-fishing/" target="_blank" rel="noopener">FWC saltwater licenses and permits</a></p>
+    </div>
+    <p class="src">Every rule on this page comes from the Florida Fish and Wildlife Conservation Commission (FWC) &mdash; its spearing regulations, license pages and boating regulations &mdash; checked December 29, 2026. Rules change. MyFWC.com is the final word, and this page is a plain-English guide, not the law itself.</p>
+  </section>
+</main>
+<footer class="vp-foot">
+  <a href="https://tampabayboating.com/">&#8592; Back to TampaBayBoating.com</a>
+  <span>Free to boaters, always. Check MyFWC.com before you go.</span>
+</footer>
+<script>
+(function(){
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  function openTab(name){
+    chips.forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-tab') === name); });
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'panel-' + name); });
+  }
+  chips.forEach(function(c){ c.addEventListener('click', function(){
+    openTab(c.getAttribute('data-tab'));
+    if (history.replaceState) history.replaceState(null, '', '#' + c.getAttribute('data-tab'));
+    window.scrollTo(0, 0);
+  }); });
+  document.querySelectorAll('[data-goto]').forEach(function(a){ a.addEventListener('click', function(e){
+    e.preventDefault(); openTab(a.getAttribute('data-goto'));
+    if (history.replaceState) history.replaceState(null, '', '#' + a.getAttribute('data-goto'));
+    window.scrollTo(0, 0);
+  }); });
+  var h = (location.hash || '').replace('#', '');
+  if (h && document.getElementById('panel-' + h)) openTab(h);
+})();
+</script>
+</body>
+</html>

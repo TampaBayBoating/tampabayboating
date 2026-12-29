@@ -64,6 +64,7 @@ a{color:#0072b2}
   <button type="button" class="chip on" data-f="all">All Spots</button>
   <button type="button" class="chip" data-f="inshore">Inshore &amp; Bay</button>
   <button type="button" class="chip" data-f="reef">Gulf Reefs</button>
+  <button type="button" class="chip" data-f="spear">Spearfishing OK</button>
 </nav>
 <main id="mapwrap"><div id="fish-map"></div></main>
 <footer class="vp-foot">
@@ -197,6 +198,7 @@ function openFishPopup(s){
     + (spNames ? '<div class="fish-spot-line"><b>Caught here:</b> ' + spNames + '</div>' : '')
     + (s.bait ? '<div class="fish-spot-line"><b>Bait:</b> ' + s.bait + '</div>' : '')
     + (s.note ? '<div class="fish-spot-line fish-spot-note">' + s.note + '</div>' : '')
+    + (s.spear ? '<div class="fish-spot-line"><b>Spearfishing:</b> ' + (s.spear === 'yes' ? 'allowed here' : 'not allowed here' + (s.spearWhy ? ' \u2014 ' + s.spearWhy : '')) + '</div>' : '')
     + '<div class="fish-spot-line"><a href="https://tampabayboating.com/#/fishing" target="_blank" rel="noopener"><b>How to fish them \u2192</b></a></div>';
   var hEl = document.createElement('div');
   hEl.innerHTML = h;
@@ -235,7 +237,7 @@ function setFilter(f){
   document.querySelectorAll('.chip').forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-f') === f); });
   var vis = [];
   markers.forEach(function(mk){
-    var show = (f === 'all' || mk._spot.cat === f);
+    var show = (f === 'all' || (f === 'spear' ? mk._spot.spear === 'yes' : mk._spot.cat === f));
     if(show){ if(!map.hasLayer(mk)) mk.addTo(map); vis.push(mk); }
     else if(map.hasLayer(mk)) map.removeLayer(mk);
   });

@@ -7,8 +7,8 @@
 window.FISH_SPOTS = [
  {
   "name": "Alafia River Mouth — Williams Park",
-  "lat": 27.861237,
-  "lng": -82.384727,
+  "lat": 27.859416,
+  "lng": -82.384663,
   "station": "8726614",
   "slabel": "Alafia River · Riverview",
   "species": [
@@ -30,7 +30,7 @@ window.FISH_SPOTS = [
  {
   "name": "Hillsborough River — Lowry Park",
   "lat": 28.012589,
-  "lng": -82.465216,
+  "lng": -82.464422,
   "station": "8726674",
   "slabel": "East Bay / Tampa Bay",
   "species": [
@@ -51,8 +51,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Little Manatee River Mouth — Shell Point",
-  "lat": 27.719297,
-  "lng": -82.478999,
+  "lat": 27.718167,
+  "lng": -82.479063,
   "station": "8726436",
   "slabel": "Little Manatee River · Ruskin",
   "species": [
@@ -100,8 +100,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "John’s Pass",
-  "lat": 27.7862,
-  "lng": -82.7878,
+  "lat": 27.77985,
+  "lng": -82.783734,
   "station": "8726486",
   "slabel": "Gulfport · Boca Ciega Bay",
   "species": [
@@ -122,8 +122,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Weedon Island",
-  "lat": 27.8477,
-  "lng": -82.60708,
+  "lat": 27.849,
+  "lng": -82.613,
   "station": "8726520",
   "slabel": "St. Petersburg",
   "species": [
@@ -144,8 +144,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Cockroach Bay",
-  "lat": 27.68,
-  "lng": -82.52,
+  "lat": 27.679715,
+  "lng": -82.519732,
   "station": "8726425",
   "slabel": "Cockroach Bay · Apollo Beach",
   "species": [
@@ -166,8 +166,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Fort De Soto",
-  "lat": 27.64802,
-  "lng": -82.71538,
+  "lat": 27.648068,
+  "lng": -82.715863,
   "station": "8726347",
   "slabel": "Egmont Key",
   "species": [
@@ -188,7 +188,7 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Gandy Bridge",
-  "lat": 27.892485,
+  "lat": 27.892153,
   "lng": -82.533037,
   "station": "8726738",
   "slabel": "Safety Harbor · Old Tampa Bay",
@@ -211,7 +211,7 @@ window.FISH_SPOTS = [
  {
   "name": "Egmont Key",
   "lat": 27.58692,
-  "lng": -82.76081,
+  "lng": -82.759201,
   "station": "8726347",
   "slabel": "Egmont Key",
   "species": [
@@ -293,8 +293,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Anclote River Mouth",
-  "lat": 28.172967,
-  "lng": -82.785502,
+  "lat": 28.172362,
+  "lng": -82.786264,
   "station": "8726724",
   "slabel": "Clearwater Beach",
   "species": [
@@ -315,8 +315,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Terra Ceia Bay",
-  "lat": 27.58,
-  "lng": -82.58,
+  "lat": 27.556,
+  "lng": -82.592,
   "station": "8726247",
   "slabel": "Manatee River · Palmetto",
   "species": [
@@ -721,8 +721,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Skyway Bridge Rock Piles & Old Bridge Rubble",
-  "lat": 27.6203,
-  "lng": -82.6554,
+  "lat": 27.621222,
+  "lng": -82.65687,
   "station": "8726347",
   "slabel": "Egmont Key",
   "species": [
@@ -812,7 +812,7 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Howard Frankland Bridge Rock Jetties",
-  "lat": 27.92793,
+  "lat": 27.926935,
   "lng": -82.58755,
   "station": "8726738",
   "slabel": "Safety Harbor · Old Tampa Bay",
@@ -839,7 +839,7 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Courtney Campbell Causeway Rocks",
-  "lat": 27.972123,
+  "lat": 27.972654,
   "lng": -82.609192,
   "station": "8726738",
   "slabel": "Safety Harbor · Old Tampa Bay",
@@ -871,8 +871,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Big Bend Power Plant Outflow (TECO)",
-  "lat": 27.792444,
-  "lng": -82.40087,
+  "lat": 27.793118,
+  "lng": -82.402007,
   "station": "8726425",
   "slabel": "Cockroach Bay · Apollo Beach",
   "species": [
@@ -898,8 +898,8 @@ window.FISH_SPOTS = [
  },
  {
   "name": "Albert Whitted Airport Rock Wall",
-  "lat": 27.764059,
-  "lng": -82.628574,
+  "lat": 27.7641,
+  "lng": -82.622,
   "station": "8726520",
   "slabel": "St. Petersburg",
   "species": [

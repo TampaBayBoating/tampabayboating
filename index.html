@@ -3706,6 +3706,11 @@ document.getElementById('tbbc-save').addEventListener('click', function () {
       <p>Local fishing charters, sunset cruises, dolphin tours &amp; more.</p>
     </div>
     
+    <div class="share-bar" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 0 14px">
+      <span style="font-weight:600;color:#0a2540">Know someone looking for a charter?</span>
+      <button type="button" class="ev-share" style="margin-left:0" onclick="sharePage(this)" data-t="Tampa Bay Charter Directory" data-x="Local fishing charters, sunset cruises, dolphin tours &amp; more around Tampa Bay." data-u="https://tampabayboating.com/#/charters"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11A2.99 2.99 0 1 0 15 5c0 .24.04.47.09.7L8.04 9.81a2.99 2.99 0 1 0 0 4.38l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>Share this page</button>
+    </div>
+    
     <div class="dir-search">
       <input id="dir-input" type="text" placeholder="Search charters by name, city, or type..." oninput="renderDir()">
       <button onclick="renderDir()">Search</button>
@@ -6432,6 +6437,17 @@ window.shareEvent = async function(btn){
     try{ await navigator.share({title: title, text: text, url: url}); }catch(_){}
   } else if(navigator.clipboard && navigator.clipboard.writeText){
     try{ await navigator.clipboard.writeText(text + " " + url); shareToast("Event link copied — paste it anywhere"); }
+    catch(_){ shareToast("Copy this link: " + url); }
+  } else { shareToast("Copy this link: " + url); }
+};
+window.sharePage = async function(btn){
+  const title = btn.getAttribute("data-t") || "Tampa Bay Boating";
+  const text = btn.getAttribute("data-x") || title;
+  const url = btn.getAttribute("data-u") || "https://tampabayboating.com/";
+  if(navigator.share){
+    try{ await navigator.share({title: title, text: text, url: url}); }catch(_){}
+  } else if(navigator.clipboard && navigator.clipboard.writeText){
+    try{ await navigator.clipboard.writeText(text + " " + url); shareToast("Page link copied \u2014 paste it anywhere"); }
     catch(_){ shareToast("Copy this link: " + url); }
   } else { shareToast("Copy this link: " + url); }
 };

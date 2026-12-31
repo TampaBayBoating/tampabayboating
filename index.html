@@ -9002,7 +9002,9 @@ async function loadWaves(){
 
 
 /* ================= BOATS FOR SALE ================= */
-const OWNER_BOATS = []; // [title, details, price, location, contact]
+const OWNER_BOATS = [ // [title, details, price, location, contact, img, listing url]
+ ["2022 Yamaha 210 FSH Sport", "Used · 21 ft 3 in center console · twin Yamaha jet engines, 49 hrs each · trailer, twin Power-Pole Blades, Simrad GO7 · lien payoff at VyStar branch at closing · sea trials for qualified buyers", "$49,000", "Ormond Beach", "Steve — Private Seller · (386) 843-3199", "assets/boat-steve-yamaha210.jpg", "https://boatflyer.com/boats/2022-yamaha-210-fsh-sport-49-hours-per-engine-power-poles-trailer/"]
+];
 const DEALERS = [
  ["MarineMax Clearwater","Clearwater","Boston Whaler · Sea Ray · new & used","", "http://www.marinemax.com/stores/clearwater"],
  ["MarineMax St. Petersburg","St. Petersburg","New & used boats, brokerage & service","", "https://www.marinemax.com/pages/locations/st-petersburg"],
@@ -9018,7 +9020,9 @@ function boatTab(m){ boatMode=m; document.getElementById("pill-owner").classList
 function renderOwner(){
   const q = document.getElementById("owner-input").value.trim().toLowerCase();
   const list = OWNER_BOATS.filter(b => !q || b.join(" ").toLowerCase().includes(q));
-  document.getElementById("owner-grid").innerHTML = list.length ? list.map(b=>`
+  document.getElementById("owner-grid").innerHTML = list.length ? list.map(b=> b[6] ? `
+    <a class="dir-card boat-card" href="${b[6]}" target="_blank" rel="noopener"><img loading="lazy" src="${b[5]}" alt="${b[0]}"><div class="bc-in"><div class="city">${b[3]}</div><h4>${b[0]}</h4><div class="type">${b[1]}</div>
+    <div class="dir-price">${b[2]}</div><div class="contact"><svg class=ic aria-hidden=true><use href=#i-phone></use></svg> ${b[4]}</div></div></a>` : `
     <div class="dir-card"><div class="city">${b[3]}</div><h4>${b[0]}</h4><div class="type">${b[1]}</div>
     <div class="dir-price">${b[2]}</div><div class="contact"><svg class=ic aria-hidden=true><use href=#i-phone></use></svg> ${b[4]}</div></div>`).join("")
     : '<div class="no-results">No boats listed yet — <b>be the first.</b> List yours free and it shows up here.</div>';

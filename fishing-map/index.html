@@ -25,7 +25,7 @@ a{color:#0072b2}
 .vp-title p{margin:6px 0 0;color:#cfe2ee;font-size:.93rem;line-height:1.45;max-width:640px}
 /* ---- filter chips ---- */
 .chips{flex:none;display:flex;gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto}
-.chip{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;font-weight:700;font-size:.92rem;cursor:pointer;white-space:nowrap;font-family:inherit}
+.chip{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:700;font-size:.92rem;cursor:pointer;white-space:nowrap;font-family:inherit}
 .chip.on{background:var(--navy);color:#fff}
 /* ---- map ---- */
 #mapwrap{flex:1;min-height:0;position:relative}
@@ -33,7 +33,7 @@ a{color:#0072b2}
 .leaflet-popup-content{font-family:inherit;line-height:1.45;margin:14px 16px}
 .leaflet-popup-content.leaflet-popup-scrolled{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 /* ---- fish pins + popup (same classes as the Boater's Map fishing layer) ---- */
-.fish-pin-wrap{background:none;border:none}
+.fish-pin-wrap{background:none;border:none;display:flex;align-items:center;justify-content:center}
 .fish-pin{font-size:15px;line-height:24px;width:26px;height:26px;text-align:center;background:#fff;border:2px solid var(--teal);border-radius:50%;box-shadow:0 1px 4px rgba(10,37,64,.35);cursor:pointer}
 .fish-pin.sel{background:#ffd75e;border-color:var(--navy);transform:scale(1.3)}
 .fish-spot-hint{color:var(--muted);font-weight:600;font-size:.9rem}
@@ -81,7 +81,7 @@ a{color:#0072b2}
 var FISH_STATION_CACHE = {};
 function fishFmtH(h){ h = ((h % 24) + 24) % 24; var ap = h >= 12 ? "PM" : "AM"; var h12 = h % 12 === 0 ? 12 : h % 12; return h12 + " " + ap; }
 function fishPinIcon(sel){
-  return L.divIcon({ className:"fish-pin-wrap", html:'<div class="fish-pin' + (sel ? " sel" : "") + '">\uD83D\uDC1F</div>', iconSize:[26,26], iconAnchor:[13,13] });
+  return L.divIcon({ className:"fish-pin-wrap", html:'<div class="fish-pin' + (sel ? " sel" : "") + '">\uD83D\uDC1F</div>', iconSize:[44,44], iconAnchor:[22,22] });
 }
 function fishRatingAt(when, slopeFtHr){
   var flow = Math.min(1, Math.abs(slopeFtHr || 0) / 0.85);
